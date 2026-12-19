@@ -96,7 +96,6 @@ final class ACFCS_Plugin {
 		$this->auditor       = new ACFCS_Code_Auditor();
 		$this->frontend_bar  = new ACFCS_Frontend_Bar( $this );
 
-		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'init', array( $this, 'setup_json_sync' ), 5 );
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
@@ -816,15 +815,6 @@ final class ACFCS_Plugin {
 			'audit_schedule'       => empty( $input['audit_schedule'] ) ? 0 : 1,
 			'audit_baseline_auto'   => empty( $input['audit_baseline_auto'] ) ? 0 : 1,
 		);
-	}
-
-	/**
-	 * Load translations.
-	 *
-	 * @return void
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain( 'acf-craftstudio', false, dirname( plugin_basename( ACFCS_FILE ) ) . '/languages' );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 === ACF CraftStudio ===
 Contributors: akhtarali
-Tags: acf, advanced custom fields, theme generator, enqueue, code auditor, developer tools
+Tags: acf, advanced custom fields, theme generator, enqueue, code auditor
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,7 +8,7 @@ Stable tag: 1.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A developer toolkit for Advanced Custom Fields: theme and block scaffolding, conditional asset loading, escaped ACF code generation, a theme code/query auditor, and an admin-only frontend dev bar.
+ACF theme toolkit: scaffolding, conditional assets, code generation, and a code auditor.
 
 == Description ==
 

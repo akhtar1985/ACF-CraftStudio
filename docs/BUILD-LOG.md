@@ -809,3 +809,12 @@
 - Second automated scan ran against the DEPLOYED plugin dir (E:\...\plugins\acf-craftstudio) and failed on dev-only files that were never in the release zip: stale acf-craftstudio.zip (compressed_files), scripts/*.php CLI dev scripts (fwrite/escape/direct-access), .freebuff/, docs/, AGENTS.md.
 - Cleaned deployed folder to exactly the release file set (verified: deployed file list == acf-craftstudio-1.6.4.zip contents, plugin still ACTIVE via CLI bootstrap).
 - scripts/sync-to-wp.ps1 now excludes scripts/, docs/, tests/, tools/, .git*/.devin/.freebuff/node_modules dirs and *.zip/.gitignore/.env/.tmp-*/AGENTS.md/wp-config.php files — deployed copy can no longer accumulate dev files.
+
+## 2026-12-19 — PluginCheck rescan: 0 errors
+- Re-ran `wp plugin check acf-craftstudio` (WP-CLI) against the cleaned deployed copy: **0 ERRORs** (was failing on dev-file pollution). 327 WARNINGs remain — all advisory/false-positive categories:
+  - 265 NonPrefixedVariableFound: admin view templates use unprefixed vars inside include scope (sniff treats view top-level as global scope); renaming = churn with no security benefit.
+  - 27 var_export "debug code": scaffolder GENERATES PHP code strings via var_export — not debug output.
+  - 16 InputNotSanitized + 4 MissingUnslash: reviewed — `$_POST['html']` is intentionally raw HTML (parsed by map_html, output escaped); `$_GET['n']` cast to int; `acfcs_settings` passes sanitize_settings(); `image_return` whitelisted; `$_FILES` validated via is_uploaded_file + size caps.
+  - 11 NonceVerification.Recommended, 4 DirectDatabaseQuery (uninstall.php one-off cleanup): acceptable.
+- Fixed remaining real warnings: readme.txt tags 6→5 + short description ≤150 chars; removed redundant `load_plugin_textdomain()` (WP ≥4.6 auto-loads; plugin ships only .pot, no .mo).
+- Synced class-plugin.php + readme.txt to E: (cmp-identical).
