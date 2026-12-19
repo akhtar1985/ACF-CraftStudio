@@ -827,3 +827,8 @@
 - Real fixes: `$_POST['image_return']` radio checks now sanitize_key(wp_unslash()); `$_POST['scan_url']` form repopulation now sanitize_text_field(); `$_GET['n']` push-count now absint(wp_unslash()); settings.php $_GET status flags pre-computed into $acfcs_import_msg/$acfcs_reset_msg inside a scoped phpcs:disable NonceVerification block (display-only flags from verified admin-post redirects).
 - Documented ignores (raw-by-design inputs): `$_POST['html']` hoisted to $acfcs_html_input with one ignore (raw markup is the tool's input — parsed, never stored/output raw); `$_FILES` uploads, `rules_json` JSON payload, `pattern_content` block markup, `acfcs_settings` array — each annotated with justification, matching existing convention.
 - Verified: php -l all files, PHPUnit 37/37, CLI bootstrap ACTIVE, PluginCheck 0/0. Synced to E:.
+
+## 2026-12-19 — Post-cleanup smoke verification
+- Added `tools/smoke-views.php` (dev-only, excluded from release zip): renders every admin view via WP-CLI with an error handler, exercises GET-flag notice branches and the acf-generator map_html POST flow.
+- Result: all 6 views PASS (0 PHP errors/notices), all 5 GET-flag cases PASS, map_html POST flow PASS (mapped-fields output rendered). network-settings wp_die is expected on single site (manage_network_options is multisite-only).
+- PHPUnit 37/37 re-confirmed after warning cleanup.

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       ACF CraftStudio
- * Plugin URI:        https://profiles.wordpress.org/akhtarali/
+ * Plugin URI:        https://github.com/akhtar1985/ACF-CraftStudio
  * Description:       A developer toolkit for Advanced Custom Fields: theme scaffolding, conditional asset loading, ACF PHP/block generation, and a live code and query auditor.
  * Version:           1.6.4
  * Requires at least: 5.9
