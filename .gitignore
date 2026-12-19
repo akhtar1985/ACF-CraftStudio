@@ -6,8 +6,7 @@ Thumbs.db
 .freebuff/
 .devin/
 
-# Internal dev docs, tests and tooling (not shipped)
-docs/
+# Internal dev tooling (not shipped); docs/ is public documentation
 scripts/
 tests/
 tools/
