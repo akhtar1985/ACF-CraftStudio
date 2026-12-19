@@ -1,0 +1,15 @@
+# Dev-only / build artifacts — not part of the plugin
+acf-craftstudio.zip
+.DS_Store
+Thumbs.db
+.tmp-*
+.freebuff/
+.devin/
+
+# Internal dev docs, tests and tooling (not shipped)
+docs/
+scripts/
+tests/
+tools/
+AGENTS.md
+node_modules/

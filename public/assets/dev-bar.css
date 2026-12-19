@@ -1,0 +1,89 @@
+/* ACF CraftStudio dev bar — dark inspector console. See docs/UI-DESIGN.md. */
+.acfcs-devbar{
+  --db-line:rgba(148,163,184,.2);
+  --db-row:#152132;
+  --db-text:#e8eef8;
+  --db-muted:#93a4bc;
+  --db-accent:#4f8cff;
+  --db-amber:#f5a623;
+  position:fixed;left:14px;bottom:14px;z-index:99999;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:13px;line-height:1.5;color:var(--db-text);
+}
+.acfcs-devbar *{box-sizing:border-box}
+.acfcs-devbar button{font-family:inherit}
+.acfcs-devbar--bottom-right{left:auto;right:14px;bottom:14px}
+.acfcs-devbar--top-right{left:auto;right:14px;bottom:auto;top:46px}
+
+/* Toggle dock */
+.acfcs-devbar-toggle{
+  display:flex;gap:10px;align-items:center;max-width:100%;
+  background:linear-gradient(180deg,#182538,#0f1725);
+  color:var(--db-text);border:1px solid #2a3b55;border-radius:12px;
+  padding:9px 14px;cursor:pointer;font-size:13px;font-weight:600;line-height:1.4;
+  box-shadow:0 10px 28px rgba(2,8,20,.45);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.acfcs-devbar-toggle:hover{border-color:#3b5b8f;box-shadow:0 12px 32px rgba(2,8,20,.55)}
+.acfcs-devbar-toggle::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--db-amber);box-shadow:0 0 0 3px rgba(245,166,35,.2);flex:none}
+.acfcs-devbar-toggle::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--db-muted);border-bottom:1.5px solid var(--db-muted);transform:rotate(-135deg);transition:transform .18s ease}
+.acfcs-devbar[data-open="1"] .acfcs-devbar-toggle{border-color:#3b5b8f}
+.acfcs-devbar[data-open="1"] .acfcs-devbar-toggle::after{transform:rotate(45deg)}
+.acfcs-devbar-badge{background:#2b5ce6;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;letter-spacing:.01em}
+.acfcs-devbar-meta{opacity:.75;font-size:12px;font-weight:400;font-family:ui-monospace,Consolas,monospace}
+
+/* Panel */
+.acfcs-devbar-panel{
+  background:linear-gradient(180deg,#121c2d,#0c131f);
+  border:1px solid #26364f;border-radius:14px;
+  box-shadow:0 24px 60px rgba(2,8,20,.55),inset 0 1px 0 rgba(255,255,255,.05);
+  width:min(680px,calc(100vw - 28px));max-height:64vh;overflow:auto;
+  padding:14px 16px 16px;margin-top:10px;
+  scrollbar-width:thin;scrollbar-color:#33465f transparent;
+}
+.acfcs-devbar-panel::-webkit-scrollbar{width:8px}
+.acfcs-devbar-panel::-webkit-scrollbar-thumb{background:#33465f;border-radius:8px}
+
+/* Tabs */
+.acfcs-devbar-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;border-bottom:1px solid var(--db-line);padding-bottom:10px}
+.acfcs-devbar-tabs button{border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:12px;font-weight:600;color:var(--db-muted)}
+.acfcs-devbar-tabs button:hover{color:var(--db-text);background:rgba(255,255,255,.05)}
+.acfcs-devbar-tabs button[aria-selected="true"]{background:#2b5ce6;color:#fff}
+
+/* Actions */
+.acfcs-devbar-actions{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.acfcs-devbar-copy{border:1px solid #33465f;background:transparent;color:var(--db-text);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:12px;font-weight:600}
+.acfcs-devbar-copy:hover{background:rgba(79,140,255,.14);border-color:var(--db-accent)}
+.acfcs-devbar-copy-status{font-size:12px;color:#4ade80}
+.acfcs-devbar-report-source{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* Content */
+.acfcs-devbar-panel h3{margin:16px 0 8px;font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--db-muted)}
+.acfcs-devbar-panel p{margin:6px 0;font-size:12px;line-height:1.55;color:#c9d5e6}
+.acfcs-devbar-panel small{font-size:11.5px;color:var(--db-muted)}
+.acfcs-devbar-panel .description{color:var(--db-muted)}
+.acfcs-devbar-panel ul,.acfcs-devbar-panel ol{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:5px;font-size:12px;line-height:1.5}
+.acfcs-devbar-panel li{padding:6px 10px;background:var(--db-row);border:1px solid #22324a;border-radius:8px;overflow-wrap:anywhere}
+.acfcs-devbar-panel li em{font-style:normal;font-size:11px;color:var(--db-muted);margin-left:4px}
+.acfcs-devbar-panel li strong{color:#fff}
+.acfcs-devbar-panel code{font-family:ui-monospace,Consolas,monospace;font-size:11px;word-break:break-all;background:rgba(79,140,255,.13);color:#a9c7ff;padding:1px 5px;border-radius:4px}
+
+/* Query list */
+.acfcs-devbar-queries{counter-reset:q}
+.acfcs-devbar-queries li{counter-increment:q;position:relative;padding-left:34px}
+.acfcs-devbar-queries li::before{content:counter(q);position:absolute;left:10px;top:6px;font-size:10px;font-family:ui-monospace,Consolas,monospace;color:var(--db-muted)}
+.acfcs-devbar-queries code{white-space:normal;background:none;padding:0;color:#dbe6f5}
+.acfcs-devbar-query-slow code{color:#ff9b9b}
+
+/* Tags */
+.acfcs-devbar-dup,.acfcs-devbar-over{display:inline-block;color:#fff;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:700;white-space:nowrap;margin-left:4px}
+.acfcs-devbar-dup{background:#b45309}
+.acfcs-devbar-over{background:#dc2626}
+
+.acfcs-devbar button:focus-visible{outline:2px solid var(--db-accent);outline-offset:2px}
+@media(max-width:640px){
+  .acfcs-devbar-meta{display:none}
+  .acfcs-devbar--hide-mobile{display:none!important}
+  .acfcs-devbar-panel{padding:12px 12px 14px}
+}
+@media (prefers-reduced-motion:reduce){.acfcs-devbar *{transition:none!important;animation:none!important}}

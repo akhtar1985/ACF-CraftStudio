@@ -1,0 +1,2938 @@
+# ACF CraftStudio translation template.
+# Copyright (C) 2026 Akhtar Ali
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ACF CraftStudio 1.6.3\n"
+"Report-Msgid-Bugs-To: web.aliakhtar@gmail.com\n"
+"Last-Translator: Akhtar Ali\n"
+"Language-Team: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-17 07:47+0000\n"
+
+#: acf-craftstudio.php:35
+msgid "ACF CraftStudio requires PHP 7.4 or newer. Please upgrade PHP to activate its tools."
+msgstr ""
+
+#: admin/views/acf-generator.php:6 admin/views/assets-enqueue.php:7 admin/views/code-auditor.php:7 admin/views/code-auditor.php:12 admin/views/dashboard.php:6 includes/class-plugin.php:130 includes/class-plugin.php:230 includes/class-plugin.php:250 includes/class-plugin.php:282 includes/class-plugin.php:309 includes/class-plugin.php:398 includes/class-plugin.php:447
+msgid "Forbidden."
+msgstr ""
+
+#: admin/views/acf-generator.php:14 admin/views/acf-generator.php:86
+msgid "Invalid target path."
+msgstr ""
+
+#: admin/views/acf-generator.php:15
+msgid "Mapped snippet written to %s (%s)."
+msgstr ""
+
+#: admin/views/acf-generator.php:17
+msgid "Flexible partials written to template-parts/flexible/."
+msgstr ""
+
+#: admin/views/acf-generator.php:34
+msgid "Options page snippet written to %s. Require it from functions.php (e.g. require_once get_stylesheet_directory() . '/inc/acfcs-options-page.php';) — activates on ACF PRO sites."
+msgstr ""
+
+#: admin/views/acf-generator.php:38
+msgid "Front-end form snippet written to %s. Include it with get_template_part('template-parts/acfcs-front-form') — runs on ACF PRO sites."
+msgstr ""
+
+#: admin/views/acf-generator.php:40 admin/views/acf-generator.php:75
+msgid "Already exists: %s — tick Overwrite to replace it."
+msgstr ""
+
+#: admin/views/acf-generator.php:40
+msgid "Group JSON saved to %s (%s)."
+msgstr ""
+
+#: admin/views/acf-generator.php:43
+msgid "Upload a valid group JSON file (max 256 KB)."
+msgstr ""
+
+#: admin/views/acf-generator.php:47
+msgid "Group imported: %s (%s) — ID %d."
+msgstr ""
+
+#: admin/views/acf-generator.php:53
+msgid "Upload a valid groups zip file (max 1 MB)."
+msgstr ""
+
+#: admin/views/acf-generator.php:54
+msgid "ZipArchive is not available on this server."
+msgstr ""
+
+#: admin/views/acf-generator.php:67
+msgid "Zip import: %1$d imported, %2$d failed."
+msgstr ""
+
+#: admin/views/acf-generator.php:72 admin/views/acf-generator.php:190
+msgid "HTML Map (CraftStudio)"
+msgstr ""
+
+#: admin/views/acf-generator.php:75
+msgid "Mapped JSON saved to %s (%s)."
+msgstr ""
+
+#: admin/views/acf-generator.php:90
+msgid "Snippet written to %s (%s)."
+msgstr ""
+
+#: admin/views/acf-generator.php:100 admin/views/dashboard.php:195 admin/views/info.php:15 admin/views/info.php:38 includes/class-plugin.php:604 includes/class-plugin.php:605
+msgid "ACF Generator"
+msgstr ""
+
+#: admin/views/acf-generator.php:101
+msgid "Escaped get_field()/have_rows()/get_sub_field() templates, Flexible Content partials, and static-HTML mapping."
+msgstr ""
+
+#: admin/views/acf-generator.php:103
+msgid "ACF is not active — install/activate Advanced Custom Fields to list field groups. HTML mapping and block scaffolding (Dashboard) still work."
+msgstr ""
+
+#: admin/views/acf-generator.php:108
+msgid "Field group → template PHP"
+msgstr ""
+
+#: admin/views/acf-generator.php:108
+msgid "Escaped get_field()/have_rows() output for a whole group, ready to paste into a template."
+msgstr ""
+
+#: admin/views/acf-generator.php:109 admin/views/acf-generator.php:238 admin/views/acf-generator.php:269
+msgid "No published field groups found."
+msgstr ""
+
+#: admin/views/acf-generator.php:112
+msgid "Field Group"
+msgstr ""
+
+#: admin/views/acf-generator.php:113 admin/views/acf-generator.php:140
+msgid "Group (AJAX search)"
+msgstr ""
+
+#: admin/views/acf-generator.php:114
+msgid "Image Return Type"
+msgstr ""
+
+#: admin/views/acf-generator.php:115
+msgid "Include Escaping"
+msgstr ""
+
+#: admin/views/acf-generator.php:116
+msgid "Include Empty Checks"
+msgstr ""
+
+#: admin/views/acf-generator.php:117
+msgid "Include wp_reset_postdata()"
+msgstr ""
+
+#: admin/views/acf-generator.php:120
+msgid "Output Options"
+msgstr ""
+
+#: admin/views/acf-generator.php:121
+msgid "Template Partial Name"
+msgstr ""
+
+#: admin/views/acf-generator.php:122
+msgid "Escaping Strictness"
+msgstr ""
+
+#: admin/views/acf-generator.php:123
+msgid "Loop Type"
+msgstr ""
+
+#: admin/views/acf-generator.php:123
+msgid "Single Group"
+msgstr ""
+
+#: admin/views/acf-generator.php:123
+msgid "Repeater (have_rows)"
+msgstr ""
+
+#: admin/views/acf-generator.php:123
+msgid "Flexible Content"
+msgstr ""
+
+#: admin/views/acf-generator.php:123
+msgid "Custom WP_Query"
+msgstr ""
+
+#: admin/views/acf-generator.php:124
+msgid "Repeater/Flexible render the loop field inside have_rows() (all layouts for Flexible); every other group field stays single-record. WP_Query options below apply only to the Custom WP_Query loop."
+msgstr ""
+
+#: admin/views/acf-generator.php:125
+msgid "WP_Query: posts per page"
+msgstr ""
+
+#: admin/views/acf-generator.php:126
+msgid "Post type"
+msgstr ""
+
+#: admin/views/acf-generator.php:127
+msgid "Order by"
+msgstr ""
+
+#: admin/views/acf-generator.php:128
+msgid "Order"
+msgstr ""
+
+#: admin/views/acf-generator.php:131
+msgid "Generate escaped template"
+msgstr ""
+
+#: admin/views/acf-generator.php:132
+msgid "Write PHP File to Theme"
+msgstr ""
+
+#: admin/views/acf-generator.php:138
+msgid "Flexible Content partials"
+msgstr ""
+
+#: admin/views/acf-generator.php:138
+msgid "Writes one template partial per layout plus a dispatcher into template-parts/flexible/."
+msgstr ""
+
+#: admin/views/acf-generator.php:141
+msgid "Overwrite existing partials"
+msgstr ""
+
+#: admin/views/acf-generator.php:142
+msgid "Write template-parts/flexible/*.php"
+msgstr ""
+
+#: admin/views/acf-generator.php:150
+msgid "Static HTML → ACF field suggestions"
+msgstr ""
+
+#: admin/views/acf-generator.php:150
+msgid "Paste static markup; headings, images, links and repeated blocks map to suggested ACF fields."
+msgstr ""
+
+#: admin/views/acf-generator.php:152
+msgid "Insert markup:"
+msgstr ""
+
+#: admin/views/acf-generator.php:170
+msgid "Load sample section"
+msgstr ""
+
+#: admin/views/acf-generator.php:174
+msgid "Paste or insert markup — tag counts appear here."
+msgstr ""
+
+#: admin/views/acf-generator.php:177
+msgid "Map HTML"
+msgstr ""
+
+#: admin/views/acf-generator.php:178
+msgid "Clear editor"
+msgstr ""
+
+#: admin/views/acf-generator.php:179
+msgid "Image Return"
+msgstr ""
+
+#: admin/views/acf-generator.php:185
+msgid "Suggested fields"
+msgstr ""
+
+#: admin/views/acf-generator.php:186
+msgid "Name / ACF name"
+msgstr ""
+
+#: admin/views/acf-generator.php:186 admin/views/assets-enqueue.php:84 admin/views/assets-enqueue.php:96 admin/views/assets-enqueue.php:143 admin/views/assets-enqueue.php:158 admin/views/assets-enqueue.php:167 admin/views/dashboard.php:211 admin/views/dashboard.php:268
+msgid "Type"
+msgstr ""
+
+#: admin/views/acf-generator.php:189
+msgid "Notes"
+msgstr ""
+
+#: admin/views/acf-generator.php:191
+msgid "Field group JSON"
+msgstr ""
+
+#: admin/views/acf-generator.php:191
+msgid "Download fields .json"
+msgstr ""
+
+#: admin/views/acf-generator.php:191 admin/views/acf-generator.php:198 admin/views/acf-generator.php:257
+msgid "Overwrite"
+msgstr ""
+
+#: admin/views/acf-generator.php:191
+msgid "Save fields to acf-json/"
+msgstr ""
+
+#: admin/views/acf-generator.php:192
+msgid "Template snippet"
+msgstr ""
+
+#: admin/views/acf-generator.php:192 admin/views/acf-generator.php:203 admin/views/acf-generator.php:233
+msgid "Download .php"
+msgstr ""
+
+#: admin/views/acf-generator.php:197
+msgid "Save to theme path"
+msgstr ""
+
+#: admin/views/acf-generator.php:199
+msgid "Save to Theme"
+msgstr ""
+
+#: admin/views/acf-generator.php:203
+msgid "Generated template"
+msgstr ""
+
+#: admin/views/acf-generator.php:207
+msgid "ACF PRO: Options Page snippet"
+msgstr ""
+
+#: admin/views/acf-generator.php:207
+msgid "Generates an acf_add_options_page() or acf_add_options_sub_page() registration to paste into your theme. Activates on ACF PRO sites only."
+msgstr ""
+
+#: admin/views/acf-generator.php:208
+msgid "Page title"
+msgstr ""
+
+#: admin/views/acf-generator.php:209
+msgid "Menu title"
+msgstr ""
+
+#: admin/views/acf-generator.php:209
+msgid "Same as page title"
+msgstr ""
+
+#: admin/views/acf-generator.php:210
+msgid "Menu slug"
+msgstr ""
+
+#: admin/views/acf-generator.php:211
+msgid "Capability"
+msgstr ""
+
+#: admin/views/acf-generator.php:212
+msgid "Parent slug (optional — makes a sub-page)"
+msgstr ""
+
+#: admin/views/acf-generator.php:213
+msgid "Icon URL / dashicon"
+msgstr ""
+
+#: admin/views/acf-generator.php:214
+msgid "Menu position"
+msgstr ""
+
+#: admin/views/acf-generator.php:215
+msgid "Updated message"
+msgstr ""
+
+#: admin/views/acf-generator.php:215
+msgid "Options Updated"
+msgstr ""
+
+#: admin/views/acf-generator.php:216
+msgid "Redirect parent to first sub-page"
+msgstr ""
+
+#: admin/views/acf-generator.php:217 admin/views/acf-generator.php:228 admin/views/acf-generator.php:272
+msgid "Overwrite existing file"
+msgstr ""
+
+#: admin/views/acf-generator.php:218
+msgid "Generate options page code"
+msgstr ""
+
+#: admin/views/acf-generator.php:219
+msgid "Write to Theme (inc/)"
+msgstr ""
+
+#: admin/views/acf-generator.php:224
+msgid "ACF PRO: Front-end form snippet"
+msgstr ""
+
+#: admin/views/acf-generator.php:224
+msgid "Generates an acf_form() call for your template. Runs on ACF PRO sites only."
+msgstr ""
+
+#: admin/views/acf-generator.php:225
+msgid "Form target"
+msgstr ""
+
+#: admin/views/acf-generator.php:226
+msgid "Submit button"
+msgstr ""
+
+#: admin/views/acf-generator.php:227
+msgid "Field groups (keys, comma-separated, or all)"
+msgstr ""
+
+#: admin/views/acf-generator.php:229
+msgid "Generate front-end form code"
+msgstr ""
+
+#: admin/views/acf-generator.php:230
+msgid "Write to Theme (template-parts/)"
+msgstr ""
+
+#: admin/views/acf-generator.php:233
+msgid "Generated PRO snippet"
+msgstr ""
+
+#: admin/views/acf-generator.php:237
+msgid "Field Group JSON Export"
+msgstr ""
+
+#: admin/views/acf-generator.php:237
+msgid "Downloads the selected group (incl. nested fields) as pretty JSON — drop it into your theme acf-json/ folder for local sync and version control."
+msgstr ""
+
+#: admin/views/acf-generator.php:239
+msgid "Field group"
+msgstr ""
+
+#: admin/views/acf-generator.php:240
+msgid "Generate group JSON"
+msgstr ""
+
+#: admin/views/acf-generator.php:246
+msgid "Download all groups (.zip)"
+msgstr ""
+
+#: admin/views/acf-generator.php:247
+msgid "%s groups, one JSON file each."
+msgstr ""
+
+#: admin/views/acf-generator.php:252
+msgid "Import Groups Zip"
+msgstr ""
+
+#: admin/views/acf-generator.php:252
+msgid "Upload a .zip containing one JSON file per field group (e.g. a “Download all groups” archive). Each .json entry is imported via ACF’s importer. Max 1 MB."
+msgstr ""
+
+#: admin/views/acf-generator.php:253
+msgid "Groups zip file"
+msgstr ""
+
+#: admin/views/acf-generator.php:254
+msgid "Import zip"
+msgstr ""
+
+#: admin/views/acf-generator.php:257
+msgid "Group JSON"
+msgstr ""
+
+#: admin/views/acf-generator.php:257
+msgid "Download .json"
+msgstr ""
+
+#: admin/views/acf-generator.php:257
+msgid "Save to acf-json/"
+msgstr ""
+
+#: admin/views/acf-generator.php:261
+msgid "Import Group JSON"
+msgstr ""
+
+#: admin/views/acf-generator.php:261
+msgid "Upload a group JSON file (e.g. downloaded above, or from a theme acf-json/ folder) to create the field group via ACF’s importer. Max 256 KB."
+msgstr ""
+
+#: admin/views/acf-generator.php:262
+msgid "Group JSON file"
+msgstr ""
+
+#: admin/views/acf-generator.php:263
+msgid "Import group"
+msgstr ""
+
+#: admin/views/acf-generator.php:268
+msgid "Write Snippet to Theme"
+msgstr ""
+
+#: admin/views/acf-generator.php:270
+msgid "Group"
+msgstr ""
+
+#: admin/views/acf-generator.php:271
+msgid "Theme-relative target path"
+msgstr ""
+
+#: admin/views/acf-generator.php:273
+msgid "Generate & Write to Theme"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:49
+msgid "Asset rules saved to %s (%s). They apply on the frontend via priority 100."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:55
+msgid "Asset rules file removed."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:56
+msgid "Could not remove the asset rules file. Check theme file permissions."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:58
+msgid "No asset rules file found in the active theme."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:63 admin/views/assets-enqueue.php:128
+msgid "Frontend scan unavailable."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:74
+msgid "Smart Enqueue & Asset Weight"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:75
+msgid "Never deregister core jQuery. Check wp_script_is() / $wp_scripts URLs, version with filemtime(), and load with defer/async in the footer only where needed."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:79
+msgid "Theme enqueue inventory"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:79
+msgid "Every wp_enqueue_* / wp_register_* call in the active theme, with detected loading strategy and duplicate status."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:83 includes/class-frontend-bar.php:254 includes/class-scaffolder.php:844
+msgid "Search"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:83
+msgid "Filter by handle, file or library…"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:84 admin/views/code-auditor.php:132
+msgid "All"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:84
+msgid "Duplicate Flagged"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:84
+msgid "Over Budget"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:86
+msgid "Save Asset Rules"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:90
+msgid "Active asset rules file: %s"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:91
+msgid "Remove rules file"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:95
+msgid "No wp_enqueue_*/wp_register_* calls found in the active theme."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:96
+msgid "File / Handle"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:96
+msgid "Load & Strategy"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:96
+msgid "Conditional Scope"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:96
+msgid "Conflict Status"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:96
+msgid "Actions"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Over budget"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Load strategy"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Header"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Footer Normal"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Footer + Defer"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Footer + Async"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Conditional scope"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Global"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Front Page"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Specific Page"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Single Post / CPT"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Post Type Archive"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Page Template"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "ACF Flexible Layout"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "ID / slug / template / field:layout"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Duplicate Detected"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Safe"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Copy Enqueue"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:97
+msgid "Dequeue Snippet"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:99
+msgid "File limit reached — raise scan_file_limit in Settings."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:105
+msgid "Live frontend weight check"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:105
+msgid "Render-blocking assets, oversized files, and images missing dimensions that affect Core Web Vitals."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:105
+msgid "Scanned %s."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:107
+msgid "scripts"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:108
+msgid "blocking scripts"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:109
+msgid "stylesheets"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:110
+msgid "blocking styles"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:111
+msgid "images w/o dims"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:112
+msgid "images w/o alt"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:113
+msgid "font hints"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:114
+msgid "local assets"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:115
+msgid "size budget"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:116 includes/class-frontend-bar.php:431 includes/class-frontend-bar.php:433
+msgid "over budget"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:117
+msgid "flagged"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:119
+msgid "Flagged"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:120
+msgid "Images missing width/height (CLS risk)"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:121
+msgid "Images missing alt attribute (a11y)"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:123
+msgid "Fonts & Preloads"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:124
+msgid "Font stylesheets: %1$d · Font preloads: %2$d · Inline @font-face: %3$d"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:126
+msgid "Duplicate URLs on page"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:132
+msgid "Duplicate library guard"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:132
+msgid "Same library loaded twice (theme + runtime) wastes bytes and can double-initialise."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:133
+msgid "No duplicate library matches detected."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:134
+msgid "Library"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:134
+msgid "Matches"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:135
+msgid "Duplicate"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:137
+msgid "Page path or URL (blank = homepage)"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:137
+msgid "Re-run live frontend weight check"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:137
+msgid "Cached 10 minutes per URL."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:142
+msgid "Conditional enqueue generator"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:144 admin/views/assets-enqueue.php:159
+msgid "Handle"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:145
+msgid "Theme-relative path"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:146
+msgid "Dependencies (comma)"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:147
+msgid "Strategy"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:148
+msgid "Footer"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:148
+msgid "filemtime() version"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:149
+msgid "Load only when"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:149
+msgid "Every page"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:149
+msgid "Specific page (ID/slug)"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:149
+msgid "Singular post type"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:149
+msgid "Post type archive"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:149
+msgid "Page template"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:149
+msgid "Post contains ACF block"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:149
+msgid "Flexible layout present"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:150
+msgid "Value"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:151
+msgid "Flexible field"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:151
+msgid "Layout"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:152
+msgid "Generate"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:157
+msgid "Duplicate-safe library enqueue"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:160
+msgid "Path"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:161
+msgid "Deps"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:162
+msgid "Generate guarded snippet"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:166
+msgid "Core Asset Dequeue Toggles"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:168
+msgid "Handle(s) to dequeue, comma-separated"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:169
+msgid "Dequeue wp-block-library"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:170
+msgid "Disable WP Emojis"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:171
+msgid "Generates dequeue/deregister code at priority 100. Core jQuery is never dequeued — the generator refuses it with an explanatory comment."
+msgstr ""
+
+#: admin/views/assets-enqueue.php:172
+msgid "Generate dequeue snippet"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:176
+msgid "Safe jQuery & Double-Init Helper"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:177
+msgid "Component namespace"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:178
+msgid "Paste raw jQuery / JS snippet (optional)"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:179
+msgid "Wrap Safely with data-initialized"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:183
+msgid "Generated PHP"
+msgstr ""
+
+#: admin/views/assets-enqueue.php:184
+msgid "Generated JS"
+msgstr ""
+
+#: admin/views/code-auditor.php:17
+msgid "Baseline saved (%d findings)."
+msgstr ""
+
+#: admin/views/code-auditor.php:20
+msgid "Baseline cleared."
+msgstr ""
+
+#: admin/views/code-auditor.php:61 admin/views/partials/sidenav.php:8
+msgid "Code & Query Auditor"
+msgstr ""
+
+#: admin/views/code-auditor.php:62
+msgid "Read-only scan of the active theme. Nothing is edited automatically — use Old vs Refined below, apply manually, then re-run verification."
+msgstr ""
+
+#: admin/views/code-auditor.php:66
+msgid "Scope"
+msgstr ""
+
+#: admin/views/code-auditor.php:66 admin/views/dashboard.php:117
+msgid "Active Theme"
+msgstr ""
+
+#: admin/views/code-auditor.php:66
+msgid "Specific Subfolder"
+msgstr ""
+
+#: admin/views/code-auditor.php:67
+msgid "Subfolder path"
+msgstr ""
+
+#: admin/views/code-auditor.php:68
+msgid "Checks"
+msgstr ""
+
+#: admin/views/code-auditor.php:70 admin/views/info.php:83
+msgid "Missing wp_reset_postdata()"
+msgstr ""
+
+#: admin/views/code-auditor.php:71
+msgid "Unbounded -1 Query"
+msgstr ""
+
+#: admin/views/code-auditor.php:72
+msgid "Missing no_found_rows"
+msgstr ""
+
+#: admin/views/code-auditor.php:73
+msgid "Escaping & Input"
+msgstr ""
+
+#: admin/views/code-auditor.php:74
+msgid "Deprecated / Removed APIs"
+msgstr ""
+
+#: admin/views/code-auditor.php:75
+msgid "Security Risks"
+msgstr ""
+
+#: admin/views/code-auditor.php:76
+msgid "All Other Rules"
+msgstr ""
+
+#: admin/views/code-auditor.php:77
+msgid "Slug / Rewrite Risks"
+msgstr ""
+
+#: admin/views/code-auditor.php:79
+msgid "Run Theme & Query Audit"
+msgstr ""
+
+#: admin/views/code-auditor.php:89
+msgid "Export findings JSON"
+msgstr ""
+
+#: admin/views/code-auditor.php:90
+msgid "Exports the findings above (current scope + checks) as a structured JSON file."
+msgstr ""
+
+#: admin/views/code-auditor.php:95
+msgid "Baseline:"
+msgstr ""
+
+#: admin/views/code-auditor.php:95
+msgid "saved %1$s · +%2$d new · −%3$d resolved since baseline."
+msgstr ""
+
+#: admin/views/code-auditor.php:95
+msgid "Clear baseline"
+msgstr ""
+
+#: admin/views/code-auditor.php:96
+msgid "%d new finding(s)"
+msgstr ""
+
+#: admin/views/code-auditor.php:97
+msgid "%d resolved since baseline"
+msgstr ""
+
+#: admin/views/code-auditor.php:100
+msgid "Save current findings as baseline"
+msgstr ""
+
+#: admin/views/code-auditor.php:100
+msgid "Later runs show +new / −resolved counts against this snapshot."
+msgstr ""
+
+#: admin/views/code-auditor.php:104
+msgid "Copyable summary (counts by rule)"
+msgstr ""
+
+#: admin/views/code-auditor.php:119
+msgid "files scanned"
+msgstr ""
+
+#: admin/views/code-auditor.php:120
+msgid "queries this page"
+msgstr ""
+
+#: admin/views/code-auditor.php:121
+msgid "findings"
+msgstr ""
+
+#: admin/views/code-auditor.php:125
+msgid "PHP files scanned"
+msgstr ""
+
+#: admin/views/code-auditor.php:126
+msgid "critical"
+msgstr ""
+
+#: admin/views/code-auditor.php:127
+msgid "warnings"
+msgstr ""
+
+#: admin/views/code-auditor.php:128
+msgid "notices"
+msgstr ""
+
+#: admin/views/code-auditor.php:131
+msgid "No issues found by the current rules."
+msgstr ""
+
+#: admin/views/code-auditor.php:132
+msgid "Critical"
+msgstr ""
+
+#: admin/views/code-auditor.php:132
+msgid "Warning"
+msgstr ""
+
+#: admin/views/code-auditor.php:132
+msgid "Notice"
+msgstr ""
+
+#: admin/views/code-auditor.php:132
+msgid "Filter results"
+msgstr ""
+
+#: admin/views/code-auditor.php:132
+msgid "Filter by rule, file or code…"
+msgstr ""
+
+#: admin/views/code-auditor.php:134
+msgid "Issue Type"
+msgstr ""
+
+#: admin/views/code-auditor.php:134
+msgid "File & Line"
+msgstr ""
+
+#: admin/views/code-auditor.php:134
+msgid "Why It Matters"
+msgstr ""
+
+#: admin/views/code-auditor.php:134
+msgid "Recommended Fix"
+msgstr ""
+
+#: admin/views/code-auditor.php:134 admin/views/code-auditor.php:141
+msgid "Inspect"
+msgstr ""
+
+#: admin/views/code-auditor.php:147
+msgid "Side-by-Side Comparison"
+msgstr ""
+
+#: admin/views/code-auditor.php:147
+msgid "Click Inspect on any finding to compare existing theme code with the refined WordPress code."
+msgstr ""
+
+#: admin/views/code-auditor.php:149
+msgid "Current Code"
+msgstr ""
+
+#: admin/views/code-auditor.php:150
+msgid "Refined Modern Code"
+msgstr ""
+
+#: admin/views/code-auditor.php:154
+msgid "WP_Query and echo/superglobal checks are statement/token based; other checks are patterns. A flagged line is a prompt to verify. Prefer new WP_Query() + wp_reset_postdata() + no_found_rows for non-paginated lists."
+msgstr ""
+
+#: admin/views/code-auditor.php:158
+msgid "Registered CPT / Taxonomy slugs"
+msgstr ""
+
+#: admin/views/code-auditor.php:159 admin/views/code-auditor.php:171 admin/views/dashboard.php:207
+msgid "Slug"
+msgstr ""
+
+#: admin/views/code-auditor.php:159
+msgid "Label"
+msgstr ""
+
+#: admin/views/code-auditor.php:159
+msgid "Rewrite"
+msgstr ""
+
+#: admin/views/code-auditor.php:161
+msgid "check"
+msgstr ""
+
+#: admin/views/code-auditor.php:170
+msgid "Slug & rewrite validator"
+msgstr ""
+
+#: admin/views/code-auditor.php:172
+msgid "Kind"
+msgstr ""
+
+#: admin/views/code-auditor.php:173
+msgid "Validate"
+msgstr ""
+
+#: admin/views/code-auditor.php:174
+msgid "No issues."
+msgstr ""
+
+#: admin/views/code-auditor.php:175
+msgid "Also audit flush_rewrite_rules() calls in the scan above — keep them behind activation or an explicit admin action."
+msgstr ""
+
+#: admin/views/code-auditor.php:179
+msgid "Slug examples"
+msgstr ""
+
+#: admin/views/code-auditor.php:187
+msgid "Post types: max 20 characters (WordPress truncates longer slugs). Taxonomies: max 32. Rewrite slugs over ~100 characters deserve a conflict check. Registered slugs above are audited live on every load."
+msgstr ""
+
+#: admin/views/dashboard.php:20
+msgid "Theme created."
+msgstr ""
+
+#: admin/views/dashboard.php:32
+msgid "Block scaffolded. Add the registration snippet below to functions.php."
+msgstr ""
+
+#: admin/views/dashboard.php:35
+msgid " /acf-json/ ready: %s"
+msgstr ""
+
+#: admin/views/dashboard.php:45
+msgid "Registration for %s is already in functions.php."
+msgstr ""
+
+#: admin/views/dashboard.php:47
+msgid "Registration appended to functions.php (%s)."
+msgstr ""
+
+#: admin/views/dashboard.php:49
+msgid "Could not append to functions.php (not writable?)."
+msgstr ""
+
+#: admin/views/dashboard.php:52
+msgid "Classic blocks are included with get_template_part() — snippet shown below instead of appending."
+msgstr ""
+
+#: admin/views/dashboard.php:57
+msgid "ACF JSON folder ready: %s"
+msgstr ""
+
+#: admin/views/dashboard.php:57
+msgid "Active theme is not writable; ACF JSON sync unavailable."
+msgstr ""
+
+#: admin/views/dashboard.php:63 admin/views/dashboard.php:75
+msgid "Could not delete that file."
+msgstr ""
+
+#: admin/views/dashboard.php:65
+msgid "Deleted generated file: %s"
+msgstr ""
+
+#: admin/views/dashboard.php:71
+msgid "Its functions.php registration was also removed."
+msgstr ""
+
+#: admin/views/dashboard.php:76
+msgid "That file is not in the generated-files list."
+msgstr ""
+
+#: admin/views/dashboard.php:81
+msgid "Removed block registration from functions.php: %s"
+msgstr ""
+
+#: admin/views/dashboard.php:106
+msgid "%1$d active · inc/acfcs-asset-rules.php"
+msgstr ""
+
+#: admin/views/dashboard.php:106
+msgid "none saved"
+msgstr ""
+
+#: admin/views/dashboard.php:107
+msgid "Inactive"
+msgstr ""
+
+#: admin/views/dashboard.php:107 includes/class-frontend-bar.php:493
+msgid "Advanced Custom Fields is not active."
+msgstr ""
+
+#: admin/views/dashboard.php:108 admin/views/partials/header.php:11
+msgid "ACF PRO"
+msgstr ""
+
+#: admin/views/dashboard.php:109 admin/views/partials/header.php:15
+msgid "ACF Free"
+msgstr ""
+
+#: admin/views/dashboard.php:114 admin/views/partials/header.php:25 includes/class-plugin.php:575 includes/class-plugin.php:576
+msgid "ACF CraftStudio"
+msgstr ""
+
+#: admin/views/dashboard.php:115
+msgid "Scaffold themes, generate ACF template code and blocks, load assets only where they are used, and audit theme queries before they hurt Core Web Vitals."
+msgstr ""
+
+#: admin/views/dashboard.php:118
+msgid "ACF Status"
+msgstr ""
+
+#: admin/views/dashboard.php:119
+msgid "Scripts Scanned"
+msgstr ""
+
+#: admin/views/dashboard.php:119
+msgid "enqueue calls in active theme"
+msgstr ""
+
+#: admin/views/dashboard.php:120
+msgid "Audit Issues Found"
+msgstr ""
+
+#: admin/views/dashboard.php:120
+msgid "%s DB queries on this page"
+msgstr ""
+
+#: admin/views/dashboard.php:121
+msgid "Generated Files"
+msgstr ""
+
+#: admin/views/dashboard.php:121
+msgid "in active theme"
+msgstr ""
+
+#: admin/views/dashboard.php:122
+msgid "Asset Budget"
+msgstr ""
+
+#: admin/views/dashboard.php:122
+msgid "weight-check flag threshold"
+msgstr ""
+
+#: admin/views/dashboard.php:127
+msgid "Environment"
+msgstr ""
+
+#: admin/views/dashboard.php:129
+msgid "WordPress"
+msgstr ""
+
+#: admin/views/dashboard.php:130
+msgid "Active theme"
+msgstr ""
+
+#: admin/views/dashboard.php:131
+msgid "Theme version"
+msgstr ""
+
+#: admin/views/dashboard.php:132
+msgid "Parent theme"
+msgstr ""
+
+#: admin/views/dashboard.php:133
+msgid "Parent version"
+msgstr ""
+
+#: admin/views/dashboard.php:134
+msgid "Site URL"
+msgstr ""
+
+#: admin/views/dashboard.php:135
+msgid "Admin URL"
+msgstr ""
+
+#: admin/views/dashboard.php:136
+msgid "Site title"
+msgstr ""
+
+#: admin/views/dashboard.php:137
+msgid "Tagline"
+msgstr ""
+
+#: admin/views/dashboard.php:138 admin/views/dashboard.php:140 admin/views/dashboard.php:141 admin/views/dashboard.php:148 admin/views/dashboard.php:149 admin/views/dashboard.php:150 includes/class-frontend-bar.php:452 includes/class-frontend-bar.php:453
+msgid "on"
+msgstr ""
+
+#: admin/views/dashboard.php:138 admin/views/dashboard.php:140 admin/views/dashboard.php:141 admin/views/dashboard.php:148 admin/views/dashboard.php:149 admin/views/dashboard.php:150 includes/class-frontend-bar.php:452 includes/class-frontend-bar.php:453
+msgid "off"
+msgstr ""
+
+#: admin/views/dashboard.php:139
+msgid "PHP max execution"
+msgstr ""
+
+#: admin/views/dashboard.php:140
+msgid "WP multisite"
+msgstr ""
+
+#: admin/views/dashboard.php:141
+msgid "Object cache"
+msgstr ""
+
+#: admin/views/dashboard.php:142
+msgid "Page load"
+msgstr ""
+
+#: admin/views/dashboard.php:143
+msgid "Queries"
+msgstr ""
+
+#: admin/views/dashboard.php:144
+msgid "Timezone"
+msgstr ""
+
+#: admin/views/dashboard.php:145
+msgid "Date format"
+msgstr ""
+
+#: admin/views/dashboard.php:146
+msgid "Time format"
+msgstr ""
+
+#: admin/views/dashboard.php:147
+msgid "Current user"
+msgstr ""
+
+#: admin/views/dashboard.php:151
+msgid "Posts per page"
+msgstr ""
+
+#: admin/views/dashboard.php:152
+msgid "Default role"
+msgstr ""
+
+#: admin/views/dashboard.php:153
+msgid "WP environment"
+msgstr ""
+
+#: admin/views/dashboard.php:154
+msgid "Site language"
+msgstr ""
+
+#: admin/views/dashboard.php:155
+msgid "Active plugins"
+msgstr ""
+
+#: admin/views/dashboard.php:156
+msgid "Published posts"
+msgstr ""
+
+#: admin/views/dashboard.php:157
+msgid "Published pages"
+msgstr ""
+
+#: admin/views/dashboard.php:158
+msgid "Media attachments"
+msgstr ""
+
+#: admin/views/dashboard.php:159
+msgid "Categories"
+msgstr ""
+
+#: admin/views/dashboard.php:160
+msgid "Tags"
+msgstr ""
+
+#: admin/views/dashboard.php:161
+msgid "Users"
+msgstr ""
+
+#: admin/views/dashboard.php:162
+msgid "Inactive plugins"
+msgstr ""
+
+#: admin/views/dashboard.php:163
+msgid "Total plugins"
+msgstr ""
+
+#: admin/views/dashboard.php:164
+msgid "Approved comments"
+msgstr ""
+
+#: admin/views/dashboard.php:165
+msgid "Pending comments"
+msgstr ""
+
+#: admin/views/dashboard.php:166
+msgid "Spam comments"
+msgstr ""
+
+#: admin/views/dashboard.php:167
+msgid "Trashed comments"
+msgstr ""
+
+#: admin/views/dashboard.php:168
+msgid "Total comments"
+msgstr ""
+
+#: admin/views/dashboard.php:169
+msgid "Trashed posts"
+msgstr ""
+
+#: admin/views/dashboard.php:170
+msgid "Draft posts"
+msgstr ""
+
+#: admin/views/dashboard.php:171
+msgid "Private posts"
+msgstr ""
+
+#: admin/views/dashboard.php:172
+msgid "Pending posts"
+msgstr ""
+
+#: admin/views/dashboard.php:173
+msgid "Future posts"
+msgstr ""
+
+#: admin/views/dashboard.php:174
+msgid "Auto-draft posts"
+msgstr ""
+
+#: admin/views/dashboard.php:175
+msgid "Auto-draft pages"
+msgstr ""
+
+#: admin/views/dashboard.php:176
+msgid "Total posts"
+msgstr ""
+
+#: admin/views/dashboard.php:177
+msgid "Total pages"
+msgstr ""
+
+#: admin/views/dashboard.php:178
+msgid "Draft pages"
+msgstr ""
+
+#: admin/views/dashboard.php:179
+msgid "Pending pages"
+msgstr ""
+
+#: admin/views/dashboard.php:180
+msgid "Private pages"
+msgstr ""
+
+#: admin/views/dashboard.php:181
+msgid "Trash pages"
+msgstr ""
+
+#: admin/views/dashboard.php:182
+msgid "Future pages"
+msgstr ""
+
+#: admin/views/dashboard.php:183
+msgid "Not active"
+msgstr ""
+
+#: admin/views/dashboard.php:184
+msgid "ACF JSON dir"
+msgstr ""
+
+#: admin/views/dashboard.php:185
+msgid "Asset rules"
+msgstr ""
+
+#: admin/views/dashboard.php:186
+msgid "ACF JSON files"
+msgstr ""
+
+#: admin/views/dashboard.php:187
+msgid "PHP"
+msgstr ""
+
+#: admin/views/dashboard.php:188
+msgid "PHP memory limit"
+msgstr ""
+
+#: admin/views/dashboard.php:190
+msgid "Ensure /acf-json/ in active theme"
+msgstr ""
+
+#: admin/views/dashboard.php:193
+msgid "Tools"
+msgstr ""
+
+#: admin/views/dashboard.php:194 admin/views/info.php:57
+msgid "Smart Enqueue & Weight Check"
+msgstr ""
+
+#: admin/views/dashboard.php:196 admin/views/info.php:16 admin/views/settings.php:97 includes/class-plugin.php:613 includes/class-plugin.php:614
+msgid "Code Auditor"
+msgstr ""
+
+#: admin/views/dashboard.php:197 admin/views/partials/sidenav.php:20 includes/class-plugin.php:622 includes/class-plugin.php:623
+msgid "Info & Guide"
+msgstr ""
+
+#: admin/views/dashboard.php:198
+msgid "Developer: Akhtar Ali · web.aliakhtar@gmail.com"
+msgstr ""
+
+#: admin/views/dashboard.php:205
+msgid "Starter / Child Theme Generator"
+msgstr ""
+
+#: admin/views/dashboard.php:206
+msgid "Theme name"
+msgstr ""
+
+#: admin/views/dashboard.php:207 admin/views/dashboard.php:223
+msgid "Lowercase letters, numbers and hyphens only"
+msgstr ""
+
+#: admin/views/dashboard.php:207
+msgid "Auto-filled from the theme name until you edit it."
+msgstr ""
+
+#: admin/views/dashboard.php:208
+msgid "Text Domain / Author"
+msgstr ""
+
+#: admin/views/dashboard.php:208
+msgid "Shown as Author in style.css. Text domain uses the slug above."
+msgstr ""
+
+#: admin/views/dashboard.php:209
+msgid "Theme URI"
+msgstr ""
+
+#: admin/views/dashboard.php:210
+msgid "Author URI"
+msgstr ""
+
+#: admin/views/dashboard.php:210
+msgid "Optional. If left empty with no author, the developer link is used; with a custom author, the line is omitted."
+msgstr ""
+
+#: admin/views/dashboard.php:211 admin/views/info.php:24
+msgid "Starter theme"
+msgstr ""
+
+#: admin/views/dashboard.php:211 admin/views/info.php:25
+msgid "Child theme"
+msgstr ""
+
+#: admin/views/dashboard.php:212
+msgid "Parent (child only, AJAX search)"
+msgstr ""
+
+#: admin/views/dashboard.php:213 admin/views/dashboard.php:227
+msgid "Description"
+msgstr ""
+
+#: admin/views/dashboard.php:214
+msgid "Overwrite existing files"
+msgstr ""
+
+#: admin/views/dashboard.php:215
+msgid "Generate theme"
+msgstr ""
+
+#: admin/views/dashboard.php:216
+msgid "Starter creates style.css, functions.php, header/footer, front-page/page/single/archive/404, template-parts/, inc/, assets/css|js. Child creates style.css + functions.php."
+msgstr ""
+
+#: admin/views/dashboard.php:217
+msgid "Activate in Appearance → Themes"
+msgstr ""
+
+#: admin/views/dashboard.php:222 admin/views/info.php:26
+msgid "ACF Block Scaffolder"
+msgstr ""
+
+#: admin/views/dashboard.php:223
+msgid "Block slug"
+msgstr ""
+
+#: admin/views/dashboard.php:223
+msgid "Auto-filled from the block title until you edit it."
+msgstr ""
+
+#: admin/views/dashboard.php:224
+msgid "Title"
+msgstr ""
+
+#: admin/views/dashboard.php:225
+msgid "Category"
+msgstr ""
+
+#: admin/views/dashboard.php:226
+msgid "Dashicon"
+msgstr ""
+
+#: admin/views/dashboard.php:228
+msgid "Fields (one per line: name|type|Label)"
+msgstr ""
+
+#: admin/views/dashboard.php:233
+msgid "Types: text, textarea, wysiwyg, image, url, link, number, select, boolean, email. Select takes a 4th segment with choices: \"size|select|Size|s:Small, m:Medium, l:Large\"."
+msgstr ""
+
+#: admin/views/dashboard.php:234
+msgid "ACF Block Version"
+msgstr ""
+
+#: admin/views/dashboard.php:235
+msgid "Auto-create /acf-json/ sync"
+msgstr ""
+
+#: admin/views/dashboard.php:236
+msgid "Append registration to functions.php (v3 blocks)"
+msgstr ""
+
+#: admin/views/dashboard.php:237
+msgid "Overwrite existing block files"
+msgstr ""
+
+#: admin/views/dashboard.php:238
+msgid "synced folder exists"
+msgstr ""
+
+#: admin/views/dashboard.php:238
+msgid "not created yet"
+msgstr ""
+
+#: admin/views/dashboard.php:239
+msgid "Scaffold block in active theme"
+msgstr ""
+
+#: admin/views/dashboard.php:240
+msgid "Registration snippet (add to functions.php)"
+msgstr ""
+
+#: admin/views/dashboard.php:245
+msgid "Output Snippets"
+msgstr ""
+
+#: admin/views/dashboard.php:245
+msgid "Copy-ready registration and ACF JSON sync code for your theme functions.php."
+msgstr ""
+
+#: admin/views/dashboard.php:247
+msgid "Last scaffold output:"
+msgstr ""
+
+#: admin/views/dashboard.php:250
+msgid "Generate a theme or block above and its file summary will appear here."
+msgstr ""
+
+#: admin/views/dashboard.php:252
+msgid "ACF JSON sync (save_json / load_json)"
+msgstr ""
+
+#: admin/views/dashboard.php:264
+msgid "Generated Files in Active Theme"
+msgstr ""
+
+#: admin/views/dashboard.php:264
+msgid "Files CraftStudio generated into %s. Remove only works for files in this list."
+msgstr ""
+
+#: admin/views/dashboard.php:266
+msgid "No CraftStudio-generated files found in the active theme yet. Generate a theme, block, asset rules, or snippet and it will appear here."
+msgstr ""
+
+#: admin/views/dashboard.php:268
+msgid "File"
+msgstr ""
+
+#: admin/views/dashboard.php:268
+msgid "Size"
+msgstr ""
+
+#: admin/views/dashboard.php:268
+msgid "Modified"
+msgstr ""
+
+#: admin/views/dashboard.php:268 admin/views/dashboard.php:280
+msgid "Action"
+msgstr ""
+
+#: admin/views/dashboard.php:271
+msgid "Delete %s from the active theme?"
+msgstr ""
+
+#: admin/views/dashboard.php:271
+msgid "Remove"
+msgstr ""
+
+#: admin/views/dashboard.php:279
+msgid "Block Registrations in functions.php"
+msgstr ""
+
+#: admin/views/dashboard.php:279
+msgid "Marker-managed registration snippets appended by the Block Scaffolder. Remove one here when you delete the block files."
+msgstr ""
+
+#: admin/views/dashboard.php:280
+msgid "Block"
+msgstr ""
+
+#: admin/views/dashboard.php:280
+msgid "Line"
+msgstr ""
+
+#: admin/views/dashboard.php:282
+msgid "Remove %s registration from functions.php?"
+msgstr ""
+
+#: admin/views/dashboard.php:282
+msgid "Remove registration"
+msgstr ""
+
+#: admin/views/info.php:7
+msgid "Info & Developer Guide"
+msgstr ""
+
+#: admin/views/info.php:8
+msgid "What every CraftStudio option does, with copy-ready examples. Start here if a screen or toggle is unfamiliar — the short version of each tool is below, with the setting that controls it."
+msgstr ""
+
+#: admin/views/info.php:11
+msgid "Quick start (5 minutes)"
+msgstr ""
+
+#: admin/views/info.php:13 includes/class-plugin.php:586 includes/class-plugin.php:587
+msgid "Dashboard"
+msgstr ""
+
+#: admin/views/info.php:13
+msgid "generate a starter/child theme or an ACF block into your theme. Nothing is overwritten unless you tick “Overwrite”."
+msgstr ""
+
+#: admin/views/info.php:14 includes/class-plugin.php:595 includes/class-plugin.php:596
+msgid "Smart Enqueue"
+msgstr ""
+
+#: admin/views/info.php:14
+msgid "check for duplicate libraries, run the live weight check, then generate conditional enqueue code and paste it into your theme."
+msgstr ""
+
+#: admin/views/info.php:15
+msgid "pick a field group to get an escaped template, or paste static HTML to get field suggestions."
+msgstr ""
+
+#: admin/views/info.php:16
+msgid "scan the active theme, review Old vs Refined suggestions, apply manually, re-scan."
+msgstr ""
+
+#: admin/views/info.php:17
+msgid "Frontend (logged in)"
+msgstr ""
+
+#: admin/views/info.php:17
+msgid "open the Dev Bar (bottom-left) to inspect template, assets, and queries on any page."
+msgstr ""
+
+#: admin/views/info.php:23
+msgid "Dashboard: Theme & Block Generator"
+msgstr ""
+
+#: admin/views/info.php:24
+msgid "creates a complete classic theme: style.css, functions.php, header/footer, front-page/page/single/archive/404, template-parts/, inc/ (setup + enqueue), assets/css|js. Activate it afterwards in Appearance → Themes."
+msgstr ""
+
+#: admin/views/info.php:25
+msgid "creates style.css (with Template: parent) + functions.php that enqueues parent then child styles. Pick the parent from the AJAX search dropdown."
+msgstr ""
+
+#: admin/views/info.php:26
+msgid "creates blocks/<slug>/block.json, render.php, style.css, fields.php in the ACTIVE theme. Field lines use name|type|Label — types: text, textarea, wysiwyg, image, url, link, number, select (4th segment: choices), boolean, email."
+msgstr ""
+
+#: admin/views/info.php:31
+msgid "After scaffolding, add the registration snippet shown in the result to your theme functions.php, then the block appears in the editor. ACF JSON sync (Settings) keeps its fields in /acf-json/."
+msgstr ""
+
+#: admin/views/info.php:32
+msgid "Append registration (v3):"
+msgstr ""
+
+#: admin/views/info.php:32
+msgid "tick “Append registration to functions.php” and the snippet is written into the active theme between ACFCS-BLOCK-REG markers (re-scaffolding detects the marker and skips). The Dashboard card “Block Registrations in functions.php” lets you remove a marker block later; deleting the block’s block.json or render.php also removes its registration. Classic blocks are included with get_template_part() instead, so nothing is appended for them."
+msgstr ""
+
+#: admin/views/info.php:33
+msgid "Generated Files card:"
+msgstr ""
+
+#: admin/views/info.php:33
+msgid "lists everything CraftStudio has generated into the active theme — asset rules, PRO snippets, flexible partials, blocks, marked snippets — with size and modified date. Remove deletes a listed file only (allowlist-checked). Careful: functions.php/style.css appear too when the scaffolder created them; only remove those if you mean to discard the generated theme."
+msgstr ""
+
+#: admin/views/info.php:34
+msgid "ACF CraftStudio Dashboard with KPI tiles, theme and block generators"
+msgstr ""
+
+#: admin/views/info.php:39
+msgid "Turns a field group into escaped template PHP. Every output is escaped by context — that is the point of the tool."
+msgstr ""
+
+#: admin/views/info.php:48
+msgid "HTML → ACF mapper:"
+msgstr ""
+
+#: admin/views/info.php:48
+msgid "paste static HTML; headings become text fields, images an image field, links link fields, repeated blocks suggest a Repeater. You get a field table, a ready snippet, and a downloadable fields JSON (save it straight into acf-json/, or import it back via Import Group JSON above)."
+msgstr ""
+
+#: admin/views/info.php:49
+msgid "Flexible partials:"
+msgstr ""
+
+#: admin/views/info.php:49
+msgid "writes template-parts/flexible/<layout>.php plus a dispatcher that loops the flexible field and includes the matching partial (partials use get_sub_field())."
+msgstr ""
+
+#: admin/views/info.php:50
+msgid "ACF PRO extras:"
+msgstr ""
+
+#: admin/views/info.php:50
+msgid "Repeater, Flexible Content, Clone, Gallery, and Options Pages are ACF PRO features. This plugin detects PRO in the top bar (green ACF PRO pill) and adds an Options Pages shortcut there when active; generation for repeater/flexible/clone/gallery fields works the same on Free (the generated code is plain PHP), you just cannot create those field types in the ACF admin without PRO. ACF Blocks (block.json) also require PRO — on Free, use the Classic template part + shortcode path instead. The PRO snippet generators on this page emit guarded acf_add_options_page() / acf_form() code you can copy, download, or write straight into the theme (inc/acfcs-options-page.php and template-parts/acfcs-front-form.php, overwrite-guarded). The front-form snippet includes the required acf_form_head() call for the top of the template."
+msgstr ""
+
+#: admin/views/info.php:51
+msgid "Group JSON export:"
+msgstr ""
+
+#: admin/views/info.php:51
+msgid "download any field group (including nested repeater/flexible sub-fields, post IDs stripped) as pretty JSON — drop it into your theme acf-json/ folder for local sync and version control, like ACF’s own JSON files. The companion Import form on the Generator page recreates a group from such a file via ACF’s importer, and the export result card can also save the JSON directly into the active theme’s acf-json/ folder (overwrite-guarded) for local sync. “Download all groups (.zip)” exports every group at once, and Import accepts a .zip of group JSON files to recreate them all in one upload."
+msgstr ""
+
+#: admin/views/info.php:52
+msgid "ACF Code Builder with HTML editor and generated escaped PHP"
+msgstr ""
+
+#: admin/views/info.php:53
+msgid "Generation options:"
+msgstr ""
+
+#: admin/views/info.php:53
+msgid "Image Return Type (Array/URL/ID), Template Partial Name, Escaping Strictness, Include Escaping / Empty Checks / wp_reset_postdata() toggles, and Loop Type (Single, Repeater, Flexible, or a Custom WP_Query loop — mismatched loop types warn in the output). Field types covered: text, textarea, WYSIWYG, image, gallery, file, link, URL/email, number, select/checkbox/radio, true/false, repeater, flexible, clone, relationship/post object, taxonomy, user, oEmbed, and Google Map."
+msgstr ""
+
+#: admin/views/info.php:58
+msgid "Inventory"
+msgstr ""
+
+#: admin/views/info.php:58
+msgid "every wp_enqueue_*/wp_register_* call found in the active theme."
+msgstr ""
+
+#: admin/views/info.php:59
+msgid "Duplicate guard"
+msgstr ""
+
+#: admin/views/info.php:59
+msgid "flags two copies of swiper/slick/gsap/bootstrap/aos/jQuery… across theme + runtime. The guarded generator checks wp_script_is() and registered URLs before enqueueing — never deregister core jQuery."
+msgstr ""
+
+#: admin/views/info.php:60
+msgid "Conditional loading"
+msgstr ""
+
+#: admin/views/info.php:60
+msgid "load an asset only on a page, post type, template, when the post contains an ACF block, or when a Flexible layout is present — with filemtime() versioning and defer/async in the footer."
+msgstr ""
+
+#: admin/views/info.php:63
+msgid "Safe JS"
+msgstr ""
+
+#: admin/views/info.php:63
+msgid "generates the callback so it runs once:"
+msgstr ""
+
+#: admin/views/info.php:70
+msgid "Persistent asset rules"
+msgstr ""
+
+#: admin/views/info.php:70
+msgid "each inventory row has Load & Strategy and Conditional Scope selects (styles have no strategy). “Save Asset Rules” writes inc/acfcs-asset-rules.php into the active theme (dequeue + re-enqueue transformed at priority 100; core jQuery is never dequeued) and the plugin loads it automatically, so row choices apply on the frontend. Editing any row highlights the Save button until you save."
+msgstr ""
+
+#: admin/views/info.php:71
+msgid "Live weight check"
+msgstr ""
+
+#: admin/views/info.php:71
+msgid "fetches your homepage and flags render-blocking scripts/styles, files over your size budget (Settings → Asset Weight Check, default 100 KB — the budget tile in the card shows the active value), duplicate library URLs, and images missing width/height (layout shift). Cached 10 minutes; “Re-run” forces a fresh scan."
+msgstr ""
+
+#: admin/views/info.php:72
+msgid "Smart Enqueue inventory table with loading strategies and duplicate badges"
+msgstr ""
+
+#: admin/views/info.php:76
+msgid "Code Auditor & Dev Bar"
+msgstr ""
+
+#: admin/views/info.php:77
+msgid "Read-only scan of the active theme. Nothing is edited for you — each issue shows Old code vs a Refined option to apply manually:"
+msgstr ""
+
+#: admin/views/info.php:79
+msgid "Check"
+msgstr ""
+
+#: admin/views/info.php:79
+msgid "Why it matters"
+msgstr ""
+
+#: admin/views/info.php:81
+msgid "Breaks the main query/pagination — use new WP_Query()."
+msgstr ""
+
+#: admin/views/info.php:82
+msgid "Loads every record — cap it or paginate."
+msgstr ""
+
+#: admin/views/info.php:83
+msgid "Corrupts the global $post after secondary loops."
+msgstr ""
+
+#: admin/views/info.php:84
+msgid "Non-paginated lists skip an extra COUNT query."
+msgstr ""
+
+#: admin/views/info.php:85
+msgid "Unescaped echo / unsanitized $_* / missing nonce"
+msgstr ""
+
+#: admin/views/info.php:85
+msgid "XSS and CSRF risks — escape by context, verify nonces."
+msgstr ""
+
+#: admin/views/info.php:86
+msgid "Reserved slugs, unguarded flush_rewrite_rules()"
+msgstr ""
+
+#: admin/views/info.php:86
+msgid "Broken permalinks and slow requests."
+msgstr ""
+
+#: admin/views/info.php:87
+msgid "Removed in PHP 7/8 or deprecated in WP — fatal errors or dead code on modern stacks."
+msgstr ""
+
+#: admin/views/info.php:88
+msgid "Variable-overwrite, path-traversal and worker-blocking risks — use fixed allowlisted paths and explicit variables."
+msgstr ""
+
+#: admin/views/info.php:89
+msgid "Redirect without exit (wp_redirect / header Location)"
+msgstr ""
+
+#: admin/views/info.php:89
+msgid "Execution continues after the redirect, defeating it and leaking output."
+msgstr ""
+
+#: admin/views/info.php:90
+msgid "Wrong escaper context (esc_html in attributes, <?= short echoes), POST forms without nonce, missing ABSPATH guard"
+msgstr ""
+
+#: admin/views/info.php:90
+msgid "Context-mismatched escaping, CSRF exposure, and directly-accessible files. Check toggles in the scan toolbar select which groups run."
+msgstr ""
+
+#: admin/views/info.php:92
+msgid "Dev Bar (frontend, admins only):"
+msgstr ""
+
+#: admin/views/info.php:92
+msgid "Template tab = hierarchy + actually-loaded PHP template parts + body classes + the resolved block template and its parts (header/footer/…) on block themes; Assets tab = enqueued handles with defer/async and footer badges + duplicate warnings; Query tab = query count/time (enable SAVEQUERIES in wp-config.php for recent SQL, slow-query and duplicate highlights); ACF tab = matched field groups for the current post and acf-json count; REST tab = routes and namespaces. Quick-toggle it from the top bar on any CraftStudio page, or configure position/mobile visibility in Settings."
+msgstr ""
+
+#: admin/views/info.php:93
+msgid "Code and Query Auditor findings table"
+msgstr ""
+
+#: admin/views/info.php:94
+msgid "Frontend Dev Bar inspector on a page"
+msgstr ""
+
+#: admin/views/info.php:95
+msgid "Checks groups & export:"
+msgstr ""
+
+#: admin/views/info.php:95
+msgid "the scan toolbar groups all 28 rules into 9 checkbox groups (query, reset, unbounded, no-found-rows, escaping/input, deprecated/removed APIs, security risks, slug risks, and an “All Other Rules” catch-all) so newer rules stay reachable after Run. “Export findings JSON” downloads the exact findings shown (after a Run it mirrors your scope + checked groups) as acfcs-audit-*.json. Save a baseline to track +new / −resolved findings across runs (expandable lists in the banner). The copyable summary at the top includes per-rule and per-file counts, scope/checks, and baseline diff when saved, plus site/theme/PHP/user/memory/queries/object-cache/page-time/language/timezone/date-format/time-format/SAVEQUERIES/WP_DEBUG/WP_DEBUG_DISPLAY/posts-per-page/site-title/tagline/published-posts/media/categories/users/comments/spam/pending/trashed/total/post-trash/draft/pending/auto-draft/draft-pages/private-pages/future-pages/pending-pages/total-posts/total-pages/parent-theme/parent-version/active-plugins/inactive-plugins context lines."
+msgstr ""
+
+#: admin/views/info.php:96
+msgid "Dev Bar REST tab & diagnostics:"
+msgstr ""
+
+#: admin/views/info.php:96
+msgid "the REST tab shows registered route/namespace counts (cached hourly), the endpoint URL and prefix, and whether the current request is a REST request. “Copy diagnostics report” copies a plain-text summary (template, queries, assets, REST) for bug reports. The Assets tab shows per-item local sizes, the local total, the largest asset, and over-budget pills against the Settings budget; the Template tab names the current post (ID, title, type, status) and the request context (front page / singular / archive / search / 404) and the loaded template file."
+msgstr ""
+
+#: admin/views/info.php:101
+msgid "Settings reference"
+msgstr ""
+
+#: admin/views/info.php:103
+msgid "Option"
+msgstr ""
+
+#: admin/views/info.php:103
+msgid "Default"
+msgstr ""
+
+#: admin/views/info.php:103
+msgid "What it does"
+msgstr ""
+
+#: admin/views/info.php:105 admin/views/settings.php:35 admin/views/settings.php:38
+msgid "Enable Dev Bar"
+msgstr ""
+
+#: admin/views/info.php:105
+msgid "Shows the frontend inspector to administrators."
+msgstr ""
+
+#: admin/views/info.php:106 admin/views/settings.php:43 admin/views/settings.php:46
+msgid "Show query summary in Dev Bar"
+msgstr ""
+
+#: admin/views/info.php:106
+msgid "Shows current-request query count and main-query details on the Dev Bar Query tab. Enable SAVEQUERIES in wp-config.php for recent SQL, slow-query (>5 ms) flags, and duplicate detection."
+msgstr ""
+
+#: admin/views/info.php:107
+msgid "Dev Bar position / Hide on small screens"
+msgstr ""
+
+#: admin/views/info.php:107
+msgid "Docks the Dev Bar at bottom-left, bottom-right, or top-right, and optionally hides it below 640px viewport width."
+msgstr ""
+
+#: admin/views/info.php:108
+msgid "Sync to /acf-json/"
+msgstr ""
+
+#: admin/views/info.php:108
+msgid "Uses the active theme acf-json folder as ACF local-JSON save/load point (when writable)."
+msgstr ""
+
+#: admin/views/info.php:109 admin/views/settings.php:89
+msgid "Zidan Select styling (CDN)"
+msgstr ""
+
+#: admin/views/info.php:109
+msgid "Loads zidan-select@2.6.2 from jsDelivr to style selects (incl. AJAX comboboxes), switches, radio pills, steppers and text fields on CraftStudio pages only. Turn off if your host blocks CDNs — native WP controls remain."
+msgstr ""
+
+#: admin/views/info.php:110 admin/views/settings.php:101
+msgid "Theme scan file limit"
+msgstr ""
+
+#: admin/views/info.php:110
+msgid "Max PHP files the Auditor/Enqueue scanners read (50–2000). Raise for very large themes."
+msgstr ""
+
+#: admin/views/info.php:111 admin/views/settings.php:115
+msgid "Large-file budget (KB)"
+msgstr ""
+
+#: admin/views/info.php:111
+msgid "Frontend weight check flags scripts/styles over this size (10–2000). Shown as the size-budget tile on Smart Enqueue. Included in settings export/import."
+msgstr ""
+
+#: admin/views/info.php:113
+msgid "Zidan feature map:"
+msgstr ""
+
+#: admin/views/info.php:113
+msgid "select modes by list size, remote AJAX options (themes/field groups), iOS switches, radio button groups, number stepper, text icons/clear. The Zidan file field (compact variant + custom AJAX upload) powers Settings import; phone, range, date pickers and tags mode are intentionally not used — this plugin has no matching fields (see docs/ZIDAN.md in the plugin folder)."
+msgstr ""
+
+#: admin/views/info.php:114
+msgid "CraftStudio Settings cards"
+msgstr ""
+
+#: admin/views/info.php:119
+msgid "Troubleshooting"
+msgstr ""
+
+#: admin/views/info.php:121
+msgid "No field groups listed:"
+msgstr ""
+
+#: admin/views/info.php:121
+msgid "ACF is inactive, or groups are drafts. Publish a group in ACF → Field Groups."
+msgstr ""
+
+#: admin/views/info.php:122
+msgid "“Theme not writable”:"
+msgstr ""
+
+#: admin/views/info.php:122
+msgid "your host/filesystem is read-only — generation and acf-json need a writable theme folder (or FTP credentials configured in wp-config.php)."
+msgstr ""
+
+#: admin/views/info.php:123
+msgid "Inputs look native again:"
+msgstr ""
+
+#: admin/views/info.php:123
+msgid "CDN blocked or Zidan toggle off. Check Settings → Admin Inputs, or hard-refresh (Ctrl+F5)."
+msgstr ""
+
+#: admin/views/info.php:124
+msgid "Weight check stale:"
+msgstr ""
+
+#: admin/views/info.php:124
+msgid "results cache for 10 minutes — use “Re-run live frontend weight check”."
+msgstr ""
+
+#: admin/views/info.php:125
+msgid "Dev Bar missing on frontend:"
+msgstr ""
+
+#: admin/views/info.php:125
+msgid "you must be logged in as an administrator and the Dev Bar toggle must be on."
+msgstr ""
+
+#: admin/views/info.php:130
+msgid "Developer notes & rules"
+msgstr ""
+
+#: admin/views/info.php:132
+msgid "Never deregister core jQuery; wrap callbacks in jQuery(function($){…}) with a data-initialized guard."
+msgstr ""
+
+#: admin/views/info.php:133
+msgid "Check wp_script_is() / registered URLs before enqueueing shared libraries."
+msgstr ""
+
+#: admin/views/info.php:134
+msgid "Version assets with filemtime(); use defer/async + footer placement."
+msgstr ""
+
+#: admin/views/info.php:135
+msgid "Prefer new WP_Query() + wp_reset_postdata() + no_found_rows for lists."
+msgstr ""
+
+#: admin/views/info.php:136
+msgid "Escape output by context; gate admin tools with manage_options + nonces."
+msgstr ""
+
+#: admin/views/info.php:138
+msgid "Developer:"
+msgstr ""
+
+#: admin/views/info.php:139
+msgid "Zidan Select:"
+msgstr ""
+
+#: admin/views/partials/header.php:7
+msgid "ACF Inactive"
+msgstr ""
+
+#: admin/views/partials/header.php:25
+msgid "Developer Toolkit"
+msgstr ""
+
+#: admin/views/partials/header.php:38
+msgid "Options Pages (PRO)"
+msgstr ""
+
+#: admin/views/partials/header.php:54 includes/class-frontend-bar.php:404 includes/class-frontend-bar.php:405
+msgid "Dev Bar"
+msgstr ""
+
+#: admin/views/partials/header.php:58 admin/views/partials/header.php:60
+msgid "Save Changes"
+msgstr ""
+
+#: admin/views/partials/sidenav.php:5
+msgid "Overview & Scaffolder"
+msgstr ""
+
+#: admin/views/partials/sidenav.php:6
+msgid "Assets & JS Guard"
+msgstr ""
+
+#: admin/views/partials/sidenav.php:7
+msgid "ACF Code Builder"
+msgstr ""
+
+#: admin/views/partials/sidenav.php:11
+msgid "ACF CraftStudio sections"
+msgstr ""
+
+#: admin/views/partials/sidenav.php:21 includes/class-plugin.php:631 includes/class-plugin.php:632 includes/class-plugin.php:950
+msgid "Settings"
+msgstr ""
+
+#: admin/views/settings.php:9
+msgid "ACF CraftStudio Settings"
+msgstr ""
+
+#: admin/views/settings.php:10
+msgid "Tune the dev inspector, ACF JSON sync, and admin input styling. Changes apply to administrators only and take effect on save."
+msgstr ""
+
+#: admin/views/settings.php:13 includes/class-plugin.php:298
+msgid "Settings imported successfully."
+msgstr ""
+
+#: admin/views/settings.php:15
+msgid "Import failed — upload a valid ACF CraftStudio settings JSON file (max 64 KB)."
+msgstr ""
+
+#: admin/views/settings.php:20
+msgid "Settings reset to defaults."
+msgstr ""
+
+#: admin/views/settings.php:22
+msgid "Reset cancelled — tick the confirmation box first."
+msgstr ""
+
+#: admin/views/settings.php:31
+msgid "Frontend Dev Bar"
+msgstr ""
+
+#: admin/views/settings.php:31
+msgid "An inspector docked on the frontend, visible only to administrators (manage_options)."
+msgstr ""
+
+#: admin/views/settings.php:36
+msgid "Shows the active template, loaded template parts, enqueued assets, and query summary. Open/closed state and active tab are remembered per user."
+msgstr ""
+
+#: admin/views/settings.php:44
+msgid "Shows the database query count and main-query details on the Dev Bar Query tab (current request only). Turn off to hide them; enable SAVEQUERIES in wp-config.php for a full query log."
+msgstr ""
+
+#: admin/views/settings.php:51
+msgid "Dev Bar position"
+msgstr ""
+
+#: admin/views/settings.php:52
+msgid "Corner where the floating Dev Bar badge docks on the frontend."
+msgstr ""
+
+#: admin/views/settings.php:56
+msgid "Bottom Left"
+msgstr ""
+
+#: admin/views/settings.php:57
+msgid "Bottom Right"
+msgstr ""
+
+#: admin/views/settings.php:58
+msgid "Top Right"
+msgstr ""
+
+#: admin/views/settings.php:65 admin/views/settings.php:68
+msgid "Hide Dev Bar on small screens"
+msgstr ""
+
+#: admin/views/settings.php:66
+msgid "Hides the Dev Bar below 640px viewport width so it does not cover mobile layouts during responsive checks."
+msgstr ""
+
+#: admin/views/settings.php:73
+msgid "ACF Local JSON"
+msgstr ""
+
+#: admin/views/settings.php:73
+msgid "Keep field groups in version control as JSON files inside the active theme."
+msgstr ""
+
+#: admin/views/settings.php:77
+msgid "Sync to active theme /acf-json/"
+msgstr ""
+
+#: admin/views/settings.php:78
+msgid "Adds the theme acf-json folder as an ACF save/load point when the theme directory is writable."
+msgstr ""
+
+#: admin/views/settings.php:80
+msgid "Sync to active theme acf-json"
+msgstr ""
+
+#: admin/views/settings.php:85
+msgid "Admin Inputs"
+msgstr ""
+
+#: admin/views/settings.php:85
+msgid "How form controls on CraftStudio admin pages are presented."
+msgstr ""
+
+#: admin/views/settings.php:90
+msgid "Loads zidan-select@2.6.2 from jsDelivr (github.com/akhtar1985/zidan-select) for selects, switches, radio pills, steppers, and text fields on CraftStudio pages only. Native values stay untouched; turn off if your host blocks external CDNs."
+msgstr ""
+
+#: admin/views/settings.php:92
+msgid "Zidan Select styling"
+msgstr ""
+
+#: admin/views/settings.php:97
+msgid "Limits for the theme code scanner on the Auditor page."
+msgstr ""
+
+#: admin/views/settings.php:102
+msgid "Maximum number of PHP files scanned in the active theme. Higher is more thorough but slower on large themes (50–2000)."
+msgstr ""
+
+#: admin/views/settings.php:111
+msgid "Asset Weight Check"
+msgstr ""
+
+#: admin/views/settings.php:111
+msgid "Threshold for the live frontend weight check on the Smart Enqueue page."
+msgstr ""
+
+#: admin/views/settings.php:116
+msgid "Scripts and styles larger than this are flagged in the weight check. Applies on the next scan — use “Re-run live frontend weight check” to bypass the 10-minute cache (10–2000)."
+msgstr ""
+
+#: admin/views/settings.php:125
+msgid "Export / Import"
+msgstr ""
+
+#: admin/views/settings.php:125
+msgid "Move these settings between sites as one JSON file. Imports run through the same sanitizer as this form."
+msgstr ""
+
+#: admin/views/settings.php:127
+msgid "Export settings"
+msgstr ""
+
+#: admin/views/settings.php:127
+msgid "Download the current CraftStudio options as acf-craftstudio-settings.json."
+msgstr ""
+
+#: admin/views/settings.php:129
+msgid "Download JSON"
+msgstr ""
+
+#: admin/views/settings.php:133
+msgid "Import settings"
+msgstr ""
+
+#: admin/views/settings.php:133
+msgid "Upload a previously exported JSON file. Unknown keys are discarded; values are clamped by the sanitizer."
+msgstr ""
+
+#: admin/views/settings.php:136
+msgid "Import"
+msgstr ""
+
+#: admin/views/settings.php:140
+msgid "Reset to defaults"
+msgstr ""
+
+#: admin/views/settings.php:140
+msgid "Restores every CraftStudio option to its default. Generated theme files (asset rules, blocks, snippets) are NOT deleted."
+msgstr ""
+
+#: admin/views/settings.php:142
+msgid "Yes, reset"
+msgstr ""
+
+#: admin/views/settings.php:143
+msgid "Reset settings"
+msgstr ""
+
+#: admin/views/settings.php:150
+msgid "All admin tools require manage_options and use WordPress nonces. Uninstall removes options and dev-bar user meta; generated theme files are never deleted."
+msgstr ""
+
+#: admin/views/settings.php:151
+msgid "Save Settings"
+msgstr ""
+
+#: includes/class-acf-generator.php:64 includes/class-acf-generator.php:558 includes/class-acf-generator.php:603
+msgid "Field group not found."
+msgstr ""
+
+#: includes/class-acf-generator.php:279
+msgid "Download file"
+msgstr ""
+
+#: includes/class-acf-generator.php:547
+msgid "Could not resolve a safe theme path."
+msgstr ""
+
+#: includes/class-acf-generator.php:570
+msgid "Could not encode group JSON."
+msgstr ""
+
+#: includes/class-acf-generator.php:592
+msgid "ACF is not active."
+msgstr ""
+
+#: includes/class-acf-generator.php:593
+msgid "JSON must be a field group object with a \"key\"."
+msgstr ""
+
+#: includes/class-acf-generator.php:594
+msgid "Group \"fields\" must be an array."
+msgstr ""
+
+#: includes/class-acf-generator.php:597
+msgid "ACF could not import this group (check key/title/fields)."
+msgstr ""
+
+#: includes/class-acf-generator.php:604
+msgid "No Flexible Content field in this group."
+msgstr ""
+
+#: includes/class-asset-manager.php:1090
+msgid "Frontend weight check only scans URLs on this site."
+msgstr ""
+
+#: includes/class-asset-manager.php:1157
+msgid "The scanned page returned HTTP %d or an empty body."
+msgstr ""
+
+#: includes/class-asset-manager.php:1221
+msgid "Render-blocking script in <head> (no defer/async)."
+msgstr ""
+
+#: includes/class-asset-manager.php:1227
+msgid "Large script file (over %d KB)."
+msgstr ""
+
+#: includes/class-asset-manager.php:1290
+msgid "Render-blocking stylesheet in <head>."
+msgstr ""
+
+#: includes/class-asset-manager.php:1296
+msgid "Large stylesheet (over %d KB)."
+msgstr ""
+
+#: includes/class-frontend-bar.php:251
+msgid "Front page"
+msgstr ""
+
+#: includes/class-frontend-bar.php:252
+msgid "Singular"
+msgstr ""
+
+#: includes/class-frontend-bar.php:253
+msgid "Archive"
+msgstr ""
+
+#: includes/class-frontend-bar.php:255
+msgid "404"
+msgstr ""
+
+#: includes/class-frontend-bar.php:256
+msgid "Posts page"
+msgstr ""
+
+#: includes/class-frontend-bar.php:257
+msgid "Index"
+msgstr ""
+
+#: includes/class-frontend-bar.php:405
+msgid "%1$d queries · %2$s s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:405
+msgid "Template inspector"
+msgstr ""
+
+#: includes/class-frontend-bar.php:408
+msgid "Dev Bar sections"
+msgstr ""
+
+#: includes/class-frontend-bar.php:409
+msgid "Template"
+msgstr ""
+
+#: includes/class-frontend-bar.php:410
+msgid "Assets"
+msgstr ""
+
+#: includes/class-frontend-bar.php:411
+msgid "Query"
+msgstr ""
+
+#: includes/class-frontend-bar.php:412
+msgid "ACF"
+msgstr ""
+
+#: includes/class-frontend-bar.php:413
+msgid "REST"
+msgstr ""
+
+#: includes/class-frontend-bar.php:416
+msgid "Copy diagnostics report"
+msgstr ""
+
+#: includes/class-frontend-bar.php:421
+msgid "Template hierarchy"
+msgstr ""
+
+#: includes/class-frontend-bar.php:423
+msgid "Resolved / template parts"
+msgstr ""
+
+#: includes/class-frontend-bar.php:424
+msgid "None detected."
+msgstr ""
+
+#: includes/class-frontend-bar.php:425
+msgid "Block template parts (this template)"
+msgstr ""
+
+#: includes/class-frontend-bar.php:426
+msgid "Body classes"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Post type: %1$s · Page template: %2$s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Block template: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Post: #%1$d %2$s (%3$s, %4$s)"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Theme: %1$s (%2$s) v%3$s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Parent theme: %1$s (%2$s) v%3$s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Active plugins: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Language: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Template file: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Context: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Queried: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Timezone: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Date format: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Time format: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Site title: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:427
+msgid "Tagline: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:430
+msgid "Enqueued scripts"
+msgstr ""
+
+#: includes/class-frontend-bar.php:432
+msgid "Enqueued styles"
+msgstr ""
+
+#: includes/class-frontend-bar.php:434
+msgid "Local enqueued total: %1$s (scripts+styles on disk)."
+msgstr ""
+
+#: includes/class-frontend-bar.php:435
+msgid "Largest local asset: %1$s (%2$s)."
+msgstr ""
+
+#: includes/class-frontend-bar.php:436
+msgid "Size budget: %1$s KB per file (Settings → Asset Weight Check)."
+msgstr ""
+
+#: includes/class-frontend-bar.php:437
+msgid "Possible duplicate libraries"
+msgstr ""
+
+#: includes/class-frontend-bar.php:441
+msgid "Timing"
+msgstr ""
+
+#: includes/class-frontend-bar.php:442
+msgid "Queries: %1$d · Page load: %2$s s · Memory: %3$s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:443
+msgid "Main query"
+msgstr ""
+
+#: includes/class-frontend-bar.php:446
+msgid "Posts: %1$s of %2$s found · %3$s page(s) · %4$s post(s) per page"
+msgstr ""
+
+#: includes/class-frontend-bar.php:447
+msgid "DB query time (SAVEQUERIES): %s · Posts in query: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:450
+msgid "Query summary is turned off (Settings → Show query summary in Dev Bar)."
+msgstr ""
+
+#: includes/class-frontend-bar.php:452
+msgid "PHP memory limit: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:453
+msgid "SAVEQUERIES: %s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:454
+msgid "Enable SAVEQUERIES in wp-config.php for a full query log. Old vs refined for audit issues is in ACF CraftStudio → Code Auditor."
+msgstr ""
+
+#: includes/class-frontend-bar.php:469
+msgid "Duplicate SQL queries detected: %d pattern(s)"
+msgstr ""
+
+#: includes/class-frontend-bar.php:471
+msgid "Recent SQL queries (last 25)"
+msgstr ""
+
+#: includes/class-frontend-bar.php:484
+msgid "slow"
+msgstr ""
+
+#: includes/class-frontend-bar.php:485
+msgid "×%d"
+msgstr ""
+
+#: includes/class-frontend-bar.php:495
+msgid "Matched field groups: %1$d · Theme acf-json files: %2$d"
+msgstr ""
+
+#: includes/class-frontend-bar.php:497
+msgid "No ACF field groups match the current post/screen."
+msgstr ""
+
+#: includes/class-frontend-bar.php:501
+msgid "%d fields"
+msgstr ""
+
+#: includes/class-frontend-bar.php:506
+msgid "Local JSON dir:"
+msgstr ""
+
+#: includes/class-frontend-bar.php:511
+msgid "REST routes: %1$d · Namespaces: %2$d · Prefix: %3$s"
+msgstr ""
+
+#: includes/class-frontend-bar.php:512
+msgid "Endpoint:"
+msgstr ""
+
+#: includes/class-frontend-bar.php:513
+msgid "This is a REST API request."
+msgstr ""
+
+#: includes/class-frontend-bar.php:513
+msgid "This page is a normal request (not REST)."
+msgstr ""
+
+#: includes/class-frontend-bar.php:514
+msgid "Registered namespaces"
+msgstr ""
+
+#: includes/class-plugin.php:288
+msgid "Upload a valid settings JSON file (max 64 KB)."
+msgstr ""
+
+#: includes/class-plugin.php:294
+msgid "Invalid JSON file."
+msgstr ""
+
+#: includes/class-plugin.php:401
+msgid "ZipArchive is not available on this server. Use the single-group Download .json instead."
+msgstr ""
+
+#: includes/class-plugin.php:405
+msgid "No field groups found."
+msgstr ""
+
+#: includes/class-plugin.php:409
+msgid "Could not create a temporary file."
+msgstr ""
+
+#: includes/class-plugin.php:414
+msgid "Could not create the zip archive."
+msgstr ""
+
+#: includes/class-plugin.php:428
+msgid "No groups could be exported."
+msgstr ""
+
+#: includes/class-plugin.php:648
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/class-plugin.php:655
+msgid "The requested view does not exist."
+msgstr ""
+
+#: includes/class-plugin.php:829
+msgid "Copied!"
+msgstr ""
+
+#: includes/class-plugin.php:830
+msgid "Copy code"
+msgstr ""
+
+#: includes/class-plugin.php:831
+msgid "Copy failed. Select the code manually."
+msgstr ""
+
+#: includes/class-plugin.php:935
+msgid "ACF CraftStudio:"
+msgstr ""
+
+#: includes/class-plugin.php:936
+msgid "Advanced Custom Fields is not active. Theme scaffolding, enqueue tools, and auditing still work, but field, block, and flexible-content generation require ACF."
+msgstr ""
+
+#: includes/class-scaffolder.php:51
+msgid "Use a slug of 1–40 lowercase letters, numbers, or hyphens."
+msgstr ""
+
+#: includes/class-scaffolder.php:74 includes/class-scaffolder.php:121
+msgid "WordPress could not initialize the filesystem. Check directory permissions."
+msgstr ""
+
+#: includes/class-scaffolder.php:84
+msgid "Could not create directory: %s"
+msgstr ""
+
+#: includes/class-scaffolder.php:98
+msgid "Could not write file: %s"
+msgstr ""
+
+#: includes/class-scaffolder.php:125
+msgid "The target file does not exist."
+msgstr ""
+
+#: includes/class-scaffolder.php:129
+msgid "Could not delete file: %s"
+msgstr ""
+
+#: includes/class-scaffolder.php:281
+msgid "Invalid block registration name."
+msgstr ""
+
+#: includes/class-scaffolder.php:287
+msgid "functions.php was not found in the active theme."
+msgstr ""
+
+#: includes/class-scaffolder.php:296
+msgid "That block registration was not found in functions.php."
+msgstr ""
+
+#: includes/class-scaffolder.php:302
+msgid "The registration start marker has no matching end marker."
+msgstr ""
+
+#: includes/class-scaffolder.php:326
+msgid "Could not update functions.php (not writable?)."
+msgstr ""
+
+#: includes/class-scaffolder.php:395
+msgid "Theme name is required."
+msgstr ""
+
+#: includes/class-scaffolder.php:405
+msgid "The themes directory is not writable by PHP."
+msgstr ""
+
+#: includes/class-scaffolder.php:415
+msgid "Choose a valid parent theme."
+msgstr ""
+
+#: includes/class-scaffolder.php:421
+msgid "The selected parent theme does not exist."
+msgstr ""
+
+#: includes/class-scaffolder.php:428
+msgid "Could not create the theme directory."
+msgstr ""
+
+#: includes/class-scaffolder.php:704
+msgid "Skip to content"
+msgstr ""
+
+#: includes/class-scaffolder.php:717 includes/class-scaffolder.php:1201
+msgid "Primary menu"
+msgstr ""
+
+#: includes/class-scaffolder.php:757 includes/class-scaffolder.php:1202
+msgid "Footer menu"
+msgstr ""
+
+#: includes/class-scaffolder.php:770
+msgid "All rights reserved."
+msgstr ""
+
+#: includes/class-scaffolder.php:804
+msgid "%s Comment"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-scaffolder.php:816
+msgid "Comments are closed."
+msgstr ""
+
+#: includes/class-scaffolder.php:841
+msgid "Search for:"
+msgstr ""
+
+#: includes/class-scaffolder.php:842
+msgid "Search…"
+msgstr ""
+
+#: includes/class-scaffolder.php:868 includes/class-scaffolder.php:1216
+msgid "Sidebar"
+msgstr ""
+
+#: includes/class-scaffolder.php:964
+msgid "Pages:"
+msgstr ""
+
+#: includes/class-scaffolder.php:1015
+msgid "Previous:"
+msgstr ""
+
+#: includes/class-scaffolder.php:1016
+msgid "Next:"
+msgstr ""
+
+#: includes/class-scaffolder.php:1092
+msgid "Page not found"
+msgstr ""
+
+#: includes/class-scaffolder.php:1095
+msgid "The page you are looking for does not exist. Try a search instead."
+msgstr ""
+
+#: includes/class-scaffolder.php:1152
+msgid "Nothing found"
+msgstr ""
+
+#: includes/class-scaffolder.php:1154
+msgid "No results matched your search. Try different keywords."
+msgstr ""
+
+#: includes/class-scaffolder.php:1156
+msgid "No content has been published yet."
+msgstr ""
+
+#: includes/class-scaffolder.php:1479
+msgid "The active theme directory is not writable."
+msgstr ""
+
+#: includes/class-scaffolder.php:1530
+msgid "A custom %s block built with ACF."
+msgstr ""
+
+#: includes/class-scaffolder.php:1799 includes/class-scaffolder.php:1806
+msgid "Learn more"
+msgstr ""
+
+#: includes/class-scaffolder.php:1812
+msgid "\" . esc_attr( $field["
+msgstr ""
+
+#: includes/class-scaffolder.php:1838
+msgid "{$label}"
+msgstr ""
+
+#: includes/class-scaffolder.php:1848
+msgid "\" . $this->php_string( (string) $opt_label ) . \""
+msgstr ""
