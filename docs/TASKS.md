@@ -187,3 +187,4 @@ all work documented in `.md` so any next AI agent can continue without issues.
 - [x] Senior-review bugfix pass: acfcs-ignore underscore-rule regex, system_checks FS probe guard, import-preview transient→user_meta + uninstall cleanup — lint clean; live verify pending Local DB (2026-12-19)
 
 - [x] WP.org plugin-review scan remediation (2026-12-19): heredocs→strings (27, output-verified), translators comments (77) + ordered placeholders (8), wp_parse_url, wp_count_terms arg, wp_is_writable, Zidan assets bundled locally (OffloadedContent), esc_attr/wp_kses_post output fixes, Author URI header, build-zip dotfile exclusions. Lint + PHPUnit 37/37 + CLI bootstrap verified; synced to E:. NOTE: rebuild release zip before resubmission (owner request required).
+- [x] PluginCheck rescan fix (2026-12-19): deployed plugin dir cleaned to release file set; sync-to-wp.ps1 now excludes all dev-only dirs/files so it stays scan-clean.

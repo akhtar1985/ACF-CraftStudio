@@ -23,8 +23,13 @@ if (-not (Test-Path -LiteralPath $Destination)) {
     New-Item -ItemType Directory -Path $Destination -Force | Out-Null
 }
 
-# /XD excludes dev-only dirs (tests/, tools/ incl. phpunit.phar) from the deployed plugin.
-$robocopyArgs = @($Source, $Destination, "/E", "/XD", "$Source\tests", "$Source\tools", "/R:1", "/W:1", "/NFL", "/NDL", "/NJH", "/NJS")
+# Deployed plugin must match the release zip contents (WP.org scan-clean):
+# exclude dev-only dirs and files so the installed copy never ships them.
+$robocopyArgs = @($Source, $Destination, "/E",
+    "/XD", "$Source\tests", "$Source\tools", "$Source\scripts", "$Source\docs",
+          "$Source\.git", "$Source\.devin", "$Source\.freebuff", "$Source\node_modules",
+    "/XF", "*.zip", ".gitignore", ".env", ".tmp-*", "*.local", "AGENTS.md", "wp-config.php",
+    "/R:1", "/W:1", "/NFL", "/NDL", "/NJH", "/NJS")
 if ($DryRun) { $robocopyArgs += "/L" }
 
 Write-Host "Source : $Source"

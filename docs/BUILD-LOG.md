@@ -804,3 +804,8 @@
 ## 2026-12-19 — Release 1.6.4 (WP.org review remediation)
 - Version bumped to 1.6.4 (header + ACFCS_VERSION + readme Stable tag; merged into existing "1.6.4 (unreleased)" changelog section + review-compliance bullet). POT regenerated.
 - Built `../acf-craftstudio-1.6.4.zip` via scripts/build-zip.php (needs `-d extension=zip` on Local PHP): 36 files, 2,132,883 bytes — verified no dotfiles/docs/tools/tests/scripts in archive; zidan assets + screenshots included.
+
+## 2026-12-19 — PluginCheck rescan fix (deployed-copy hygiene)
+- Second automated scan ran against the DEPLOYED plugin dir (E:\...\plugins\acf-craftstudio) and failed on dev-only files that were never in the release zip: stale acf-craftstudio.zip (compressed_files), scripts/*.php CLI dev scripts (fwrite/escape/direct-access), .freebuff/, docs/, AGENTS.md.
+- Cleaned deployed folder to exactly the release file set (verified: deployed file list == acf-craftstudio-1.6.4.zip contents, plugin still ACTIVE via CLI bootstrap).
+- scripts/sync-to-wp.ps1 now excludes scripts/, docs/, tests/, tools/, .git*/.devin/.freebuff/node_modules dirs and *.zip/.gitignore/.env/.tmp-*/AGENTS.md/wp-config.php files — deployed copy can no longer accumulate dev files.
