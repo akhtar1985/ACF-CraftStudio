@@ -648,7 +648,7 @@ class ACFCS_ACF_Generator {
         }
         foreach(array('key','title') as $req){
             if(empty($data[$req]) || !is_string($data[$req])){
-                $issues[]=array('severity'=>'error','message'=>sprintf(__('Missing or invalid "%s".','acf-craftstudio'),$req));
+                $issues[]=array('severity'=>'error','message'=>sprintf(/* translators: %s: text */ __('Missing or invalid "%s".','acf-craftstudio'),$req));
             }
         }
         if(array_key_exists('fields',$data) && !is_array($data['fields'])){
@@ -661,22 +661,22 @@ class ACFCS_ACF_Generator {
             $issues[]=array('severity'=>'warning','message'=>__('No location rules — this group will never display.','acf-craftstudio'));
         }
         if(!empty($data['key']) && is_string($data['key']) && basename($file,'.json')!==$data['key']){
-            $issues[]=array('severity'=>'warning','message'=>sprintf(__('Filename does not match group key "%s".','acf-craftstudio'),$data['key']));
+            $issues[]=array('severity'=>'warning','message'=>sprintf(/* translators: %s: text */ __('Filename does not match group key "%s".','acf-craftstudio'),$data['key']));
         }
         if(isset($data['fields']) && is_array($data['fields'])){
             $fkeys=array(); $fnames=array(); $fmissing=array();
             $this->field_identifier_audit($data['fields'],$fkeys,$fnames,$fmissing);
             foreach(array_count_values($fkeys) as $k=>$n){
-                if($n>1) $issues[]=array('severity'=>'error','message'=>sprintf(__('Duplicate field key "%s" shared by %d fields.','acf-craftstudio'),$k,$n));
+                if($n>1) $issues[]=array('severity'=>'error','message'=>sprintf(/* translators: 1: text, 2: number */ __('Duplicate field key "%1$s" shared by %2$d fields.','acf-craftstudio'),$k,$n));
             }
             foreach(array_count_values($fnames) as $k=>$n){
-                if($n>1) $issues[]=array('severity'=>'warning','message'=>sprintf(__('Duplicate field name "%s".','acf-craftstudio'),$k));
+                if($n>1) $issues[]=array('severity'=>'warning','message'=>sprintf(/* translators: %s: text */ __('Duplicate field name "%s".','acf-craftstudio'),$k));
             }
             foreach(array_slice($fmissing,0,5) as $mm){
-                $issues[]=array('severity'=>'warning','message'=>sprintf(__('Field %s.','acf-craftstudio'),$mm));
+                $issues[]=array('severity'=>'warning','message'=>sprintf(/* translators: %s: text */ __('Field %s.','acf-craftstudio'),$mm));
             }
             if(count($fmissing)>5){
-                $issues[]=array('severity'=>'warning','message'=>sprintf(__('%d more fields missing key/name.','acf-craftstudio'),count($fmissing)-5));
+                $issues[]=array('severity'=>'warning','message'=>sprintf(/* translators: %d: number */ __('%d more fields missing key/name.','acf-craftstudio'),count($fmissing)-5));
             }
         }
         return $issues;
@@ -731,11 +731,11 @@ class ACFCS_ACF_Generator {
                 $value=isset($rule['value'])?$rule['value']:'';
                 if(!is_string($value)||''===$value) continue;
                 if('post_type'===$param && !in_array($value,$post_types,true)){
-                    $issues[]=array('severity'=>'warning','message'=>sprintf(__('Location targets unregistered post type "%s".','acf-craftstudio'),$value));
+                    $issues[]=array('severity'=>'warning','message'=>sprintf(/* translators: %s: text */ __('Location targets unregistered post type "%s".','acf-craftstudio'),$value));
                 } elseif(('post_taxonomy'===$param||'taxonomy'===$param) && !in_array($value,$taxonomies,true)){
-                    $issues[]=array('severity'=>'warning','message'=>sprintf(__('Location targets unregistered taxonomy "%s".','acf-craftstudio'),$value));
+                    $issues[]=array('severity'=>'warning','message'=>sprintf(/* translators: %s: text */ __('Location targets unregistered taxonomy "%s".','acf-craftstudio'),$value));
                 } elseif('block'===$param && is_array($blocks) && !in_array($value,$blocks,true)){
-                    $issues[]=array('severity'=>'notice','message'=>sprintf(__('Location targets unregistered block "%s".','acf-craftstudio'),$value));
+                    $issues[]=array('severity'=>'notice','message'=>sprintf(/* translators: %s: text */ __('Location targets unregistered block "%s".','acf-craftstudio'),$value));
                 }
             }
         }

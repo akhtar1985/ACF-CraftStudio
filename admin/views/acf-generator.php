@@ -12,7 +12,7 @@ if (!empty($_POST['acfcs_action'])) {
         $rel=sanitize_text_field(wp_unslash($_POST['target_path']??'template-parts/html-map.php'));
         $target=$plugin->scaffolder->safe_theme_path($rel);
         if(''===$target){ $notice=__('Invalid target path.','acf-craftstudio'); $flex_result=new WP_Error('acfcs_bad_path',__('Invalid target path.','acf-craftstudio')); }
-        else { $contents="<?php\n/** Mapped by ACF CraftStudio */\ndefined('ABSPATH')||exit;\n?>\n".$mapped['snippet']; $w=$plugin->scaffolder->put_file($target,$contents,!empty($_POST['force'])); $notice=is_wp_error($w)?$w->get_error_message():sprintf(__('Mapped snippet written to %s (%s).','acf-craftstudio'), $plugin->scaffolder->relative_theme_path($target), $w['status']); if(is_wp_error($w)) $flex_result=$w; }
+        else { $contents="<?php\n/** Mapped by ACF CraftStudio */\ndefined('ABSPATH')||exit;\n?>\n".$mapped['snippet']; $w=$plugin->scaffolder->put_file($target,$contents,!empty($_POST['force'])); $notice=is_wp_error($w)?$w->get_error_message():sprintf(/* translators: 1: text, 2: text */ __('Mapped snippet written to %1$s (%2$s).','acf-craftstudio'), $plugin->scaffolder->relative_theme_path($target), $w['status']); if(is_wp_error($w)) $flex_result=$w; }
     }
     elseif($a==='write_flex'){ $flex_result=$plugin->acf_generator->write_flexible_partials(sanitize_text_field(wp_unslash($_POST['group_key']??'')), !empty($_POST['force'])); $notice=is_wp_error($flex_result)?$flex_result->get_error_message():__('Flexible partials written to template-parts/flexible/.','acf-craftstudio'); }
     elseif($a==='gen_options_page' || $a==='write_options_page'){
@@ -31,13 +31,13 @@ if (!empty($_POST['acfcs_action'])) {
         $pro_file='options-page.php';
         if($a==='write_options_page'){
             $wr=$plugin->acf_generator->write_pro_snippet($pro_snippet,'inc/acfcs-options-page.php',!empty($_POST['force']));
-            $notice=is_wp_error($wr)?$wr->get_error_message():sprintf(__('Options page snippet written to %s. Require it from functions.php (e.g. require_once get_stylesheet_directory() . \'/inc/acfcs-options-page.php\';) — activates on ACF PRO sites.','acf-craftstudio'),'inc/acfcs-options-page.php');
+            $notice=is_wp_error($wr)?$wr->get_error_message():sprintf(/* translators: %s: text */ __('Options page snippet written to %s. Require it from functions.php (e.g. require_once get_stylesheet_directory() . \'/inc/acfcs-options-page.php\';) — activates on ACF PRO sites.','acf-craftstudio'),'inc/acfcs-options-page.php');
         }
     }
     elseif($a==='gen_front_form'){ $pro_snippet=$plugin->acf_generator->front_form_snippet(array('target'=>sanitize_key(wp_unslash($_POST['ff_target']??'new_post')),'groups'=>sanitize_text_field(wp_unslash($_POST['ff_groups']??'all')),'submit'=>sanitize_text_field(wp_unslash($_POST['ff_submit']??'')))); $pro_file='acf-front-form.php'; }
-    elseif($a==='write_front_form'){ $pro_snippet=$plugin->acf_generator->front_form_snippet(array('target'=>sanitize_key(wp_unslash($_POST['ff_target']??'new_post')),'groups'=>sanitize_text_field(wp_unslash($_POST['ff_groups']??'all')),'submit'=>sanitize_text_field(wp_unslash($_POST['ff_submit']??'')))); $pro_file='acf-front-form.php'; $wr=$plugin->acf_generator->write_pro_snippet($pro_snippet,'template-parts/acfcs-front-form.php',!empty($_POST['force'])); $notice=is_wp_error($wr)?$wr->get_error_message():sprintf(__('Front-end form snippet written to %s. Include it with get_template_part(\'template-parts/acfcs-front-form\') — runs on ACF PRO sites.','acf-craftstudio'),'template-parts/acfcs-front-form.php'); }
+    elseif($a==='write_front_form'){ $pro_snippet=$plugin->acf_generator->front_form_snippet(array('target'=>sanitize_key(wp_unslash($_POST['ff_target']??'new_post')),'groups'=>sanitize_text_field(wp_unslash($_POST['ff_groups']??'all')),'submit'=>sanitize_text_field(wp_unslash($_POST['ff_submit']??'')))); $pro_file='acf-front-form.php'; $wr=$plugin->acf_generator->write_pro_snippet($pro_snippet,'template-parts/acfcs-front-form.php',!empty($_POST['force'])); $notice=is_wp_error($wr)?$wr->get_error_message():sprintf(/* translators: %s: text */ __('Front-end form snippet written to %s. Include it with get_template_part(\'template-parts/acfcs-front-form\') — runs on ACF PRO sites.','acf-craftstudio'),'template-parts/acfcs-front-form.php'); }
     elseif($a==='gen_group_json'){ $group_json_key=sanitize_text_field(wp_unslash($_POST['group_json_key']??'')); $gj=$plugin->acf_generator->group_json($group_json_key); if(is_wp_error($gj)){ $notice=$gj->get_error_message(); } else { $group_json=$gj; $group_json_file=sanitize_file_name($group_json_key?:'group').'.json'; } }
-    elseif($a==='save_group_json'){ $group_json_key=sanitize_text_field(wp_unslash($_POST['group_json_key']??'')); $gj=$plugin->acf_generator->group_json($group_json_key); if(is_wp_error($gj)){ $notice=$gj->get_error_message(); } else { $group_json=$gj; $group_json_file=sanitize_file_name($group_json_key?:'group').'.json'; $sv=$plugin->acf_generator->save_group_json($group_json_key,!empty($_POST['force'])); $notice=is_wp_error($sv)?$sv->get_error_message():(('skipped'===($sv['status']??''))?sprintf(__('Already exists: %s — tick Overwrite to replace it.','acf-craftstudio'),'acf-json/'.$group_json_file):sprintf(__('Group JSON saved to %s (%s).','acf-craftstudio'),'acf-json/'.$group_json_file,$sv['status']??'')); if(is_wp_error($sv)) $flex_result=$sv; } }
+    elseif($a==='save_group_json'){ $group_json_key=sanitize_text_field(wp_unslash($_POST['group_json_key']??'')); $gj=$plugin->acf_generator->group_json($group_json_key); if(is_wp_error($gj)){ $notice=$gj->get_error_message(); } else { $group_json=$gj; $group_json_file=sanitize_file_name($group_json_key?:'group').'.json'; $sv=$plugin->acf_generator->save_group_json($group_json_key,!empty($_POST['force'])); $notice=is_wp_error($sv)?$sv->get_error_message():(('skipped'===($sv['status']??''))?sprintf(/* translators: %s: text */ __('Already exists: %s — tick Overwrite to replace it.','acf-craftstudio'),'acf-json/'.$group_json_file):sprintf(/* translators: 1: text, 2: text */ __('Group JSON saved to %1$s (%2$s).','acf-craftstudio'),'acf-json/'.$group_json_file,$sv['status']??'')); if(is_wp_error($sv)) $flex_result=$sv; } }
     elseif($a==='import_group_json'){
         $preview_key='acfcs_import_preview_'.get_current_user_id();
         if(!empty($_POST['acfcs_confirm_import'])){
@@ -45,7 +45,7 @@ if (!empty($_POST['acfcs_action'])) {
             if(is_array($pv)&&isset($pv['data'])&&is_array($pv['data'])&&(!isset($pv['ts'])||time()-$pv['ts']<600)){
                 $imp=$plugin->acf_generator->import_group_json($pv['data']);
                 delete_user_meta(get_current_user_id(),$preview_key);
-                $notice=is_wp_error($imp)?$imp->get_error_message():sprintf(__('Group imported: %s (%s) — ID %d.','acf-craftstudio'), $imp['title'], $imp['key'], $imp['id']);
+                $notice=is_wp_error($imp)?$imp->get_error_message():sprintf(/* translators: 1: text, 2: text, 3: number */ __('Group imported: %1$s (%2$s) — ID %3$d.','acf-craftstudio'), $imp['title'], $imp['key'], $imp['id']);
                 if(is_wp_error($imp)) $flex_result=$imp;
             } else { delete_user_meta(get_current_user_id(),$preview_key); $notice=__('Import preview expired — upload the file again.','acf-craftstudio'); }
         } else {
@@ -75,7 +75,7 @@ if (!empty($_POST['acfcs_action'])) {
                 }
                 $zip->close();
             }
-            $notice=sprintf(__('Zip import: %1$d imported, %2$d failed.','acf-craftstudio'),$ok,$fail).($names?' '.implode(', ',$names):'');
+            $notice=sprintf(/* translators: 1: number, 2: number */ __('Zip import: %1$d imported, %2$d failed.','acf-craftstudio'),$ok,$fail).($names?' '.implode(', ',$names):'');
         }
     }
     elseif($a==='save_mapped_json'){
@@ -83,7 +83,7 @@ if (!empty($_POST['acfcs_action'])) {
         $skeleton=array('key'=>'group_html_map','title'=>__('HTML Map (CraftStudio)','acf-craftstudio'),'fields'=>$mapped['fields'],'location'=>array(array(array('param'=>'post_type','operator'=>'==','value'=>'page'))),'menu_order'=>0,'position'=>'normal','style'=>'default','label_placement'=>'top','instruction_placement'=>'label','active'=>true);
         $json=wp_json_encode($skeleton,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES);
         $sv=$plugin->scaffolder->put_file(get_stylesheet_directory().'/acf-json/group_html_map.json',(string)$json,!empty($_POST['force']));
-        $notice=is_wp_error($sv)?$sv->get_error_message():(('skipped'===($sv['status']??''))?sprintf(__('Already exists: %s — tick Overwrite to replace it.','acf-craftstudio'),'acf-json/group_html_map.json'):sprintf(__('Mapped JSON saved to %s (%s).','acf-craftstudio'),'acf-json/group_html_map.json',$sv['status']??''));
+        $notice=is_wp_error($sv)?$sv->get_error_message():(('skipped'===($sv['status']??''))?sprintf(/* translators: %s: text */ __('Already exists: %s — tick Overwrite to replace it.','acf-craftstudio'),'acf-json/group_html_map.json'):sprintf(/* translators: 1: text, 2: text */ __('Mapped JSON saved to %1$s (%2$s).','acf-craftstudio'),'acf-json/group_html_map.json',$sv['status']??''));
         if(is_wp_error($sv)) $flex_result=$sv;
     }
     elseif($a==='write_snippet'){
@@ -98,7 +98,7 @@ if (!empty($_POST['acfcs_action'])) {
             else {
                 $w=$plugin->scaffolder->put_file($target,$gen,!empty($_POST['force']));
                 if(is_wp_error($w)){ $notice=$w->get_error_message(); $flex_result=$w; }
-                else { $notice=sprintf(__('Snippet written to %s (%s).','acf-craftstudio'), $plugin->scaffolder->relative_theme_path($target), $w['status']); $snippet=$gen; }
+                else { $notice=sprintf(/* translators: 1: text, 2: text */ __('Snippet written to %1$s (%2$s).','acf-craftstudio'), $plugin->scaffolder->relative_theme_path($target), $w['status']); $snippet=$gen; }
             }
         }
     }
@@ -289,7 +289,7 @@ foreach($groups as $g){
 <input type="hidden" name="action" value="acfcs_export_all_groups">
 <?php wp_nonce_field('acfcs_export_all_groups'); ?>
 <button class="button"><span class="dashicons dashicons-download" style="vertical-align:text-top"></span> <?php esc_html_e('Download all groups (.zip)','acf-craftstudio'); ?></button>
-<span class="description"><?php printf(esc_html__('%s groups, one JSON file each.','acf-craftstudio'), esc_html((string)count($groups))); ?></span>
+<span class="description"><?php printf(/* translators: %s: text */ esc_html__('%s groups, one JSON file each.','acf-craftstudio'), esc_html((string)count($groups))); ?></span>
 </form>
 </div>
 
@@ -307,7 +307,7 @@ foreach($groups as $g){
 </tr>
 <?php endforeach; ?>
 </tbody></table>
-<?php if(!empty($acfcs_json_orphans)): ?><p class="description"><?php printf(esc_html__('JSON files with no matching DB group: %s','acf-craftstudio'), esc_html(implode(', ',$acfcs_json_orphans))); ?></p><?php endif; ?>
+<?php if(!empty($acfcs_json_orphans)): ?><p class="description"><?php printf(/* translators: %s: text */ esc_html__('JSON files with no matching DB group: %s','acf-craftstudio'), esc_html(implode(', ',$acfcs_json_orphans))); ?></p><?php endif; ?>
 </div>
 <?php endif; ?>
 
@@ -362,7 +362,7 @@ foreach($groups as $g){
 <li><strong><?php esc_html_e('Key','acf-craftstudio'); ?></strong> <code><?php echo esc_html($import_preview['key']); ?></code></li>
 <li><strong><?php esc_html_e('Fields','acf-craftstudio'); ?></strong> <?php echo esc_html((string)$import_preview['fields']); ?><?php if(!empty($import_preview['types'])): ?> (<?php echo esc_html(implode(', ', array_map(function($t,$n){return $t.'×'.$n;},array_keys($import_preview['types']),$import_preview['types']))); ?>)<?php endif; ?></li>
 <li><strong><?php esc_html_e('Location rules','acf-craftstudio'); ?></strong> <?php echo esc_html((string)$import_preview['locations']); ?></li>
-<?php if($import_preview['exists']): ?><li><span class="acfcs-pill acfcs-pill-warning"><?php esc_html_e('exists','acf-craftstudio'); ?></span> <?php printf(esc_html__('A group titled "%s" already uses this key — importing may create a duplicate.','acf-craftstudio'), esc_html($import_preview['exists'])); ?></li><?php endif; ?>
+<?php if($import_preview['exists']): ?><li><span class="acfcs-pill acfcs-pill-warning"><?php esc_html_e('exists','acf-craftstudio'); ?></span> <?php printf(/* translators: %s: text */ esc_html__('A group titled "%s" already uses this key — importing may create a duplicate.','acf-craftstudio'), esc_html($import_preview['exists'])); ?></li><?php endif; ?>
 </ul>
 <form method="post"><?php wp_nonce_field('acfcs_generator'); ?><input type="hidden" name="acfcs_action" value="import_group_json"><input type="hidden" name="acfcs_confirm_import" value="1"><button class="button button-primary"><?php esc_html_e('Confirm import','acf-craftstudio'); ?></button> <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=acfcs-generator')); ?>"><?php esc_html_e('Cancel','acf-craftstudio'); ?></a></form>
 <p class="description"><?php esc_html_e('Cancel by navigating away or reloading — the preview expires after 10 minutes.','acf-craftstudio'); ?></p>

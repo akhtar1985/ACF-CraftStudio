@@ -143,7 +143,7 @@ class ACFCS_Frontend_Bar {
         $path=$this->plugin->assets->url_to_path((string)$src);
         if (!$path || !is_file($path)) {
             // url_to_path() is theme-scoped; fall back to ABSPATH-relative (core/plugins).
-            $url_path = parse_url((string)$src, PHP_URL_PATH);
+            $url_path = wp_parse_url((string)$src, PHP_URL_PATH);
             if ($url_path) {
                 $candidate = ABSPATH . ltrim($url_path, '/');
                 if (is_file($candidate)) { $path = $candidate; }
@@ -269,7 +269,7 @@ class ACFCS_Frontend_Bar {
         $acfcs_report_scripts = array();
         foreach (array_slice((array) $scripts, 0, 50) as $acfcs_s) {
             $acfcs_bits = array((string) ($acfcs_s['handle'] ?? ''));
-            $acfcs_file = basename((string) parse_url((string) ($acfcs_s['src'] ?? ''), PHP_URL_PATH));
+            $acfcs_file = basename((string) wp_parse_url((string) ($acfcs_s['src'] ?? ''), PHP_URL_PATH));
             if ('' !== $acfcs_file) { $acfcs_bits[] = $acfcs_file; }
             if (!empty($acfcs_s['strategy'])) { $acfcs_bits[] = 'strategy:' . $acfcs_s['strategy']; }
             if (!empty($acfcs_s['in_footer'])) { $acfcs_bits[] = 'footer'; }
@@ -323,8 +323,8 @@ class ACFCS_Frontend_Bar {
             'Published posts: ' . (wp_count_posts('post')->publish ?? 0),
             'Published pages: ' . (wp_count_posts('page')->publish ?? 0),
             'Media attachments: ' . (wp_count_posts('attachment')->inherit ?? 0),
-            'Categories: ' . (int) wp_count_terms('category', array('hide_empty' => false)),
-            'Tags: ' . (int) wp_count_terms('post_tag', array('hide_empty' => false)),
+            'Categories: ' . (int) wp_count_terms('category'),
+            'Tags: ' . (int) wp_count_terms('post_tag'),
             'Users: ' . $acfcs_users_total,
             'Approved comments: ' . (wp_count_comments()->approved ?? 0),
             'Pending comments: ' . (wp_count_comments()->moderation ?? 0),
@@ -406,7 +406,7 @@ class ACFCS_Frontend_Bar {
   <button type="button" class="acfcs-devbar-toggle" aria-expanded="false">
     <span class="acfcs-devbar-badge">ACF CraftStudio</span>
     <span><?php echo esc_html($this->captured['template'] ? basename($this->captured['template']) : __('Dev Bar','acf-craftstudio')); ?></span>
-    <span class="acfcs-devbar-meta"><?php echo $query_meta ? esc_html(sprintf(__('%1$d queries · %2$s s','acf-craftstudio'), (int)$queries, (string)$time)) : esc_html($this->captured['template'] ? __('Template inspector','acf-craftstudio') : __('Dev Bar','acf-craftstudio')); ?></span>
+    <span class="acfcs-devbar-meta"><?php echo $query_meta ? esc_html(sprintf(/* translators: 1: number, 2: text */ __('%1$d queries · %2$s s','acf-craftstudio'), (int)$queries, (string)$time)) : esc_html($this->captured['template'] ? __('Template inspector','acf-craftstudio') : __('Dev Bar','acf-craftstudio')); ?></span>
   </button>
   <div class="acfcs-devbar-panel" hidden>
     <div class="acfcs-devbar-tabs" role="tablist" aria-label="<?php esc_attr_e('Dev Bar sections','acf-craftstudio'); ?>">
@@ -428,33 +428,33 @@ class ACFCS_Frontend_Bar {
       <ul><?php foreach($parts as $p) echo '<li><code>'.esc_html($p).'</code></li>'; if(empty($parts)) echo '<li>'.esc_html__('None detected.','acf-craftstudio').'</li>'; ?></ul>
       <?php if(!empty($block_parts)): ?><h3><?php esc_html_e('Block template parts (this template)','acf-craftstudio'); ?></h3><ul><?php foreach($block_parts as $bp) echo '<li><code>'.esc_html($bp).'</code></li>'; ?></ul><?php endif; ?>
       <?php if(!empty($acfcs_body_classes)): ?><h3><?php esc_html_e('Body classes','acf-craftstudio'); ?></h3><p><code><?php echo esc_html(implode(' ', $acfcs_body_classes)); ?></code></p><?php endif; ?>
-      <p><small><?php printf(esc_html__('Post type: %1$s · Page template: %2$s','acf-craftstudio'), esc_html($pt?:'—'), esc_html($tpl?:'—')); ?><?php if(''!==$block_tpl): ?><br><?php printf(esc_html__('Block template: %s','acf-craftstudio'), esc_html($block_tpl)); ?><?php endif; ?><?php if($post): ?><br><?php printf(esc_html__('Post: #%1$d %2$s (%3$s, %4$s)','acf-craftstudio'), (int)$post->ID, esc_html($post->post_title), esc_html($pt), esc_html($post->post_status)); ?><?php endif; ?><br><?php $acfcs_theme=wp_get_theme(); printf(esc_html__('Theme: %1$s (%2$s) v%3$s','acf-craftstudio'), esc_html($acfcs_theme->get('Name')), esc_html(get_stylesheet()), esc_html($acfcs_theme->get('Version') ?: '—')); ?><?php if(get_template() !== get_stylesheet()): $acfcs_parent_theme=wp_get_theme(get_template()); ?><br><?php printf(esc_html__('Parent theme: %1$s (%2$s) v%3$s','acf-craftstudio'), esc_html($acfcs_parent_theme->get('Name')), esc_html(get_template()), esc_html($acfcs_parent_theme->get('Version') ?: '—')); ?><?php endif; ?><br><?php printf(esc_html__('Active plugins: %s','acf-craftstudio'), esc_html((string)count((array)get_option('active_plugins', array())))); ?><br><?php printf(esc_html__('Language: %s','acf-craftstudio'), esc_html(get_bloginfo('language'))); ?><?php if(!empty($this->captured['template'])): ?><br><?php printf(esc_html__('Template file: %s','acf-craftstudio'), esc_html($this->plugin->assets->relative_theme_path($this->captured['template']))); ?><?php endif; ?><br><?php printf(esc_html__('Context: %s','acf-craftstudio'), esc_html($acfcs_context_line)); ?><?php if(''!==$acfcs_qo_line): ?><br><?php printf(esc_html__('Queried: %s','acf-craftstudio'), esc_html($acfcs_qo_line)); ?><?php endif; ?><br><?php printf(esc_html__('Timezone: %s','acf-craftstudio'), esc_html(wp_timezone_string())); ?><br><?php printf(esc_html__('Date format: %s','acf-craftstudio'), esc_html((string)get_option('date_format'))); ?><br><?php printf(esc_html__('Time format: %s','acf-craftstudio'), esc_html((string)get_option('time_format'))); ?><br><?php printf(esc_html__('Site title: %s','acf-craftstudio'), esc_html(get_bloginfo('name'))); ?><br><?php printf(esc_html__('Tagline: %s','acf-craftstudio'), esc_html(get_bloginfo('description') ?: '—')); ?></small></p>
+      <p><small><?php printf(/* translators: 1: text, 2: text */ esc_html__('Post type: %1$s · Page template: %2$s','acf-craftstudio'), esc_html($pt?:'—'), esc_html($tpl?:'—')); ?><?php if(''!==$block_tpl): ?><br><?php printf(/* translators: %s: text */ esc_html__('Block template: %s','acf-craftstudio'), esc_html($block_tpl)); ?><?php endif; ?><?php if($post): ?><br><?php printf(/* translators: 1: number, 2: text, 3: text, 4: text */ esc_html__('Post: #%1$d %2$s (%3$s, %4$s)','acf-craftstudio'), (int)$post->ID, esc_html($post->post_title), esc_html($pt), esc_html($post->post_status)); ?><?php endif; ?><br><?php $acfcs_theme=wp_get_theme(); printf(/* translators: 1: text, 2: text, 3: text */ esc_html__('Theme: %1$s (%2$s) v%3$s','acf-craftstudio'), esc_html($acfcs_theme->get('Name')), esc_html(get_stylesheet()), esc_html($acfcs_theme->get('Version') ?: '—')); ?><?php if(get_template() !== get_stylesheet()): $acfcs_parent_theme=wp_get_theme(get_template()); ?><br><?php printf(/* translators: 1: text, 2: text, 3: text */ esc_html__('Parent theme: %1$s (%2$s) v%3$s','acf-craftstudio'), esc_html($acfcs_parent_theme->get('Name')), esc_html(get_template()), esc_html($acfcs_parent_theme->get('Version') ?: '—')); ?><?php endif; ?><br><?php printf(/* translators: %s: text */ esc_html__('Active plugins: %s','acf-craftstudio'), esc_html((string)count((array)get_option('active_plugins', array())))); ?><br><?php printf(/* translators: %s: text */ esc_html__('Language: %s','acf-craftstudio'), esc_html(get_bloginfo('language'))); ?><?php if(!empty($this->captured['template'])): ?><br><?php printf(/* translators: %s: text */ esc_html__('Template file: %s','acf-craftstudio'), esc_html($this->plugin->assets->relative_theme_path($this->captured['template']))); ?><?php endif; ?><br><?php printf(/* translators: %s: text */ esc_html__('Context: %s','acf-craftstudio'), esc_html($acfcs_context_line)); ?><?php if(''!==$acfcs_qo_line): ?><br><?php printf(/* translators: %s: text */ esc_html__('Queried: %s','acf-craftstudio'), esc_html($acfcs_qo_line)); ?><?php endif; ?><br><?php printf(/* translators: %s: text */ esc_html__('Timezone: %s','acf-craftstudio'), esc_html(wp_timezone_string())); ?><br><?php printf(/* translators: %s: text */ esc_html__('Date format: %s','acf-craftstudio'), esc_html((string)get_option('date_format'))); ?><br><?php printf(/* translators: %s: text */ esc_html__('Time format: %s','acf-craftstudio'), esc_html((string)get_option('time_format'))); ?><br><?php printf(/* translators: %s: text */ esc_html__('Site title: %s','acf-craftstudio'), esc_html(get_bloginfo('name'))); ?><br><?php printf(/* translators: %s: text */ esc_html__('Tagline: %s','acf-craftstudio'), esc_html(get_bloginfo('description') ?: '—')); ?></small></p>
     </section>
     <section id="acfcs-panel-assets" data-panel="assets" role="tabpanel" aria-labelledby="acfcs-tab-btn-assets" hidden>
       <h3><?php esc_html_e('Enqueued scripts','acf-craftstudio'); ?> (<?php echo esc_html((string)count($scripts)); ?>)</h3>
-      <ul><?php foreach(array_slice($scripts,0,30) as $s) echo '<li><code>'.esc_html($s['handle']).'</code> '.esc_html(basename((string)parse_url($s['src'],PHP_URL_PATH))).(!empty($s['strategy'])?' <em>'.esc_html($s['strategy']).'</em>':'').($s['in_footer']?' <em>footer</em>':'').(!empty($s['size'])?' <em>'.esc_html($this->plugin->assets->human_size($s['size'])).'</em>':'').(!empty($s['size']) && $s['size'] > $acfcs_budget_bytes ? ' <span class="acfcs-devbar-over">'.esc_html__('over budget','acf-craftstudio').'</span>' : '').'</li>'; ?></ul>
+      <ul><?php foreach(array_slice($scripts,0,30) as $s) echo '<li><code>'.esc_html($s['handle']).'</code> '.esc_html(basename((string)wp_parse_url($s['src'],PHP_URL_PATH))).(!empty($s['strategy'])?' <em>'.esc_html($s['strategy']).'</em>':'').($s['in_footer']?' <em>footer</em>':'').(!empty($s['size'])?' <em>'.esc_html($this->plugin->assets->human_size($s['size'])).'</em>':'').(!empty($s['size']) && $s['size'] > $acfcs_budget_bytes ? ' <span class="acfcs-devbar-over">'.esc_html__('over budget','acf-craftstudio').'</span>' : '').'</li>'; ?></ul>
       <h3><?php esc_html_e('Enqueued styles','acf-craftstudio'); ?> (<?php echo esc_html((string)count($styles)); ?>)</h3>
-      <ul><?php foreach(array_slice($styles,0,30) as $s) echo '<li><code>'.esc_html($s['handle']).'</code>'.(!empty($s['src'])?' '.esc_html(basename((string)parse_url($s['src'],PHP_URL_PATH))):'').(!empty($s['size'])?' <em>'.esc_html($this->plugin->assets->human_size($s['size'])).'</em>':'').(!empty($s['size']) && $s['size'] > $acfcs_budget_bytes ? ' <span class="acfcs-devbar-over">'.esc_html__('over budget','acf-craftstudio').'</span>' : '').'</li>'; ?></ul>
-      <p><small><?php printf(esc_html__('Local enqueued total: %1$s (scripts+styles on disk).','acf-craftstudio'), esc_html($this->plugin->assets->human_size($acfcs_local_bytes))); ?></small></p>
-      <p><small><?php printf(esc_html__('Largest local asset: %1$s (%2$s).','acf-craftstudio'), esc_html($acfcs_largest_handle), esc_html($this->plugin->assets->human_size($acfcs_largest_size))); ?></small></p>
-      <p><small><?php printf(esc_html__('Size budget: %1$s KB per file (Settings → Asset Weight Check).','acf-craftstudio'), esc_html((string)($this->plugin->get_settings()['asset_size_budget_kb'] ?? 100))); ?></small></p>
+      <ul><?php foreach(array_slice($styles,0,30) as $s) echo '<li><code>'.esc_html($s['handle']).'</code>'.(!empty($s['src'])?' '.esc_html(basename((string)wp_parse_url($s['src'],PHP_URL_PATH))):'').(!empty($s['size'])?' <em>'.esc_html($this->plugin->assets->human_size($s['size'])).'</em>':'').(!empty($s['size']) && $s['size'] > $acfcs_budget_bytes ? ' <span class="acfcs-devbar-over">'.esc_html__('over budget','acf-craftstudio').'</span>' : '').'</li>'; ?></ul>
+      <p><small><?php printf(/* translators: 1: text */ esc_html__('Local enqueued total: %1$s (scripts+styles on disk).','acf-craftstudio'), esc_html($this->plugin->assets->human_size($acfcs_local_bytes))); ?></small></p>
+      <p><small><?php printf(/* translators: 1: text, 2: text */ esc_html__('Largest local asset: %1$s (%2$s).','acf-craftstudio'), esc_html($acfcs_largest_handle), esc_html($this->plugin->assets->human_size($acfcs_largest_size))); ?></small></p>
+      <p><small><?php printf(/* translators: 1: text */ esc_html__('Size budget: %1$s KB per file (Settings → Asset Weight Check).','acf-craftstudio'), esc_html((string)($this->plugin->get_settings()['asset_size_budget_kb'] ?? 100))); ?></small></p>
       <?php if(!empty($dups)): ?><h3><?php esc_html_e('Possible duplicate libraries','acf-craftstudio'); ?></h3><ul><?php foreach($dups as $k=>$d) echo '<li><strong>'.esc_html($d['label']).':</strong> '.esc_html(implode(', ',$d['matches'])).'</li>'; ?></ul><?php endif; ?>
     </section>
     <section id="acfcs-panel-query" data-panel="query" role="tabpanel" aria-labelledby="acfcs-tab-btn-query" hidden>
       <?php if ( $query_meta ) : ?>
       <h3><?php esc_html_e( 'Timing', 'acf-craftstudio' ); ?></h3>
-      <p><?php printf( esc_html__( 'Queries: %1$d · Page load: %2$s s · Memory: %3$s', 'acf-craftstudio' ), (int) $queries, esc_html( (string) $time ), esc_html( size_format( function_exists( 'memory_get_peak_usage' ) ? memory_get_peak_usage() : 0 ) ) ); ?></p>
+      <p><?php printf( /* translators: 1: number, 2: text, 3: text */ esc_html__( 'Queries: %1$d · Page load: %2$s s · Memory: %3$s', 'acf-craftstudio' ), (int) $queries, esc_html( (string) $time ), esc_html( size_format( function_exists( 'memory_get_peak_usage' ) ? memory_get_peak_usage() : 0 ) ) ); ?></p>
       <h3><?php esc_html_e( 'Main query', 'acf-craftstudio' ); ?></h3>
       <ul>
         <li><code><?php echo esc_html( $query_meta['vars'] ); ?></code></li>
-        <li><?php printf( esc_html__( 'Posts: %1$s of %2$s found · %3$s page(s) · %4$s post(s) per page', 'acf-craftstudio' ), esc_html( (string) $query_meta['post_count'] ), esc_html( (string) $query_meta['found_posts'] ), esc_html( (string) $query_meta['max_num_pages'] ), esc_html( (string) $query_meta['per_page'] ) ); ?></li>
-        <li><?php printf( esc_html__( 'DB query time (SAVEQUERIES): %s · Posts in query: %s', 'acf-craftstudio' ), esc_html( (string) $query_meta['elapsed'] ), esc_html( (string) $query_meta['rows'] ) ); ?></li>
+        <li><?php printf( /* translators: 1: text, 2: text, 3: text, 4: text */ esc_html__( 'Posts: %1$s of %2$s found · %3$s page(s) · %4$s post(s) per page', 'acf-craftstudio' ), esc_html( (string) $query_meta['post_count'] ), esc_html( (string) $query_meta['found_posts'] ), esc_html( (string) $query_meta['max_num_pages'] ), esc_html( (string) $query_meta['per_page'] ) ); ?></li>
+        <li><?php printf( /* translators: 1: text, 2: text */ esc_html__( 'DB query time (SAVEQUERIES): %1$s · Posts in query: %2$s', 'acf-craftstudio' ), esc_html( (string) $query_meta['elapsed'] ), esc_html( (string) $query_meta['rows'] ) ); ?></li>
       </ul>
       <?php else : ?>
       <p class="description"><?php esc_html_e( 'Query summary is turned off (Settings → Show query summary in Dev Bar).', 'acf-craftstudio' ); ?></p>
       <?php endif; ?>
-      <p><small><?php printf(esc_html__('PHP memory limit: %s','acf-craftstudio'), esc_html((string)ini_get('memory_limit'))); ?> · WP_DEBUG: <?php echo (defined('WP_DEBUG') && WP_DEBUG) ? esc_html__('on','acf-craftstudio') : esc_html__('off','acf-craftstudio'); ?></small></p>
-      <p><small><?php printf(esc_html__('SAVEQUERIES: %s','acf-craftstudio'), (defined('SAVEQUERIES') && SAVEQUERIES) ? esc_html__('on','acf-craftstudio') : esc_html__('off','acf-craftstudio')); ?></small></p>
+      <p><small><?php printf(/* translators: %s: text */ esc_html__('PHP memory limit: %s','acf-craftstudio'), esc_html((string)ini_get('memory_limit'))); ?> · WP_DEBUG: <?php echo (defined('WP_DEBUG') && WP_DEBUG) ? esc_html__('on','acf-craftstudio') : esc_html__('off','acf-craftstudio'); ?></small></p>
+      <p><small><?php printf(/* translators: %s: text */ esc_html__('SAVEQUERIES: %s','acf-craftstudio'), (defined('SAVEQUERIES') && SAVEQUERIES) ? esc_html__('on','acf-craftstudio') : esc_html__('off','acf-craftstudio')); ?></small></p>
       <p><small><?php esc_html_e('Enable SAVEQUERIES in wp-config.php for a full query log. Old vs refined for audit issues is in ACF CraftStudio → Code Auditor.','acf-craftstudio'); ?></small></p>
       <?php
       if ( $query_meta && defined( 'SAVEQUERIES' ) && SAVEQUERIES && isset( $GLOBALS['wpdb']->queries ) && is_array( $GLOBALS['wpdb']->queries ) && ! empty( $GLOBALS['wpdb']->queries ) ) :
@@ -470,7 +470,7 @@ class ACFCS_Frontend_Bar {
           $qs = array_slice( $all_qs, -25 );
           ?>
           <?php if ( ! empty( $dup_queries ) ) : ?>
-              <p><small class="acfcs-devbar-over"><?php printf( esc_html__( 'Duplicate SQL queries detected: %d pattern(s)', 'acf-craftstudio' ), count( $dup_queries ) ); ?></small></p>
+              <p><small class="acfcs-devbar-over"><?php printf( /* translators: %d: number */ esc_html__( 'Duplicate SQL queries detected: %d pattern(s)', 'acf-craftstudio' ), count( $dup_queries ) ); ?></small></p>
           <?php endif; ?>
           <h3><?php esc_html_e( 'Recent SQL queries (last 25)', 'acf-craftstudio' ); ?></h3>
           <ol class="acfcs-devbar-queries">
@@ -486,7 +486,7 @@ class ACFCS_Frontend_Bar {
                   <code><?php echo esc_html( mb_substr( $norm_sql, 0, 220 ) ); ?><?php echo strlen( $norm_sql ) > 220 ? '…' : ''; ?></code>
                   <em><?php echo esc_html( number_format_i18n( $ms, 2 ) ); ?> ms</em>
                   <?php if ( $is_slow ) : ?><span class="acfcs-devbar-over"><?php esc_html_e( 'slow', 'acf-craftstudio' ); ?></span><?php endif; ?>
-                  <?php if ( $is_dup_q ) : ?><span class="acfcs-devbar-dup"><?php printf( esc_html__( '×%d', 'acf-craftstudio' ), (int) $sql_counts[ $norm_sql ] ); ?></span><?php endif; ?>
+                  <?php if ( $is_dup_q ) : ?><span class="acfcs-devbar-dup"><?php printf( /* translators: %d: number */ esc_html__( '×%d', 'acf-craftstudio' ), (int) $sql_counts[ $norm_sql ] ); ?></span><?php endif; ?>
               </li>
           <?php endforeach; ?>
           </ol>
@@ -496,13 +496,13 @@ class ACFCS_Frontend_Bar {
       <?php if ( ! $acfcs_acf_active ) : ?>
         <p class="description"><?php esc_html_e( 'Advanced Custom Fields is not active.', 'acf-craftstudio' ); ?></p>
       <?php else : ?>
-        <p><?php printf( esc_html__( 'Matched field groups: %1$d · Theme acf-json files: %2$d', 'acf-craftstudio' ), count( $acfcs_acf_groups ), (int) $acfcs_json_files ); ?></p>
+        <p><?php printf( /* translators: 1: number, 2: number */ esc_html__( 'Matched field groups: %1$d · Theme acf-json files: %2$d', 'acf-craftstudio' ), count( $acfcs_acf_groups ), (int) $acfcs_json_files ); ?></p>
         <?php if ( empty( $acfcs_acf_groups ) ) : ?>
           <p class="description"><?php esc_html_e( 'No ACF field groups match the current post/screen.', 'acf-craftstudio' ); ?></p>
         <?php else : ?>
           <ul>
             <?php foreach ( $acfcs_acf_groups as $ag ) : ?>
-              <li><strong><?php if ( ! empty( $ag['edit_url'] ) ) : ?><a href="<?php echo esc_url( $ag['edit_url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $ag['title'] ); ?></a><?php else : ?><?php echo esc_html( $ag['title'] ); ?><?php endif; ?></strong> <code><?php echo esc_html( $ag['key'] ); ?></code> · <?php printf( esc_html__( '%d fields', 'acf-craftstudio' ), (int) $ag['count'] ); ?> <em>(<?php echo esc_html( $ag['local'] ); ?>)</em></li>
+              <li><strong><?php if ( ! empty( $ag['edit_url'] ) ) : ?><a href="<?php echo esc_url( $ag['edit_url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $ag['title'] ); ?></a><?php else : ?><?php echo esc_html( $ag['title'] ); ?><?php endif; ?></strong> <code><?php echo esc_html( $ag['key'] ); ?></code> · <?php printf( /* translators: %d: number */ esc_html__( '%d fields', 'acf-craftstudio' ), (int) $ag['count'] ); ?> <em>(<?php echo esc_html( $ag['local'] ); ?>)</em></li>
             <?php endforeach; ?>
           </ul>
         <?php endif; ?>
@@ -512,7 +512,7 @@ class ACFCS_Frontend_Bar {
       <?php endif; ?>
     </section>
     <section id="acfcs-panel-rest" data-panel="rest" role="tabpanel" aria-labelledby="acfcs-tab-btn-rest" hidden>
-      <p><?php printf(esc_html__('REST routes: %1$d · Namespaces: %2$d · Prefix: %3$s','acf-craftstudio'),(int)$rest_info['count'],count($rest_info['namespaces']),esc_html($rest_info['prefix'])); ?></p>
+      <p><?php printf(/* translators: 1: number, 2: number, 3: text */ esc_html__('REST routes: %1$d · Namespaces: %2$d · Prefix: %3$s','acf-craftstudio'),(int)$rest_info['count'],count($rest_info['namespaces']),esc_html($rest_info['prefix'])); ?></p>
       <p><small><?php esc_html_e('Endpoint:','acf-craftstudio'); ?> <code><?php echo esc_html($rest_info['url']); ?></code><br>
       <?php echo $rest_info['is_request'] ? esc_html__('This is a REST API request.','acf-craftstudio') : esc_html__('This page is a normal request (not REST).','acf-craftstudio'); ?></small></p>
       <?php if(!empty($rest_info['namespaces'])): ?><h3><?php esc_html_e('Registered namespaces','acf-craftstudio'); ?></h3><ul><?php foreach(array_slice($rest_info['namespaces'],0,40) as $acfcs_ns) echo '<li><code>'.esc_html($acfcs_ns).'</code></li>'; ?></ul><?php endif; ?>

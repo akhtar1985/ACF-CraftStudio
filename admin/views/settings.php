@@ -35,7 +35,7 @@ $sw='data-zidan="checkbox" data-zidan-variant="switch" data-zidan-switch-style="
       <strong><?php esc_html_e('Enable Dev Bar','acf-craftstudio'); ?></strong>
       <p><?php esc_html_e('Shows the active template, loaded template parts, enqueued assets, and query summary. Open/closed state and active tab are remembered per user.','acf-craftstudio'); ?></p>
     </div>
-    <label class="acfcs-setting-control"><input type="checkbox" name="acfcs_settings[enable_dev_bar]" value="1" <?php echo $sw; ?> aria-label="<?php esc_attr_e('Enable Dev Bar','acf-craftstudio'); ?>" <?php checked($settings['enable_dev_bar']); ?>></label>
+    <label class="acfcs-setting-control"><input type="checkbox" name="acfcs_settings[enable_dev_bar]" value="1" <?php echo esc_attr( $sw ); ?> aria-label="<?php esc_attr_e('Enable Dev Bar','acf-craftstudio'); ?>" <?php checked($settings['enable_dev_bar']); ?>></label>
   </div>
 
   <div class="acfcs-setting-row acfcs-setting-row--sub">
@@ -43,7 +43,7 @@ $sw='data-zidan="checkbox" data-zidan-variant="switch" data-zidan-switch-style="
       <strong><?php esc_html_e('Show query summary in Dev Bar','acf-craftstudio'); ?></strong>
       <p><?php esc_html_e('Shows the database query count and main-query details on the Dev Bar Query tab (current request only). Turn off to hide them; enable SAVEQUERIES in wp-config.php for a full query log.','acf-craftstudio'); ?></p>
     </div>
-    <label class="acfcs-setting-control"><input type="checkbox" name="acfcs_settings[dev_bar_queries]" value="1" <?php echo $sw; ?> aria-label="<?php esc_attr_e('Show query summary in Dev Bar','acf-craftstudio'); ?>" <?php checked($settings['dev_bar_queries']); ?>></label>
+    <label class="acfcs-setting-control"><input type="checkbox" name="acfcs_settings[dev_bar_queries]" value="1" <?php echo esc_attr( $sw ); ?> aria-label="<?php esc_attr_e('Show query summary in Dev Bar','acf-craftstudio'); ?>" <?php checked($settings['dev_bar_queries']); ?>></label>
   </div>
 
   <div class="acfcs-setting-row acfcs-setting-row--sub">
@@ -65,7 +65,7 @@ $sw='data-zidan="checkbox" data-zidan-variant="switch" data-zidan-switch-style="
       <strong><?php esc_html_e('Hide Dev Bar on small screens','acf-craftstudio'); ?></strong>
       <p><?php esc_html_e('Hides the Dev Bar below 640px viewport width so it does not cover mobile layouts during responsive checks.','acf-craftstudio'); ?></p>
     </div>
-    <label class="acfcs-setting-control"><input type="checkbox" name="acfcs_settings[dev_bar_hide_mobile]" value="1" <?php echo $sw; ?> aria-label="<?php esc_attr_e('Hide Dev Bar on small screens','acf-craftstudio'); ?>" <?php checked(!empty($settings['dev_bar_hide_mobile'])); ?>></label>
+    <label class="acfcs-setting-control"><input type="checkbox" name="acfcs_settings[dev_bar_hide_mobile]" value="1" <?php echo esc_attr( $sw ); ?> aria-label="<?php esc_attr_e('Hide Dev Bar on small screens','acf-craftstudio'); ?>" <?php checked(!empty($settings['dev_bar_hide_mobile'])); ?>></label>
   </div>
 </div>
 
@@ -77,7 +77,7 @@ $sw='data-zidan="checkbox" data-zidan-variant="switch" data-zidan-switch-style="
       <strong><?php esc_html_e('Sync to active theme /acf-json/','acf-craftstudio'); ?></strong>
       <p><?php esc_html_e('Adds the theme acf-json folder as an ACF save/load point when the theme directory is writable.','acf-craftstudio'); ?></p>
     </div>
-    <label class="acfcs-setting-control"><input type="checkbox" name="acfcs_settings[json_sync]" value="1" <?php echo $sw; ?> aria-label="<?php esc_attr_e('Sync to active theme acf-json','acf-craftstudio'); ?>" <?php checked($settings['json_sync']); ?>></label>
+    <label class="acfcs-setting-control"><input type="checkbox" name="acfcs_settings[json_sync]" value="1" <?php echo esc_attr( $sw ); ?> aria-label="<?php esc_attr_e('Sync to active theme acf-json','acf-craftstudio'); ?>" <?php checked($settings['json_sync']); ?>></label>
   </div>
 </div>
 
@@ -86,10 +86,10 @@ $sw='data-zidan="checkbox" data-zidan-variant="switch" data-zidan-switch-style="
 
   <div class="acfcs-setting-row">
     <div class="acfcs-setting-text">
-      <strong><?php esc_html_e('Zidan Select styling (CDN)','acf-craftstudio'); ?></strong>
-      <p><?php esc_html_e('Loads zidan-select@2.6.2 from jsDelivr (github.com/akhtar1985/zidan-select) for selects, switches, radio pills, steppers, and text fields on CraftStudio pages only. Native values stay untouched; turn off if your host blocks external CDNs.','acf-craftstudio'); ?></p>
+      <strong><?php esc_html_e('Zidan Select styling','acf-craftstudio'); ?></strong>
+      <p><?php esc_html_e('Loads the bundled zidan-select@2.6.2 build (github.com/akhtar1985/zidan-select) for selects, switches, radio pills, steppers, and text fields on CraftStudio pages only. Native values stay untouched.','acf-craftstudio'); ?></p>
     </div>
-    <label class="acfcs-setting-control"><input type="checkbox" name="acfcs_settings[enable_zidan]" value="1" <?php echo $sw; ?> aria-label="<?php esc_attr_e('Zidan Select styling','acf-craftstudio'); ?>" <?php checked($settings['enable_zidan'] ?? 1); ?>></label>
+    <label class="acfcs-setting-control"><input type="checkbox" name="acfcs_settings[enable_zidan]" value="1" <?php echo esc_attr( $sw ); ?> aria-label="<?php esc_attr_e('Zidan Select styling','acf-craftstudio'); ?>" <?php checked($settings['enable_zidan'] ?? 1); ?>></label>
   </div>
 </div>
 
@@ -123,7 +123,7 @@ $sw='data-zidan="checkbox" data-zidan-variant="switch" data-zidan-switch-style="
       <p><?php esc_html_e('Runs the Code Auditor scan automatically once a week (WP-Cron) and keeps the last 12 snapshots. The Dashboard then shows the issue trend (e.g. 12 → 8) instead of a single count. Off by default.','acf-craftstudio'); ?></p>
     </div>
     <div class="acfcs-setting-control">
-      <label class="acfcs-setting-control"><input type="checkbox" id="acfcs-audit-schedule" name="acfcs_settings[audit_schedule]" value="1" <?php echo $sw; ?> aria-label="<?php esc_attr_e('Weekly audit snapshot','acf-craftstudio'); ?>" <?php checked(!empty($settings['audit_schedule'])); ?>></label>
+      <label class="acfcs-setting-control"><input type="checkbox" id="acfcs-audit-schedule" name="acfcs_settings[audit_schedule]" value="1" <?php echo esc_attr( $sw ); ?> aria-label="<?php esc_attr_e('Weekly audit snapshot','acf-craftstudio'); ?>" <?php checked(!empty($settings['audit_schedule'])); ?>></label>
     </div>
   </div>
 
@@ -133,7 +133,7 @@ $sw='data-zidan="checkbox" data-zidan-variant="switch" data-zidan-switch-style="
       <p><?php esc_html_e('When the weekly audit snapshot runs, also overwrite the audit baseline with the latest findings — so the Auditor’s “new vs resolved” diff and `wp acfcs scan --baseline` always compare against last week instead of a stale manual save. Requires the weekly snapshot above to be enabled. Off by default.','acf-craftstudio'); ?></p>
     </div>
     <div class="acfcs-setting-control">
-      <label class="acfcs-setting-control"><input type="checkbox" id="acfcs-audit-baseline-auto" name="acfcs_settings[audit_baseline_auto]" value="1" <?php echo $sw; ?> aria-label="<?php esc_attr_e('Auto-refresh audit baseline','acf-craftstudio'); ?>" <?php checked(!empty($settings['audit_baseline_auto'])); ?>></label>
+      <label class="acfcs-setting-control"><input type="checkbox" id="acfcs-audit-baseline-auto" name="acfcs_settings[audit_baseline_auto]" value="1" <?php echo esc_attr( $sw ); ?> aria-label="<?php esc_attr_e('Auto-refresh audit baseline','acf-craftstudio'); ?>" <?php checked(!empty($settings['audit_baseline_auto'])); ?>></label>
     </div>
   </div>
 </div>

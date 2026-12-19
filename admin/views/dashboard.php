@@ -32,7 +32,7 @@ if (!empty($_POST['acfcs_action'])) {
         $notice = is_wp_error($result) ? $result->get_error_message() : __('Block scaffolded. Add the registration snippet below to functions.php.','acf-craftstudio');
         if(!is_wp_error($result) && !empty($_POST['block_json_sync'])){
             $jdir=$plugin->get_acf_json_dir();
-            if($jdir){ wp_mkdir_p($jdir); $notice.=' '.sprintf(__(' /acf-json/ ready: %s','acf-craftstudio'), $jdir); }
+            if($jdir){ wp_mkdir_p($jdir); $notice.=' '.sprintf(/* translators: %s: text */ __(' /acf-json/ ready: %s','acf-craftstudio'), $jdir); }
         }
         if(!is_wp_error($result) && !empty($_POST['append_registration'])){
             $version=sanitize_key(wp_unslash($_POST['block_version']??'v3'));
@@ -42,9 +42,9 @@ if (!empty($_POST['acfcs_action'])) {
                 $existing=is_file($fns)?(string)file_get_contents($fns):'';
                 $marker='// ACFCS-BLOCK-REG:'.$bname.':START';
                 if(false!==strpos($existing,$marker)){
-                    $notice.=' '.sprintf(__('Registration for %s is already in functions.php.','acf-craftstudio'), $bname);
+                    $notice.=' '.sprintf(/* translators: %s: text */ __('Registration for %s is already in functions.php.','acf-craftstudio'), $bname);
                 } elseif(false!==@file_put_contents($fns,"\n".$marker."\n".$result['registration']."\n// ACFCS-BLOCK-REG:".$bname.":END\n",FILE_APPEND)){
-                    $notice.=' '.sprintf(__('Registration appended to functions.php (%s).','acf-craftstudio'), $bname);
+                    $notice.=' '.sprintf(/* translators: %s: text */ __('Registration appended to functions.php (%s).','acf-craftstudio'), $bname);
                 } else {
                     $notice.=' '.__('Could not append to functions.php (not writable?).','acf-craftstudio');
                 }
@@ -62,10 +62,10 @@ if (!empty($_POST['acfcs_action'])) {
             'content'=>isset($_POST['pattern_content'])?wp_unslash($_POST['pattern_content']):'',
             'force'=>!empty($_POST['force']),
         ));
-        $notice = is_wp_error($result) ? $result->get_error_message() : sprintf(__('Pattern written to %s — auto-registered from patterns/ (block themes) or add register_block_pattern() on classic themes.','acf-craftstudio'), $result['pattern']);
+        $notice = is_wp_error($result) ? $result->get_error_message() : sprintf(/* translators: %s: text */ __('Pattern written to %s — auto-registered from patterns/ (block themes) or add register_block_pattern() on classic themes.','acf-craftstudio'), $result['pattern']);
     } elseif ($action==='ensure_json') {
         $dir=$plugin->get_acf_json_dir();
-        if($dir){ wp_mkdir_p($dir); $notice=sprintf(__('ACF JSON folder ready: %s','acf-craftstudio'), esc_html($dir)); } else $notice=__('Active theme is not writable; ACF JSON sync unavailable.','acf-craftstudio');
+        if($dir){ wp_mkdir_p($dir); $notice=sprintf(/* translators: %s: text */ __('ACF JSON folder ready: %s','acf-craftstudio'), esc_html($dir)); } else $notice=__('Active theme is not writable; ACF JSON sync unavailable.','acf-craftstudio');
     } elseif ($action==='delete_generated') {
         $rel=isset($_POST['gen_file']) ? trim(sanitize_text_field(wp_unslash($_POST['gen_file'])), '/') : '';
         $allowed=array_column($plugin->scaffolder->generated_files(), 'path');
@@ -73,7 +73,7 @@ if (!empty($_POST['acfcs_action'])) {
             $target=$plugin->scaffolder->safe_theme_path($rel);
             $del=(''!==$target && is_file($target)) ? $plugin->scaffolder->delete_file($target) : new WP_Error('acfcs_missing', __('Could not delete that file.','acf-craftstudio'));
             if(true === $del){
-                $notice=sprintf(__('Deleted generated file: %s','acf-craftstudio'), $rel);
+                $notice=sprintf(/* translators: %s: text */ __('Deleted generated file: %s','acf-craftstudio'), $rel);
                 if(preg_match('#^blocks/([^/]+)/(?:block\.json|render\.php)$#', $rel, $bm)){
                     $reg_name='acfcs/'.$bm[1];
                     if(in_array($reg_name, array_column($plugin->scaffolder->block_registrations(), 'name'), true)){
@@ -89,7 +89,7 @@ if (!empty($_POST['acfcs_action'])) {
         $reg_name=sanitize_text_field(wp_unslash($_POST['block_name']??''));
         $rm=$plugin->scaffolder->remove_block_registration($reg_name);
         if(is_wp_error($rm)){ $notice=$rm->get_error_message(); $result=$rm; }
-        else { $notice=sprintf(__('Removed block registration from functions.php: %s','acf-craftstudio'), $reg_name); $result=true; }
+        else { $notice=sprintf(/* translators: %s: text */ __('Removed block registration from functions.php: %s','acf-craftstudio'), $reg_name); $result=true; }
     }
 }
 $themes=wp_get_themes(); $json_dir=$plugin->get_acf_json_dir();
@@ -109,7 +109,7 @@ $acfcs_trend=$plugin->get_audit_trend();
 $acfcs_trend_note='';
 if(is_array($acfcs_trend) && isset($acfcs_trend['current']['total'],$acfcs_trend['previous']['total'],$acfcs_trend['current']['time'],$acfcs_trend['previous']['time'])){
     $acfcs_prev_ts=strtotime((string)$acfcs_trend['previous']['time']);
-    $acfcs_trend_note=' · '.sprintf(esc_html__('%1$d → %2$d vs %3$s','acf-craftstudio'),(int)$acfcs_trend['previous']['total'],(int)$acfcs_trend['current']['total'],$acfcs_prev_ts?esc_html(gmdate('M j',$acfcs_prev_ts)):esc_html__('last snapshot','acf-craftstudio'));
+    $acfcs_trend_note=' · '.sprintf(/* translators: 1: number, 2: number, 3: text */ esc_html__('%1$d → %2$d vs %3$s','acf-craftstudio'),(int)$acfcs_trend['previous']['total'],(int)$acfcs_trend['current']['total'],$acfcs_prev_ts?esc_html(gmdate('M j',$acfcs_prev_ts)):esc_html__('last snapshot','acf-craftstudio'));
     // Rule-level deltas when snapshots carry top_rules (G3).
     $acfcs_cur_rules=isset($acfcs_trend['current']['top_rules'])&&is_array($acfcs_trend['current']['top_rules'])?$acfcs_trend['current']['top_rules']:array();
     $acfcs_prev_rules=isset($acfcs_trend['previous']['top_rules'])&&is_array($acfcs_trend['previous']['top_rules'])?$acfcs_trend['previous']['top_rules']:array();
@@ -136,7 +136,7 @@ $acfcs_checks=$plugin->system_checks();
 $acfcs_rules_path=get_stylesheet_directory().'/inc/acfcs-asset-rules.php';
 $acfcs_rules_count=null;
 if(is_file($acfcs_rules_path)){ $acfcs_rules_head=@file_get_contents($acfcs_rules_path,false,null,0,512); if(is_string($acfcs_rules_head) && preg_match('/Rules:\s*(\d+)/',$acfcs_rules_head,$acfcs_rm)){ $acfcs_rules_count=(int)$acfcs_rm[1]; } }
-$acfcs_rules_status=is_file($acfcs_rules_path)?sprintf(esc_html__('%1$d active · inc/acfcs-asset-rules.php','acf-craftstudio'), esc_html((string)($acfcs_rules_count??0))):esc_html__('none saved','acf-craftstudio');
+$acfcs_rules_status=is_file($acfcs_rules_path)?sprintf(/* translators: 1: number */ esc_html__('%1$d active · inc/acfcs-asset-rules.php','acf-craftstudio'), esc_html((string)($acfcs_rules_count??0))):esc_html__('none saved','acf-craftstudio');
 if(!function_exists('acf_get_setting')){ $kpi_acf_label=__('Inactive','acf-craftstudio'); $kpi_acf_note=__('Advanced Custom Fields is not active.','acf-craftstudio'); }
 elseif(function_exists('acf_add_options_page')){ $kpi_acf_label=__('ACF PRO','acf-craftstudio'); $kpi_acf_note='v'.acf_get_setting('version'); }
 else { $kpi_acf_label=__('ACF Free','acf-craftstudio'); $kpi_acf_note='v'.acf_get_setting('version'); }
@@ -150,7 +150,7 @@ else { $kpi_acf_label=__('ACF Free','acf-craftstudio'); $kpi_acf_note='v'.acf_ge
   <a class="acfcs-kpi" href="<?php echo esc_url(admin_url('themes.php')); ?>"><span class="dashicons dashicons-admin-appearance"></span><span class="acfcs-kpi-label"><?php esc_html_e('Active Theme','acf-craftstudio'); ?></span><span class="acfcs-kpi-value"><?php echo esc_html(wp_get_theme()->get('Name')); ?></span><span class="acfcs-kpi-note"><code><?php echo esc_html(get_stylesheet()); ?></code> · <?php echo esc_html(wp_get_theme()->get('TextDomain') ?: get_stylesheet()); ?></span></a>
   <a class="acfcs-kpi" href="<?php echo esc_url(admin_url('admin.php?page=acfcs-info')); ?>"><span class="dashicons dashicons-editor-code"></span><span class="acfcs-kpi-label"><?php esc_html_e('ACF Status','acf-craftstudio'); ?></span><span class="acfcs-kpi-value"><?php echo esc_html($kpi_acf_label); ?></span><span class="acfcs-kpi-note"><?php echo esc_html($kpi_acf_note); ?></span></a>
   <a class="acfcs-kpi" href="<?php echo esc_url(admin_url('admin.php?page=acfcs-enqueue')); ?>"><span class="dashicons dashicons-performance"></span><span class="acfcs-kpi-label"><?php esc_html_e('Scripts Scanned','acf-craftstudio'); ?></span><span class="acfcs-kpi-value"><?php echo esc_html((string)$health_cached['enqueue_calls']); ?></span><span class="acfcs-kpi-note"><?php esc_html_e('enqueue calls in active theme','acf-craftstudio'); ?></span></a>
-  <a class="acfcs-kpi" href="<?php echo esc_url(admin_url('admin.php?page=acfcs-auditor')); ?>"><span class="dashicons dashicons-search"></span><span class="acfcs-kpi-label"><?php esc_html_e('Audit Issues Found','acf-craftstudio'); ?></span><span class="acfcs-kpi-value"><?php echo esc_html((string)$health_issues); ?></span><span class="acfcs-kpi-note"><?php printf(esc_html__('%s DB queries on this page','acf-craftstudio'), esc_html((string)(function_exists('get_num_queries') ? get_num_queries() : 0))); ?><?php echo esc_html($acfcs_trend_note); ?></span></a>
+  <a class="acfcs-kpi" href="<?php echo esc_url(admin_url('admin.php?page=acfcs-auditor')); ?>"><span class="dashicons dashicons-search"></span><span class="acfcs-kpi-label"><?php esc_html_e('Audit Issues Found','acf-craftstudio'); ?></span><span class="acfcs-kpi-value"><?php echo esc_html((string)$health_issues); ?></span><span class="acfcs-kpi-note"><?php printf(/* translators: %s: text */ esc_html__('%s DB queries on this page','acf-craftstudio'), esc_html((string)(function_exists('get_num_queries') ? get_num_queries() : 0))); ?><?php echo esc_html($acfcs_trend_note); ?></span></a>
   <a class="acfcs-kpi" href="<?php echo esc_url(admin_url('admin.php?page=acf-craftstudio#acfcs-generated-files')); ?>"><span class="dashicons dashicons-media-document"></span><span class="acfcs-kpi-label"><?php esc_html_e('Generated Files','acf-craftstudio'); ?></span><span class="acfcs-kpi-value"><?php echo esc_html((string)count($gen_files)); ?></span><span class="acfcs-kpi-note"><?php esc_html_e('in active theme','acf-craftstudio'); ?></span></a>
   <a class="acfcs-kpi" href="<?php echo esc_url(admin_url('admin.php?page=acfcs-settings')); ?>"><span class="dashicons dashicons-dashboard"></span><span class="acfcs-kpi-label"><?php esc_html_e('Asset Budget','acf-craftstudio'); ?></span><span class="acfcs-kpi-value"><?php echo esc_html((string)$budget_kb); ?> KB</span><span class="acfcs-kpi-note"><?php esc_html_e('weight-check flag threshold','acf-craftstudio'); ?></span></a>
   </div>
@@ -195,8 +195,8 @@ else { $kpi_acf_label=__('ACF Free','acf-craftstudio'); $kpi_acf_note='v'.acf_ge
       <li><strong><?php esc_html_e('Published posts','acf-craftstudio'); ?></strong> <?php $acfcs_post_counts=wp_count_posts('post'); echo esc_html((string)($acfcs_post_counts->publish ?? 0)); ?></li>
       <li><strong><?php esc_html_e('Published pages','acf-craftstudio'); ?></strong> <?php $acfcs_page_counts=wp_count_posts('page'); echo esc_html((string)($acfcs_page_counts->publish ?? 0)); ?></li>
       <li><strong><?php esc_html_e('Media attachments','acf-craftstudio'); ?></strong> <?php $acfcs_attachment_counts=wp_count_posts('attachment'); echo esc_html((string)($acfcs_attachment_counts->inherit ?? 0)); ?></li>
-      <li><strong><?php esc_html_e('Categories','acf-craftstudio'); ?></strong> <?php $acfcs_category_count=wp_count_terms('category', array('hide_empty' => false)); echo esc_html((string)(is_numeric($acfcs_category_count) ? (int) $acfcs_category_count : 0)); ?></li>
-      <li><strong><?php esc_html_e('Tags','acf-craftstudio'); ?></strong> <?php $acfcs_tag_count=wp_count_terms('post_tag', array('hide_empty' => false)); echo esc_html((string)(is_numeric($acfcs_tag_count) ? (int) $acfcs_tag_count : 0)); ?></li>
+      <li><strong><?php esc_html_e('Categories','acf-craftstudio'); ?></strong> <?php $acfcs_category_count=wp_count_terms('category'); echo esc_html((string)(is_numeric($acfcs_category_count) ? (int) $acfcs_category_count : 0)); ?></li>
+      <li><strong><?php esc_html_e('Tags','acf-craftstudio'); ?></strong> <?php $acfcs_tag_count=wp_count_terms('post_tag'); echo esc_html((string)(is_numeric($acfcs_tag_count) ? (int) $acfcs_tag_count : 0)); ?></li>
       <li><strong><?php esc_html_e('Users','acf-craftstudio'); ?></strong> <?php echo esc_html((string)(function_exists('count_users') ? (int) (count_users()['total_users'] ?? 0) : 0)); ?></li>
       <li><strong><?php esc_html_e('Inactive plugins','acf-craftstudio'); ?></strong> <?php echo esc_html((string)$acfcs_inactive_plugins); ?></li>
       <li><strong><?php esc_html_e('Total plugins','acf-craftstudio'); ?></strong> <?php echo esc_html((string)(count((array)get_option('active_plugins', array())) + $acfcs_inactive_plugins)); ?></li>
@@ -333,14 +333,14 @@ add_filter( 'acf/settings/load_json', function ( $paths ) {
 </div>
 
 <div class="acfcs-card" id="acfcs-generated-files">
-<div class="acfcs-card-head"><span class="acfcs-icon-badge"><span class="dashicons dashicons-media-document"></span></span><div><h2><?php esc_html_e('Generated Files in Active Theme','acf-craftstudio'); ?></h2><p class="acfcs-section-hint"><?php printf(esc_html__('Files CraftStudio generated into %s. Remove only works for files in this list.','acf-craftstudio'), '<code>'.esc_html(get_stylesheet()).'/</code>'); ?></p></div></div>
+<div class="acfcs-card-head"><span class="acfcs-icon-badge"><span class="dashicons dashicons-media-document"></span></span><div><h2><?php esc_html_e('Generated Files in Active Theme','acf-craftstudio'); ?></h2><p class="acfcs-section-hint"><?php printf(/* translators: %s: text */ esc_html__('Files CraftStudio generated into %s. Remove only works for files in this list.','acf-craftstudio'), '<code>'.esc_html(get_stylesheet()).'/</code>'); ?></p></div></div>
 <?php if(empty($gen_files)): ?>
 <p class="description"><?php esc_html_e('No CraftStudio-generated files found in the active theme yet. Generate a theme, block, asset rules, or snippet and it will appear here.','acf-craftstudio'); ?></p>
 <?php else: ?>
 <div class="acfcs-table-scroll"><table class="widefat striped"><thead><tr><th><?php esc_html_e('File','acf-craftstudio'); ?></th><th><?php esc_html_e('Type','acf-craftstudio'); ?></th><th><?php esc_html_e('Size','acf-craftstudio'); ?></th><th><?php esc_html_e('Modified','acf-craftstudio'); ?></th><th><?php esc_html_e('Action','acf-craftstudio'); ?></th></tr></thead><tbody>
 <?php foreach($gen_files as $gf): ?>
 <tr><td><code><?php echo esc_html($gf['path']); ?></code></td><td><?php echo esc_html($gf['type']); ?></td><td><?php echo esc_html(size_format($gf['size'])); ?></td><td><?php echo $gf['modified'] ? esc_html(date_i18n('Y-m-d H:i', $gf['modified'])) : '—'; ?></td>
-<td><?php if('/'!==substr($gf['path'],-1)): ?><form method="post" onsubmit="return confirm('<?php echo esc_js(sprintf(__('Delete %s from the active theme?', 'acf-craftstudio'), $gf['path'])); ?>');"><?php wp_nonce_field('acfcs_dashboard'); ?><input type="hidden" name="acfcs_action" value="delete_generated"><input type="hidden" name="gen_file" value="<?php echo esc_attr($gf['path']); ?>"><button class="button button-small"><?php esc_html_e('Remove','acf-craftstudio'); ?></button></form><?php else: ?>—<?php endif; ?></td></tr>
+<td><?php if('/'!==substr($gf['path'],-1)): ?><form method="post" onsubmit="return confirm('<?php echo esc_js(sprintf(/* translators: %s: text */ __('Delete %s from the active theme?', 'acf-craftstudio'), $gf['path'])); ?>');"><?php wp_nonce_field('acfcs_dashboard'); ?><input type="hidden" name="acfcs_action" value="delete_generated"><input type="hidden" name="gen_file" value="<?php echo esc_attr($gf['path']); ?>"><button class="button button-small"><?php esc_html_e('Remove','acf-craftstudio'); ?></button></form><?php else: ?>—<?php endif; ?></td></tr>
 <?php endforeach; ?>
 </tbody></table></div>
 <?php endif; ?>
@@ -351,7 +351,7 @@ add_filter( 'acf/settings/load_json', function ( $paths ) {
 <div class="acfcs-card-head"><span class="acfcs-icon-badge"><span class="dashicons dashicons-block-default"></span></span><div><h2><?php esc_html_e('Block Registrations in functions.php','acf-craftstudio'); ?></h2><p class="acfcs-section-hint"><?php esc_html_e('Marker-managed registration snippets appended by the Block Scaffolder. Remove one here when you delete the block files.','acf-craftstudio'); ?></p></div></div>
 <div class="acfcs-table-scroll"><table class="widefat striped"><thead><tr><th><?php esc_html_e('Block','acf-craftstudio'); ?></th><th><?php esc_html_e('Line','acf-craftstudio'); ?></th><th><?php esc_html_e('Action','acf-craftstudio'); ?></th></tr></thead><tbody>
 <?php foreach($block_regs as $reg): ?>
-<tr><td><code><?php echo esc_html($reg['name']); ?></code></td><td><?php echo esc_html((string)$reg['line']); ?></td><td><form method="post" onsubmit="return confirm('<?php echo esc_js(sprintf(__('Remove %s registration from functions.php?', 'acf-craftstudio'), $reg['name'])); ?>');"><?php wp_nonce_field('acfcs_dashboard'); ?><input type="hidden" name="acfcs_action" value="remove_block_registration"><input type="hidden" name="block_name" value="<?php echo esc_attr($reg['name']); ?>"><button class="button button-small"><?php esc_html_e('Remove registration','acf-craftstudio'); ?></button></form></td></tr>
+<tr><td><code><?php echo esc_html($reg['name']); ?></code></td><td><?php echo esc_html((string)$reg['line']); ?></td><td><form method="post" onsubmit="return confirm('<?php echo esc_js(sprintf(/* translators: %s: text */ __('Remove %s registration from functions.php?', 'acf-craftstudio'), $reg['name'])); ?>');"><?php wp_nonce_field('acfcs_dashboard'); ?><input type="hidden" name="acfcs_action" value="remove_block_registration"><input type="hidden" name="block_name" value="<?php echo esc_attr($reg['name']); ?>"><button class="button button-small"><?php esc_html_e('Remove registration','acf-craftstudio'); ?></button></form></td></tr>
 <?php endforeach; ?>
 </tbody></table></div>
 </div>
