@@ -788,3 +788,19 @@
 - Group JSON import preview moved from wp_options transient (up to 256KB, autoloaded on WP<6.6) to per-user user_meta with a manual 10-minute timestamp expiry; confirm branch deletes stale meta.
 - uninstall.php now deletes `acfcs_import_preview_{user_id}` user meta (was orphaned).
 - Live re-verification pending: Local site's DB was down at time of pass (verified fixes standalone + lint only).
+
+## 2026-12-19 — WordPress.org plugin-review scan remediation
+- Automated PluginCheck scan failed; all flagged categories fixed in source:
+  - Heredoc/nowdoc (`<<<`) banned: converted all 24 in class-scaffolder.php + 3 in class-asset-manager.php to concatenated single-quoted strings via tools/convert-heredocs.php; output verified byte-identical by eval-comparing every old heredoc vs new expression (tools/verify-heredocs.php, 27/27 ok).
+  - i18n: added inline `/* translators: … */` comments before 77 `__()/esc_html__()/…` calls containing placeholders (tools/fix-i18n.php) and renumbered 8 unordered placeholder strings to `%1$s`-style (arg order unchanged).
+  - `parse_url()` → `wp_parse_url()` (7 spots), `wp_count_terms()` deprecated 2nd arg removed (5 spots).
+  - Filesystem: `is_writable()` → `wp_is_writable()` (5 spots); corrected phpcs:ignore sniff names for `fclose()`/`readfile()` on php://temp + temp-zip streams.
+  - OffloadedContent: Zidan Select assets (zidan-form.min.js, plugin-core/theme.min.css @2.6.2) now BUNDLED in admin/assets/zidan/ and enqueued locally with filemtime versioning; jsDelivr URLs and SRI filters removed (`acfcs_zidan_cdn_base` filter kept, now defaults to local path). Settings/Info/network labels updated (no longer "CDN").
+  - EscapeOutput: `echo $sw` → `esc_attr()` (7× settings.php); dup-library match list → `wp_kses_post(implode())` (assets-enqueue.php).
+  - Plugin header `Author URI` mailto: → https://profiles.wordpress.org/akhtarali/.
+  - build-zip.php now excludes ALL dotfile/dir segments (.gitignore, .devin/, .freebuff/, .env), node_modules, stray acf-craftstudio.zip — fixes "hidden_files" package error. NOTE: next release zip must be rebuilt for this to take effect.
+- Verified: php -l all files, PHPUnit 37/37, WP CLI bootstrap ACTIVE + auditor/frontend scans ok. Synced to E: (files cmp-identical).
+
+## 2026-12-19 — Release 1.6.4 (WP.org review remediation)
+- Version bumped to 1.6.4 (header + ACFCS_VERSION + readme Stable tag; merged into existing "1.6.4 (unreleased)" changelog section + review-compliance bullet). POT regenerated.
+- Built `../acf-craftstudio-1.6.4.zip` via scripts/build-zip.php (needs `-d extension=zip` on Local PHP): 36 files, 2,132,883 bytes — verified no dotfiles/docs/tools/tests/scripts in archive; zidan assets + screenshots included.

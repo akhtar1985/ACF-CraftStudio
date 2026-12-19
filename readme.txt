@@ -4,7 +4,7 @@ Tags: acf, advanced custom fields, theme generator, enqueue, code auditor, devel
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,7 +63,7 @@ Plugin options, audit baselines/snapshots, per-user dev-bar state, and pending i
 
 == Changelog ==
 
-= 1.6.4 (unreleased) =
+= 1.6.4 =
 * WP-CLI suite: `wp acfcs status|scan|audit-validate|enqueue-inventory|gen-block|gen-pattern|doctor|json-validate|groups-report`; `scan --baseline` diffs against a saved baseline and `--fail-on-critical` exits non-zero for CI gates.
 * Code Auditor: PHP-version-aware `php8-feature` rule, `// acfcs-ignore` / `acfcs-ignore-file` suppression comments, baseline diff view, JSON/CSV/Checkstyle exports, scheduled weekly snapshots with dashboard trend.
 * ACF Generator: acf-json directory validator, DB↔JSON drift status, field-group health report (empty rules, unregistered post types/taxonomies/blocks), two-step import preview, PRO snippet write-to-theme.
@@ -72,6 +72,7 @@ Plugin options, audit baselines/snapshots, per-user dev-bar state, and pending i
 * Admin: system-doctor card, wp-admin dashboard widget, admin-bar CraftStudio menu, Site Health section, AJAX tool actions (no full-page reloads), dashboard KPI deep links.
 * Settings: weekly audit schedule toggle, auto-baseline refresh, opt-in generated-file cleanup on uninstall; settings import/export extended to all options.
 * Multisite: network-admin defaults page with push-to-sites and auto-seed for new sites.
+* WordPress.org review compliance: bundled Zidan assets locally (no CDN offload), heredoc templates converted to strings, translators comments + ordered placeholders, wp_parse_url/wp_count_terms/wp_is_writable fixes, escaping fixes, packaging excludes dotfiles.
 
 = 1.6.3 =
 * ACF Generator: PRO snippet generators can now write directly to the active theme — Options Page to `inc/acfcs-options-page.php`, Front-end Form to `template-parts/acfcs-front-form.php` (overwrite-guarded).

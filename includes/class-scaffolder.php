@@ -399,7 +399,7 @@ class ACFCS_Scaffolder {
 		$target       = trailingslashit( $this->theme_root() ) . $slug;
 		$target       = wp_normalize_path( $target );
 		$description  = $this->clean_text( $args['description'] );
-		$theme_root_w = is_writable( $this->theme_root() );
+		$theme_root_w = wp_is_writable( $this->theme_root() );
 
 		if ( ! $theme_root_w ) {
 			return new WP_Error( 'acfcs_perm', __( 'The themes directory is not writable by PHP.', 'acf-craftstudio' ) );
@@ -523,15 +523,14 @@ class ACFCS_Scaffolder {
 		$style = $this->style_header( $name, $slug, $description, $parent, $author, $author_uri, $theme_uri );
 		$fn    = $this->php_slug( $slug );
 
-		$functions = <<<PHP
-<?php
+		$functions = ('<?php
 /**
- * {$name} functions.
+ * ' . $name . ' functions.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
-defined( 'ABSPATH' ) || exit;
+defined( \'ABSPATH\' ) || exit;
 
 /**
  * Enqueue the child stylesheet.
@@ -542,38 +541,37 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return void
  */
-function {$fn}_enqueue_styles() {
-	\$parent_loaded = false;
+function ' . $fn . '_enqueue_styles() {
+	$parent_loaded = false;
 
-	if ( function_exists( 'wp_styles' ) ) {
-		foreach ( (array) wp_styles()->queue as \$handle ) {
-			\$registered = wp_styles()->registered[ \$handle ] ?? null;
+	if ( function_exists( \'wp_styles\' ) ) {
+		foreach ( (array) wp_styles()->queue as $handle ) {
+			$registered = wp_styles()->registered[ $handle ] ?? null;
 
-			if ( \$registered && ! empty( \$registered->src ) && false !== strpos( \$registered->src, get_template_directory_uri() . '/style.css' ) ) {
-				\$parent_loaded = true;
+			if ( $registered && ! empty( $registered->src ) && false !== strpos( $registered->src, get_template_directory_uri() . \'/style.css\' ) ) {
+				$parent_loaded = true;
 				break;
 			}
 		}
 	}
 
-	if ( ! \$parent_loaded ) {
+	if ( ! $parent_loaded ) {
 		wp_enqueue_style(
-			'{$parent}-style',
-			get_template_directory_uri() . '/style.css',
+			\'' . $parent . '-style\',
+			get_template_directory_uri() . \'/style.css\',
 			array(),
-			wp_get_theme( '{$parent}' )->get( 'Version' )
+			wp_get_theme( \'' . $parent . '\' )->get( \'Version\' )
 		);
 	}
 
 	wp_enqueue_style(
-		'{$slug}-style',
+		\'' . $slug . '-style\',
 		get_stylesheet_uri(),
 		array(),
-		wp_get_theme()->get( 'Version' )
+		wp_get_theme()->get( \'Version\' )
 	);
 }
-add_action( 'wp_enqueue_scripts', '{$fn}_enqueue_styles', 20 );
-PHP;
+add_action( \'wp_enqueue_scripts\', \'' . $fn . '_enqueue_styles\', 20 );');
 
 		return array(
 			'style.css'     => $style,
@@ -597,23 +595,21 @@ PHP;
 		$theme_uri_line  = '' !== $theme_uri ? "\nTheme URI: {$theme_uri}" : '';
 		$author_uri_line = '' !== $author_uri ? "\nAuthor URI: {$author_uri}" : '';
 
-		return <<<CSS
-/*
-Theme Name: {$name}{$theme_uri_line}
-Author: {$author}{$author_uri_line}
-Description: {$description}
+		return ('/*
+Theme Name: ' . $name . $theme_uri_line . '
+Author: ' . $author . $author_uri_line . '
+Description: ' . $description . '
 Version: 1.0.0
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: {$slug}{$template}
+Text Domain: ' . $slug . $template . '
 Tags: custom, block-styles, wide-blocks
 */
 
-/* Theme styles live in assets/css/main.css. */
-CSS;
+/* Theme styles live in assets/css/main.css. */');
 	}
 
 	/**
@@ -626,21 +622,19 @@ CSS;
 	private function tpl_functions( $name, $slug ) {
 		$const = strtoupper( $this->php_slug( $slug ) ) . '_VERSION';
 
-		return <<<PHP
-<?php
+		return ('<?php
 /**
- * {$name} functions.
+ * ' . $name . ' functions.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
-defined( 'ABSPATH' ) || exit;
+defined( \'ABSPATH\' ) || exit;
 
-define( '{$const}', '1.0.0' );
+define( \'' . $const . '\', \'1.0.0\' );
 
-require_once get_stylesheet_directory() . '/inc/theme-setup.php';
-require_once get_stylesheet_directory() . '/inc/enqueue.php';
-PHP;
+require_once get_stylesheet_directory() . \'/inc/theme-setup.php\';
+require_once get_stylesheet_directory() . \'/inc/enqueue.php\';');
 	}
 
 	/**
@@ -650,12 +644,11 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_index( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Main fallback template.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
 get_header();
@@ -664,16 +657,15 @@ get_header();
 	<?php if ( have_posts() ) : ?>
 		<?php while ( have_posts() ) : ?>
 			<?php the_post(); ?>
-			<?php get_template_part( 'template-parts/content' ); ?>
+			<?php get_template_part( \'template-parts/content\' ); ?>
 		<?php endwhile; ?>
 		<?php the_posts_pagination(); ?>
 	<?php else : ?>
-		<?php get_template_part( 'template-parts/content', 'none' ); ?>
+		<?php get_template_part( \'template-parts/content\', \'none\' ); ?>
 	<?php endif; ?>
 </div>
 <?php
-get_footer();
-PHP;
+get_footer();');
 	}
 
 	/**
@@ -684,24 +676,23 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_header( $name, $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
- * Header template for {$name}.
+ * Header template for ' . $name . '.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta charset="<?php bloginfo( \'charset\' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', '{$slug}' ); ?></a>
+<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( \'Skip to content\', \'' . $slug . '\' ); ?></a>
 
 <header id="masthead" class="site-header">
 	<div class="site-container site-header__inner">
@@ -709,19 +700,19 @@ PHP;
 			<?php if ( has_custom_logo() ) : ?>
 				<?php the_custom_logo(); ?>
 			<?php else : ?>
-				<a class="site-title" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
+				<a class="site-title" href="<?php echo esc_url( home_url( \'/\' ) ); ?>" rel="home"><?php bloginfo( \'name\' ); ?></a>
 			<?php endif; ?>
 		</div>
 
-		<?php if ( has_nav_menu( 'primary' ) ) : ?>
-			<nav class="site-navigation" aria-label="<?php esc_attr_e( 'Primary menu', '{$slug}' ); ?>">
+		<?php if ( has_nav_menu( \'primary\' ) ) : ?>
+			<nav class="site-navigation" aria-label="<?php esc_attr_e( \'Primary menu\', \'' . $slug . '\' ); ?>">
 				<?php
 				wp_nav_menu(
 					array(
-						'theme_location' => 'primary',
-						'menu_class'     => 'menu',
-						'container'      => false,
-						'depth'          => 2,
+						\'theme_location\' => \'primary\',
+						\'menu_class\'     => \'menu\',
+						\'container\'      => false,
+						\'depth\'          => 2,
 					)
 				);
 				?>
@@ -730,8 +721,7 @@ PHP;
 	</div>
 </header>
 
-<main id="primary" class="site-main">
-PHP;
+<main id="primary" class="site-main">');
 	}
 
 	/**
@@ -741,40 +731,38 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_footer( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Footer template.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 ?>
 </main>
 
 <footer id="colophon" class="site-footer">
 	<div class="site-container">
-		<?php if ( has_nav_menu( 'footer' ) ) : ?>
-			<nav class="footer-navigation" aria-label="<?php esc_attr_e( 'Footer menu', '{$slug}' ); ?>">
+		<?php if ( has_nav_menu( \'footer\' ) ) : ?>
+			<nav class="footer-navigation" aria-label="<?php esc_attr_e( \'Footer menu\', \'' . $slug . '\' ); ?>">
 				<?php
 				wp_nav_menu(
 					array(
-						'theme_location' => 'footer',
-						'menu_class'     => 'menu',
-						'container'      => false,
-						'depth'          => 1,
+						\'theme_location\' => \'footer\',
+						\'menu_class\'     => \'menu\',
+						\'container\'      => false,
+						\'depth\'          => 1,
 					)
 				);
 				?>
 			</nav>
 		<?php endif; ?>
-		<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'All rights reserved.', '{$slug}' ); ?></p>
+		<p>&copy; <?php echo esc_html( gmdate( \'Y\' ) ); ?> <?php bloginfo( \'name\' ); ?>. <?php esc_html_e( \'All rights reserved.\', \'' . $slug . '\' ); ?></p>
 	</div>
 </footer>
 
 <?php wp_footer(); ?>
 </body>
-</html>
-PHP;
+</html>');
 	}
 
 	/**
@@ -784,12 +772,11 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_comments( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Comments template.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
 if ( post_password_required() ) {
@@ -801,24 +788,23 @@ if ( post_password_required() ) {
 		<h2 class="comments-title">
 			<?php
 			printf(
-				esc_html( _n( '%s Comment', '%s Comments', get_comments_number(), '{$slug}' ) ),
+				esc_html( _n( \'%s Comment\', \'%s Comments\', get_comments_number(), \'' . $slug . '\' ) ),
 				esc_html( number_format_i18n( get_comments_number() ) )
 			);
 			?>
 		</h2>
 		<ol class="comment-list">
-			<?php wp_list_comments( array( 'style' => 'ol', 'short_ping' => true ) ); ?>
+			<?php wp_list_comments( array( \'style\' => \'ol\', \'short_ping\' => true ) ); ?>
 		</ol>
 		<?php the_comments_navigation(); ?>
 	<?php endif; ?>
 
-	<?php if ( ! comments_open() && get_comments_number() && post_type_supports( get_post_type(), 'comments' ) ) : ?>
-		<p class="no-comments"><?php esc_html_e( 'Comments are closed.', '{$slug}' ); ?></p>
+	<?php if ( ! comments_open() && get_comments_number() && post_type_supports( get_post_type(), \'comments\' ) ) : ?>
+		<p class="no-comments"><?php esc_html_e( \'Comments are closed.\', \'' . $slug . '\' ); ?></p>
 	<?php endif; ?>
 
 	<?php comment_form(); ?>
-</section>
-PHP;
+</section>');
 	}
 
 	/**
@@ -828,22 +814,20 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_searchform( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Accessible search form.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 ?>
-<form role="search" method="get" class="search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+<form role="search" method="get" class="search-form" action="<?php echo esc_url( home_url( \'/\' ) ); ?>">
 	<label>
-		<span class="screen-reader-text"><?php esc_html_e( 'Search for:', '{$slug}' ); ?></span>
-		<input type="search" class="search-field" placeholder="<?php esc_attr_e( 'Search…', '{$slug}' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>" name="s">
+		<span class="screen-reader-text"><?php esc_html_e( \'Search for:\', \'' . $slug . '\' ); ?></span>
+		<input type="search" class="search-field" placeholder="<?php esc_attr_e( \'Search…\', \'' . $slug . '\' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>" name="s">
 	</label>
-	<button type="submit" class="search-submit"><?php esc_html_e( 'Search', '{$slug}' ); ?></button>
-</form>
-PHP;
+	<button type="submit" class="search-submit"><?php esc_html_e( \'Search\', \'' . $slug . '\' ); ?></button>
+</form>');
 	}
 
 	/**
@@ -853,22 +837,20 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_sidebar( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Primary sidebar template.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
-if ( ! is_active_sidebar( 'sidebar-1' ) ) {
+if ( ! is_active_sidebar( \'sidebar-1\' ) ) {
 	return;
 }
 ?>
-<aside id="secondary" class="widget-area" aria-label="<?php esc_attr_e( 'Sidebar', '{$slug}' ); ?>">
-	<?php dynamic_sidebar( 'sidebar-1' ); ?>
-</aside>
-PHP;
+<aside id="secondary" class="widget-area" aria-label="<?php esc_attr_e( \'Sidebar\', \'' . $slug . '\' ); ?>">
+	<?php dynamic_sidebar( \'sidebar-1\' ); ?>
+</aside>');
 	}
 
 	/**
@@ -907,12 +889,11 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_front_page( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Front page template.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
 get_header();
@@ -927,12 +908,11 @@ get_header();
 			</article>
 		<?php endwhile; ?>
 	<?php else : ?>
-		<?php get_template_part( 'template-parts/content', 'none' ); ?>
+		<?php get_template_part( \'template-parts/content\', \'none\' ); ?>
 	<?php endif; ?>
 </div>
 <?php
-get_footer();
-PHP;
+get_footer();');
 	}
 
 	/**
@@ -942,12 +922,11 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_page( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Page template.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
 get_header();
@@ -961,8 +940,8 @@ get_header();
 			<?php
 			wp_link_pages(
 				array(
-					'before' => '<nav class="page-links">' . esc_html__( 'Pages:', '{$slug}' ),
-					'after'  => '</nav>',
+					\'before\' => \'<nav class="page-links">\' . esc_html__( \'Pages:\', \'' . $slug . '\' ),
+					\'after\'  => \'</nav>\',
 				)
 			);
 			?>
@@ -970,8 +949,7 @@ get_header();
 	<?php endwhile; ?>
 </div>
 <?php
-get_footer();
-PHP;
+get_footer();');
 	}
 
 	/**
@@ -981,12 +959,11 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_single( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Single post template.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
 get_header();
@@ -1004,7 +981,7 @@ get_header();
 			</header>
 
 			<?php if ( has_post_thumbnail() ) : ?>
-				<figure class="entry-thumbnail"><?php the_post_thumbnail( 'large' ); ?></figure>
+				<figure class="entry-thumbnail"><?php the_post_thumbnail( \'large\' ); ?></figure>
 			<?php endif; ?>
 
 			<div class="entry-content"><?php the_content(); ?></div>
@@ -1012,8 +989,8 @@ get_header();
 			<?php
 			the_post_navigation(
 				array(
-					'prev_text' => esc_html__( 'Previous:', '{$slug}' ) . ' %title',
-					'next_text' => esc_html__( 'Next:', '{$slug}' ) . ' %title',
+					\'prev_text\' => esc_html__( \'Previous:\', \'' . $slug . '\' ) . \' %title\',
+					\'next_text\' => esc_html__( \'Next:\', \'' . $slug . '\' ) . \' %title\',
 				)
 			);
 			?>
@@ -1025,8 +1002,7 @@ get_header();
 	<?php endwhile; ?>
 </div>
 <?php
-get_footer();
-PHP;
+get_footer();');
 	}
 
 	/**
@@ -1036,37 +1012,35 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_archive( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Archive template.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
 get_header();
 ?>
 <div class="site-container">
 	<header class="page-header">
-		<?php the_archive_title( '<h1 class="page-title">', '</h1>' ); ?>
-		<?php the_archive_description( '<div class="archive-description">', '</div>' ); ?>
+		<?php the_archive_title( \'<h1 class="page-title">\', \'</h1>\' ); ?>
+		<?php the_archive_description( \'<div class="archive-description">\', \'</div>\' ); ?>
 	</header>
 
 	<?php if ( have_posts() ) : ?>
 		<div class="post-list">
 			<?php while ( have_posts() ) : ?>
 				<?php the_post(); ?>
-				<?php get_template_part( 'template-parts/content' ); ?>
+				<?php get_template_part( \'template-parts/content\' ); ?>
 			<?php endwhile; ?>
 		</div>
 		<?php the_posts_pagination(); ?>
 	<?php else : ?>
-		<?php get_template_part( 'template-parts/content', 'none' ); ?>
+		<?php get_template_part( \'template-parts/content\', \'none\' ); ?>
 	<?php endif; ?>
 </div>
 <?php
-get_footer();
-PHP;
+get_footer();');
 	}
 
 	/**
@@ -1076,12 +1050,11 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_404( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * 404 template.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
 get_header();
@@ -1089,17 +1062,16 @@ get_header();
 <div class="site-container">
 	<section class="error-404 not-found">
 		<header class="page-header">
-			<h1 class="page-title"><?php esc_html_e( 'Page not found', '{$slug}' ); ?></h1>
+			<h1 class="page-title"><?php esc_html_e( \'Page not found\', \'' . $slug . '\' ); ?></h1>
 		</header>
 		<div class="page-content">
-			<p><?php esc_html_e( 'The page you are looking for does not exist. Try a search instead.', '{$slug}' ); ?></p>
+			<p><?php esc_html_e( \'The page you are looking for does not exist. Try a search instead.\', \'' . $slug . '\' ); ?></p>
 			<?php get_search_form(); ?>
 		</div>
 	</section>
 </div>
 <?php
-get_footer();
-PHP;
+get_footer();');
 	}
 
 	/**
@@ -1108,18 +1080,17 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_content() {
-		return <<<'PHP'
-<?php
+		return '<?php
 /**
  * Default content card.
  *
  * @package ACF_CraftStudio
  */
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class( 'post-card' ); ?>>
+<article id="post-<?php the_ID(); ?>" <?php post_class( \'post-card\' ); ?>>
 	<?php if ( has_post_thumbnail() ) : ?>
 		<a class="post-card__media" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
-			<?php the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy' ) ); ?>
+			<?php the_post_thumbnail( \'medium_large\', array( \'loading\' => \'lazy\' ) ); ?>
 		</a>
 	<?php endif; ?>
 
@@ -1129,8 +1100,7 @@ PHP;
 		</h2>
 		<div class="post-card__excerpt"><?php the_excerpt(); ?></div>
 	</div>
-</article>
-PHP;
+</article>';
 	}
 
 	/**
@@ -1140,23 +1110,21 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_content_none( $slug ) {
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Empty state.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 ?>
 <section class="no-results not-found">
-	<h2><?php esc_html_e( 'Nothing found', '{$slug}' ); ?></h2>
+	<h2><?php esc_html_e( \'Nothing found\', \'' . $slug . '\' ); ?></h2>
 	<?php if ( is_search() ) : ?>
-		<p><?php esc_html_e( 'No results matched your search. Try different keywords.', '{$slug}' ); ?></p>
+		<p><?php esc_html_e( \'No results matched your search. Try different keywords.\', \'' . $slug . '\' ); ?></p>
 	<?php else : ?>
-		<p><?php esc_html_e( 'No content has been published yet.', '{$slug}' ); ?></p>
+		<p><?php esc_html_e( \'No content has been published yet.\', \'' . $slug . '\' ); ?></p>
 	<?php endif; ?>
-</section>
-PHP;
+</section>');
 	}
 
 	/**
@@ -1168,86 +1136,84 @@ PHP;
 	private function tpl_theme_setup( $slug ) {
 		$fn = $this->php_slug( $slug );
 
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Theme supports, menus, and editor styles.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
-defined( 'ABSPATH' ) || exit;
+defined( \'ABSPATH\' ) || exit;
 
 /**
  * Register theme features.
  *
  * @return void
  */
-function {$fn}_setup() {
-	load_theme_textdomain( '{$slug}', get_template_directory() . '/languages' );
+function ' . $fn . '_setup() {
+	load_theme_textdomain( \'' . $slug . '\', get_template_directory() . \'/languages\' );
 
-	add_theme_support( 'automatic-feed-links' );
-	add_theme_support( 'title-tag' );
-	add_theme_support( 'post-thumbnails' );
-	add_theme_support( 'custom-logo', array( 'height' => 96, 'width' => 240, 'flex-height' => true, 'flex-width' => true ) );
-	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
-	add_theme_support( 'responsive-embeds' );
-	add_theme_support( 'align-wide' );
-	add_theme_support( 'editor-styles' );
-	add_editor_style( 'assets/css/main.css' );
+	add_theme_support( \'automatic-feed-links\' );
+	add_theme_support( \'title-tag\' );
+	add_theme_support( \'post-thumbnails\' );
+	add_theme_support( \'custom-logo\', array( \'height\' => 96, \'width\' => 240, \'flex-height\' => true, \'flex-width\' => true ) );
+	add_theme_support( \'html5\', array( \'search-form\', \'comment-form\', \'comment-list\', \'gallery\', \'caption\', \'style\', \'script\' ) );
+	add_theme_support( \'responsive-embeds\' );
+	add_theme_support( \'align-wide\' );
+	add_theme_support( \'editor-styles\' );
+	add_editor_style( \'assets/css/main.css\' );
 
 	register_nav_menus(
 		array(
-			'primary' => __( 'Primary menu', '{$slug}' ),
-			'footer'  => __( 'Footer menu', '{$slug}' ),
+			\'primary\' => __( \'Primary menu\', \'' . $slug . '\' ),
+			\'footer\'  => __( \'Footer menu\', \'' . $slug . '\' ),
 		)
 	);
 }
-add_action( 'after_setup_theme', '{$fn}_setup' );
+add_action( \'after_setup_theme\', \'' . $fn . '_setup\' );
 
 /**
  * Register widget area.
  *
  * @return void
  */
-function {$fn}_widgets_init() {
+function ' . $fn . '_widgets_init() {
 	register_sidebar(
 		array(
-			'name'          => __( 'Sidebar', '{$slug}' ),
-			'id'            => 'sidebar-1',
-			'before_widget' => '<section id="%1\$s" class="widget %2\$s">',
-			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="widget-title">',
-			'after_title'   => '</h2>',
+			\'name\'          => __( \'Sidebar\', \'' . $slug . '\' ),
+			\'id\'            => \'sidebar-1\',
+			\'before_widget\' => \'<section id="%1$s" class="widget %2$s">\',
+			\'after_widget\'  => \'</section>\',
+			\'before_title\'  => \'<h2 class="widget-title">\',
+			\'after_title\'   => \'</h2>\',
 		)
 	);
 }
-add_action( 'widgets_init', '{$fn}_widgets_init' );
+add_action( \'widgets_init\', \'' . $fn . '_widgets_init\' );
 
 /**
  * Content width.
  *
  * @return void
  */
-function {$fn}_content_width() {
-	if ( ! isset( \$GLOBALS['content_width'] ) ) {
-		\$GLOBALS['content_width'] = 1280;
+function ' . $fn . '_content_width() {
+	if ( ! isset( $GLOBALS[\'content_width\'] ) ) {
+		$GLOBALS[\'content_width\'] = 1280;
 	}
 }
-add_action( 'after_setup_theme', '{$fn}_content_width', 0 );
+add_action( \'after_setup_theme\', \'' . $fn . '_content_width\', 0 );
 
 /**
  * Add a pingback header on singular pages.
  *
  * @return void
  */
-function {$fn}_pingback_header() {
+function ' . $fn . '_pingback_header() {
 	if ( is_singular() && pings_open() ) {
-		printf( '<link rel="pingback" href="%s">', esc_url( get_bloginfo( 'pingback_url' ) ) );
+		printf( \'<link rel="pingback" href="%s">\', esc_url( get_bloginfo( \'pingback_url\' ) ) );
 	}
 }
-add_action( 'wp_head', '{$fn}_pingback_header' );
-PHP;
+add_action( \'wp_head\', \'' . $fn . '_pingback_header\' );');
 	}
 
 	/**
@@ -1259,46 +1225,44 @@ PHP;
 	private function tpl_enqueue( $slug ) {
 		$fn = $this->php_slug( $slug );
 
-		return <<<PHP
-<?php
+		return ('<?php
 /**
  * Frontend assets.
  *
- * @package {$slug}
+ * @package ' . $slug . '
  */
 
-defined( 'ABSPATH' ) || exit;
+defined( \'ABSPATH\' ) || exit;
 
 /**
  * Enqueue the theme stylesheet and script with cache busting.
  *
  * @return void
  */
-function {$fn}_enqueue_assets() {
-	\$theme = wp_get_theme();
-	\$css   = get_stylesheet_directory() . '/assets/css/main.css';
-	\$js    = get_stylesheet_directory() . '/assets/js/main.js';
+function ' . $fn . '_enqueue_assets() {
+	$theme = wp_get_theme();
+	$css   = get_stylesheet_directory() . \'/assets/css/main.css\';
+	$js    = get_stylesheet_directory() . \'/assets/js/main.js\';
 
 	wp_enqueue_style(
-		'{$slug}-main',
-		get_stylesheet_directory_uri() . '/assets/css/main.css',
+		\'' . $slug . '-main\',
+		get_stylesheet_directory_uri() . \'/assets/css/main.css\',
 		array(),
-		file_exists( \$css ) ? filemtime( \$css ) : \$theme->get( 'Version' )
+		file_exists( $css ) ? filemtime( $css ) : $theme->get( \'Version\' )
 	);
 
 	wp_enqueue_script(
-		'{$slug}-main',
-		get_stylesheet_directory_uri() . '/assets/js/main.js',
+		\'' . $slug . '-main\',
+		get_stylesheet_directory_uri() . \'/assets/js/main.js\',
 		array(),
-		file_exists( \$js ) ? filemtime( \$js ) : \$theme->get( 'Version' ),
+		file_exists( $js ) ? filemtime( $js ) : $theme->get( \'Version\' ),
 		array(
-			'in_footer' => true,
-			'strategy'  => 'defer',
+			\'in_footer\' => true,
+			\'strategy\'  => \'defer\',
 		)
 	);
 }
-add_action( 'wp_enqueue_scripts', '{$fn}_enqueue_assets' );
-PHP;
+add_action( \'wp_enqueue_scripts\', \'' . $fn . '_enqueue_assets\' );');
 	}
 
 	/**
@@ -1307,8 +1271,7 @@ PHP;
 	 * @return string
 	 */
 	private function tpl_main_css() {
-		return <<<'CSS'
-/* Base styles generated by ACF CraftStudio. */
+		return '/* Base styles generated by ACF CraftStudio. */
 :root {
 	--color-text: #16181d;
 	--color-muted: #5b6270;
@@ -1412,8 +1375,7 @@ img {
 
 .post-card__body {
 	padding: 1.25rem;
-}
-CSS;
+}';
 	}
 
 	/**
@@ -1422,20 +1384,18 @@ CSS;
 	 * @return string
 	 */
 	private function tpl_main_js() {
-		return <<<'JS'
-/**
+		return '/**
  * Theme scripts generated by ACF CraftStudio.
  */
 (function () {
-	'use strict';
+	\'use strict\';
 
-	document.documentElement.classList.add('js');
+	document.documentElement.classList.add(\'js\');
 
-	document.addEventListener('DOMContentLoaded', function () {
+	document.addEventListener(\'DOMContentLoaded\', function () {
 		// Component initialisation goes here.
 	});
-}());
-JS;
+}());';
 	}
 
 	/**
@@ -1475,7 +1435,7 @@ JS;
 
 		$theme_dir = $this->active_theme_dir();
 
-		if ( ! is_writable( $theme_dir ) ) {
+		if ( ! wp_is_writable( $theme_dir ) ) {
 			return new WP_Error( 'acfcs_theme_perm', __( 'The active theme directory is not writable.', 'acf-craftstudio' ) );
 		}
 
@@ -1641,7 +1601,7 @@ JS;
 		$theme_dir  = $this->active_theme_dir();
 		$pattern_dir = trailingslashit( $theme_dir ) . 'patterns';
 
-		if ( ! is_dir( $theme_dir ) || ! is_writable( $theme_dir ) ) {
+		if ( ! is_dir( $theme_dir ) || ! wp_is_writable( $theme_dir ) ) {
 			return new WP_Error( 'acfcs_theme_perm', __( 'The active theme directory is not writable.', 'acf-craftstudio' ) );
 		}
 		if ( ! is_dir( $pattern_dir ) ) {
@@ -1878,43 +1838,41 @@ JS;
 		$loc_param  = $classic ? 'post_type' : 'block';
 		$loc_value  = $classic ? 'page' : 'acfcs/' . $slug;
 
-		return <<<PHP
-<?php
+		return ('<?php
 /**
- * ACF field group for the {$title} block.
+ * ACF field group for the ' . $title . ' block.
  *
  * @package ACF_CraftStudio
  */
 
-defined( 'ABSPATH' ) || exit;
+defined( \'ABSPATH\' ) || exit;
 
 add_action(
-	'acf/init',
+	\'acf/init\',
 	function () {
-		if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+		if ( ! function_exists( \'acf_add_local_field_group\' ) ) {
 			return;
 		}
 
 		acf_add_local_field_group(
 			array(
-				'key'      => '{$group_key}',
-				'title'    => '{$safe_title} (CraftStudio Block)',
-				'fields'   => array(
-{$php_fields}				),
-				'location' => array(
+				\'key\'      => \'' . $group_key . '\',
+				\'title\'    => \'' . $safe_title . ' (CraftStudio Block)\',
+				\'fields\'   => array(
+' . $php_fields . '				),
+				\'location\' => array(
 					array(
 						array(
-							'param'    => '{$loc_param}',
-							'operator' => '==',
-							'value'    => '{$loc_value}',
+							\'param\'    => \'' . $loc_param . '\',
+							\'operator\' => \'==\',
+							\'value\'    => \'' . $loc_value . '\',
 						),
 					),
 				),
 			)
 		);
 	}
-);
-PHP;
+);');
 	}
 
 	/**
@@ -2028,29 +1986,27 @@ PHP;
 			$assignments .= "\${$var} = get_field( '{$safe_field}' );\n";
 		}
 
-		return <<<PHP
-<?php
+		return ('<?php
 /**
- * Render template for the {$title} block.
+ * Render template for the ' . $title . ' block.
  *
  * Generated by ACF CraftStudio. Edit freely — regeneration requires overwrite.
  *
  * @package ACF_CraftStudio
  */
 
-defined( 'ABSPATH' ) || exit;
+defined( \'ABSPATH\' ) || exit;
 
-if ( ! function_exists( 'get_field' ) ) {
+if ( ! function_exists( \'get_field\' ) ) {
 	return;
 }
 
-\$acfcs_block_name = isset( \$block['name'] ) ? \$block['name'] : 'acfcs/{$slug}';
-\$acfcs_align      = ! empty( \$block['align'] ) ? ' align' . \$block['align'] : '';
-{$assignments}
+$acfcs_block_name = isset( $block[\'name\'] ) ? $block[\'name\'] : \'acfcs/' . $slug . '\';
+$acfcs_align      = ! empty( $block[\'align\'] ) ? \' align\' . $block[\'align\'] : \'\';
+' . $assignments . '
 ?>
-<section class="acf-block acf-block--{$slug}<?php echo esc_attr( \$acfcs_align ); ?>" data-block="<?php echo esc_attr( \$acfcs_block_name ); ?>">
-{$body}</section>
-PHP;
+<section class="acf-block acf-block--' . $slug . '<?php echo esc_attr( $acfcs_align ); ?>" data-block="<?php echo esc_attr( $acfcs_block_name ); ?>">
+' . $body . '</section>');
 	}
 
 	/**
@@ -2060,25 +2016,24 @@ PHP;
 	 * @return string
 	 */
 	private function block_style_template( $slug ) {
-		return <<<CSS
-/* {$slug} block styles generated by ACF CraftStudio. */
-.wp-block-acfcs-{$slug} {
+		return ('/* ' . $slug . ' block styles generated by ACF CraftStudio. */
+.wp-block-acfcs-' . $slug . ' {
 	--acf-block-gap: 1rem;
 	padding-block: clamp(1.5rem, 4vw, 3rem);
 }
 
-.wp-block-acfcs-{$slug} .acf-block__body > * + * {
+.wp-block-acfcs-' . $slug . ' .acf-block__body > * + * {
 	margin-top: var(--acf-block-gap);
 }
 
-.wp-block-acfcs-{$slug} .acf-block__media img {
+.wp-block-acfcs-' . $slug . ' .acf-block__media img {
 	display: block;
 	width: 100%;
 	height: auto;
 	border-radius: 12px;
 }
 
-.wp-block-acfcs-{$slug} .acf-block__link {
+.wp-block-acfcs-' . $slug . ' .acf-block__link {
 	display: inline-flex;
 	padding: 0.7rem 1.2rem;
 	border-radius: 999px;
@@ -2086,8 +2041,7 @@ PHP;
 	color: #fff;
 	text-decoration: none;
 	font-weight: 600;
-}
-CSS;
+}');
 	}
 
 	/**
@@ -2097,41 +2051,39 @@ CSS;
 	 * @return string
 	 */
 	private function block_registration_snippet( $slug, $title = '', $category = 'design' ) {
-		return <<<PHP
-/**
- * Register the {$slug} ACF block via block.json (add to functions.php).
+		return ('/**
+ * Register the ' . $slug . ' ACF block via block.json (add to functions.php).
  *
- * Uses WordPress's block.json registration so apiVersion 3, style.css,
+ * Uses WordPress\'s block.json registration so apiVersion 3, style.css,
  * editorStyle, supports, and acf.renderTemplate load from one source.
  * NOTE: ACF Blocks (acf.renderTemplate) require ACF PRO 6.0+. On ACF Free,
  * use the Classic Template Part option instead (works without PRO).
  */
 add_action(
-	'init',
+	\'init\',
 	function () {
-		if ( ! function_exists( 'register_block_type' ) || ! function_exists( 'acf_register_block_type' ) ) {
+		if ( ! function_exists( \'register_block_type\' ) || ! function_exists( \'acf_register_block_type\' ) ) {
 			return;
 		}
 
-		\$block_dir = get_stylesheet_directory() . '/blocks/{$slug}';
+		$block_dir = get_stylesheet_directory() . \'/blocks/' . $slug . '\';
 
-		if ( file_exists( \$block_dir . '/block.json' ) ) {
-			register_block_type( \$block_dir );
+		if ( file_exists( $block_dir . \'/block.json\' ) ) {
+			register_block_type( $block_dir );
 		}
 	}
 );
 
 add_action(
-	'acf/init',
+	\'acf/init\',
 	function () {
-		\$fields = get_stylesheet_directory() . '/blocks/{$slug}/fields.php';
+		$fields = get_stylesheet_directory() . \'/blocks/' . $slug . '/fields.php\';
 
-		if ( file_exists( \$fields ) ) {
-			require_once \$fields;
+		if ( file_exists( $fields ) ) {
+			require_once $fields;
 		}
 	}
-);
-PHP;
+);');
 	}
 
 	/**

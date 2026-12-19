@@ -633,7 +633,7 @@ final class ACFCS_Plugin {
 		}
 		rewind( $fh );
 		$csv = stream_get_contents( $fh );
-		fclose( $fh );
+		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- php://temp memory stream, not a disk file.
 
 		return false === $csv ? '' : $csv;
 	}
@@ -681,7 +681,7 @@ final class ACFCS_Plugin {
 		header( 'Content-Type: application/zip' );
 		header( 'Content-Disposition: attachment; filename="' . $fname . '"' );
 		header( 'Content-Length: ' . filesize( $tmp ) );
-		readfile( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- streaming temp zip.
+		readfile( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- streaming temp zip to the browser.
 		@unlink( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- temp cleanup.
 		exit;
 	}
@@ -992,76 +992,35 @@ final class ACFCS_Plugin {
 			return;
 		}
 
-		// Zidan Select (full build) from pinned jsDelivr CDN — admin inputs only.
+		// Zidan Select (full build) — bundled locally in admin/assets/zidan/.
 		// Repo: https://github.com/akhtar1985/zidan-select (npm: zidan-select@2.6.2)
 		$zidan_deps   = array();
 		$use_zidan    = ! empty( $this->settings['enable_zidan'] );
 		$zidan_base   = rtrim(
-			(string) apply_filters( 'acfcs_zidan_cdn_base', 'https://cdn.jsdelivr.net/npm/zidan-select@2.6.2' ),
+			(string) apply_filters( 'acfcs_zidan_cdn_base', ACFCS_URL . 'admin/assets/zidan' ),
 			'/'
 		);
-		$zidan_ver    = '2.6.2';
+		$zidan_dir    = ACFCS_PATH . 'admin/assets/zidan';
 
 		if ( $use_zidan ) {
-			$default_base = 'https://cdn.jsdelivr.net/npm/zidan-select@2.6.2';
-			$sri_map      = ( $zidan_base === $default_base )
-				? array(
-					'acfcs-zidan-core'  => 'sha384-Eu9K2jj2DHo6uKxWsl9J01IFJOqOaCgUbtox7lXbZ5fCI+aDgB3ZPwCk9YANPtkY',
-					'acfcs-zidan-theme' => 'sha384-9jcjDRmUcoUypCbeubbGeluq4qfOD4sLK4YyMKR09I5bm0aFZr9d11qFeIx3pQJi',
-					'acfcs-zidan'       => 'sha384-QBVGL9Os4oYkYbIKAA2EIpqfcqO8mdC+xUGrAP6OByy3oWjBmR2lnZLRbZZKUC4q',
-				)
-				: array();
-			/**
-			 * Filter Subresource Integrity (SRI) hashes for Zidan CDN assets.
-			 *
-			 * @param array<string,string> $sri_map    Handle => integrity attribute value.
-			 * @param string               $zidan_base CDN base URL.
-			 */
-			$sri_map = (array) apply_filters( 'acfcs_zidan_sri', $sri_map, $zidan_base );
+			$zidan_filemtime = static function ( $file ) use ( $zidan_dir ) {
+				$path = $zidan_dir . '/' . $file;
+				return is_file( $path ) ? (string) filemtime( $path ) : ACFCS_VERSION;
+			};
 
-			wp_enqueue_style( 'acfcs-zidan-core', $zidan_base . '/plugin-core.min.css', array(), $zidan_ver );
-			wp_enqueue_style( 'acfcs-zidan-theme', $zidan_base . '/plugin-theme.min.css', array( 'acfcs-zidan-core' ), $zidan_ver );
+			wp_enqueue_style( 'acfcs-zidan-core', $zidan_base . '/plugin-core.min.css', array(), $zidan_filemtime( 'plugin-core.min.css' ) );
+			wp_enqueue_style( 'acfcs-zidan-theme', $zidan_base . '/plugin-theme.min.css', array( 'acfcs-zidan-core' ), $zidan_filemtime( 'plugin-theme.min.css' ) );
 
 			wp_enqueue_script(
 				'acfcs-zidan',
 				$zidan_base . '/zidan-form.min.js',
 				array(),
-				$zidan_ver,
+				$zidan_filemtime( 'zidan-form.min.js' ),
 				array(
 					'in_footer' => true,
 					'strategy'  => 'defer',
 				)
 			);
-
-			if ( ! empty( $sri_map ) ) {
-				add_filter(
-					'style_loader_tag',
-					static function ( $html, $handle ) use ( $sri_map ) {
-						if ( isset( $sri_map[ $handle ] ) && '' !== $sri_map[ $handle ] && false === strpos( $html, 'integrity=' ) ) {
-							$attr = ' integrity="' . esc_attr( $sri_map[ $handle ] ) . '" crossorigin="anonymous"';
-							$html = str_replace( ' />', $attr . ' />', $html );
-							if ( false === strpos( $html, 'integrity=' ) ) {
-								$html = str_replace( '>', $attr . '>', $html );
-							}
-						}
-						return $html;
-					},
-					10,
-					2
-				);
-				add_filter(
-					'script_loader_tag',
-					static function ( $tag, $handle ) use ( $sri_map ) {
-						if ( isset( $sri_map[ $handle ] ) && '' !== $sri_map[ $handle ] && false === strpos( $tag, 'integrity=' ) ) {
-							$attr = ' integrity="' . esc_attr( $sri_map[ $handle ] ) . '" crossorigin="anonymous"';
-							$tag  = preg_replace( '/<script\b/', '<script' . $attr, $tag, 1 );
-						}
-						return $tag;
-					},
-					10,
-					2
-				);
-			}
 
 			$zidan_deps[] = 'acfcs-zidan';
 		}
@@ -1149,7 +1108,7 @@ final class ACFCS_Plugin {
 
 		$parent = dirname( $dir );
 
-		if ( ! is_writable( $parent ) ) {
+		if ( ! wp_is_writable( $parent ) ) {
 			return '';
 		}
 
@@ -1428,7 +1387,7 @@ final class ACFCS_Plugin {
 		$fs_status   = 'direct' === $fs_method ? ( $fs_ok ? 'ok' : 'fail' ) : 'warn';
 		$fs_detail   = 'direct' === $fs_method
 			? ( $fs_ok ? '' : __( 'cannot get filesystem credentials — theme writes will fail', 'acf-craftstudio' ) )
-			: sprintf( __( 'method is %s — writes will prompt for credentials when needed', 'acf-craftstudio' ), $fs_method );
+			: sprintf( /* translators: %s: text */ __( 'method is %s — writes will prompt for credentials when needed', 'acf-craftstudio' ), $fs_method );
 		$add(
 			__( 'WP_Filesystem access', 'acf-craftstudio' ),
 			$fs_status,
@@ -1595,7 +1554,7 @@ final class ACFCS_Plugin {
 		$theme_dir = get_stylesheet_directory();
 		$json_dir  = trailingslashit( $theme_dir ) . 'acf-json';
 
-		if ( is_dir( $theme_dir ) && is_writable( $theme_dir ) && ! is_dir( $json_dir ) ) {
+		if ( is_dir( $theme_dir ) && wp_is_writable( $theme_dir ) && ! is_dir( $json_dir ) ) {
 			wp_mkdir_p( $json_dir );
 		}
 	}

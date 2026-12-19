@@ -56,9 +56,9 @@ Severity: **BUG** = shipped behaviour is wrong · **INC** = feature is half-buil
 
 | # | Sev | Area | Status / Notes |
 |---|---|---|---|
-| C1 | FIXED | Security | Zidan CDN `<script>`/`<link>` tags emit pinned SHA-384 `integrity` + `crossorigin="anonymous"` (filterable via `acfcs_zidan_sri`). |
-| C2 | FIXED | i18n | Wrapped remaining UI literals, excluded `scripts/`/`docs/`/`.tmp-*` from `scripts/make-pot.php`, and regenerated `languages/acf-craftstudio.pot`. |
-| C3 | FIXED | Packaging | `scripts/build-zip.php` excludes `AGENTS.md`, `docs/`, `scripts/`, `.freebuff/`, and `.tmp-*`. |
+| C1 | FIXED | Security | Zidan assets are now bundled locally in `admin/assets/zidan/` (no CDN offload — WP.org review requirement). `acfcs_zidan_cdn_base` filter can still point at a mirror if needed. |
+| C2 | FIXED | i18n | Wrapped remaining UI literals, excluded `scripts/`/`docs/`/`.tmp-*` from `scripts/make-pot.php`, and regenerated `languages/acf-craftstudio.pot`. 2026-12-19: added translators comments for all placeholder strings + ordered placeholders for WP.org scan. |
+| C3 | FIXED | Packaging | `scripts/build-zip.php` excludes `AGENTS.md`, `docs/`, `scripts/`, `tests/`, `tools/`, dotfiles/dirs, `node_modules/`, and stray artifacts — WP.org "hidden files" compliant. |
 | C4 | FIXED | Tests | `tests/` holds a PHPUnit 11 suite (bootstrap loads the Local WP install via `wp-load.php`): SettingsTest, SlugValidationTest, AssetManagerTest, ScaffolderHelpersTest, GeneratorTest — 37 tests / 110 assertions, all passing. Run per `docs/TESTING.md`. |
 | C5 | FIXED | REST/AJAX | All tool-page actions (Dashboard, Generator, Auditor, Enqueue) now submit via `wp_ajax_acfcs_tool_action` and swap `.acfcs-main` without a reload; native POST/GET remains the no-JS/failure fallback. |
 | C6 | FIXED | Dev Bar a11y | Tabs now include `id`, `aria-controls`, `role="tabpanel"`, `aria-labelledby`, `tabindex`, and Left/Right arrow navigation. |

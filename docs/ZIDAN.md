@@ -1,11 +1,13 @@
 # Zidan Select integration map
 
 Library: [github.com/akhtar1985/zidan-select](https://github.com/akhtar1985/zidan-select) ·
-npm `zidan-select@2.6.2` via jsDelivr (pinned) · full build (`zidan-form.js` +
-`plugin-core.css` + `plugin-theme.css`) — one runtime for every control, per upstream guidance.
-Enqueued **only on CraftStudio admin pages**, only when Settings → "Zidan Select input styling (CDN)" is on.
-Base URL filterable: `acfcs_zidan_cdn_base`. Native controls stay in the DOM (FormData/reset/submit unchanged);
-if the CDN is unreachable, WP native styling remains.
+npm `zidan-select@2.6.2` (pinned, **bundled locally** in `admin/assets/zidan/` —
+`zidan-form.min.js` + `plugin-core.min.css` + `plugin-theme.min.css`) — one runtime
+for every control, per upstream guidance.
+Enqueued **only on CraftStudio admin pages**, only when Settings → "Zidan Select input styling" is on.
+Base URL filterable: `acfcs_zidan_cdn_base` (defaults to the bundled local path; point it
+at a CDN mirror only if you accept the offload). Native controls stay in the DOM
+(FormData/reset/submit unchanged).
 
 ## Used (matched to real fields in this plugin)
 

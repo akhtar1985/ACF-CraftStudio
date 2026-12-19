@@ -1,6 +1,6 @@
 # ACF CraftStudio — Agent Handoff (read first)
 
-Plugin: **ACF CraftStudio** v1.6.3 · Developer: Akhtar Ali <web.aliakhtar@gmail.com>
+Plugin: **ACF CraftStudio** v1.6.4 · Developer: Akhtar Ali <web.aliakhtar@gmail.com>
 Purpose: ACF/theme developer toolkit — scaffolding, conditional enqueue, ACF
 code/block generation, code/query audit, frontend dev bar.
 

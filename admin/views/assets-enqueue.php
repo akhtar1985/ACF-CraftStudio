@@ -46,7 +46,7 @@ if (!empty($_POST['acfcs_action'])) {
         $target=$plugin->scaffolder->safe_theme_path('inc/acfcs-asset-rules.php');
         $w=$plugin->scaffolder->put_file($target,$code,true);
         if(is_wp_error($w)){ $notice=$w->get_error_message(); $result=$w; }
-        else { $notice=sprintf(__('Asset rules saved to %s (%s). They apply on the frontend via priority 100.','acf-craftstudio'), $plugin->scaffolder->relative_theme_path($target), $w['status']); $result=true; $snippet=$code; }
+        else { $notice=sprintf(/* translators: 1: text, 2: text */ __('Asset rules saved to %1$s (%2$s). They apply on the frontend via priority 100.','acf-craftstudio'), $plugin->scaffolder->relative_theme_path($target), $w['status']); $result=true; $snippet=$code; }
     }
     elseif($a==='delete_rules'){
         $target=$plugin->scaffolder->safe_theme_path('inc/acfcs-asset-rules.php');
@@ -87,7 +87,7 @@ if(!$front) $front=$plugin->assets->scan_frontend(false, isset($_POST['scan_url'
 </form>
 <?php $acfcs_rules_file = get_stylesheet_directory() . '/inc/acfcs-asset-rules.php'; if (file_exists($acfcs_rules_file)) : ?>
 <div class="notice notice-success" style="margin-top:12px"><p>
-<?php printf(esc_html__('Active asset rules file: %s','acf-craftstudio'), '<code>' . esc_html($plugin->assets->relative_theme_path($acfcs_rules_file)) . '</code>'); ?>
+<?php printf(/* translators: %s: text */ esc_html__('Active asset rules file: %s','acf-craftstudio'), '<code>' . esc_html($plugin->assets->relative_theme_path($acfcs_rules_file)) . '</code>'); ?>
 <form method="post" style="display:inline;margin-left:10px"><?php wp_nonce_field('acfcs_enqueue'); ?><input type="hidden" name="acfcs_action" value="delete_rules"><button class="button button-small"><?php esc_html_e('Remove rules file','acf-craftstudio'); ?></button></form>
 </p></div>
 <?php endif; ?>
@@ -102,7 +102,7 @@ if(!$front) $front=$plugin->assets->scan_frontend(false, isset($_POST['scan_url'
 
 <?php if(is_array($front)&&!empty($front['ok'])): $s=$front['summary']; ?>
 <div class="acfcs-card">
-<div class="acfcs-card-head"><span class="acfcs-icon-badge"><span class="dashicons dashicons-performance"></span></span><div><h2><?php esc_html_e('Live frontend weight check','acf-craftstudio'); ?> — <code><?php echo esc_html($front['url']); ?></code></h2><p class="acfcs-section-hint"><?php esc_html_e('Render-blocking assets, oversized files, and images missing dimensions that affect Core Web Vitals.','acf-craftstudio'); ?><?php if(!empty($front['scanned'])): ?> <?php printf(esc_html__('Scanned %s.','acf-craftstudio'), esc_html($front['scanned'])); ?><?php endif; ?></p></div></div>
+<div class="acfcs-card-head"><span class="acfcs-icon-badge"><span class="dashicons dashicons-performance"></span></span><div><h2><?php esc_html_e('Live frontend weight check','acf-craftstudio'); ?> — <code><?php echo esc_html($front['url']); ?></code></h2><p class="acfcs-section-hint"><?php esc_html_e('Render-blocking assets, oversized files, and images missing dimensions that affect Core Web Vitals.','acf-craftstudio'); ?><?php if(!empty($front['scanned'])): ?> <?php printf(/* translators: %s: text */ esc_html__('Scanned %s.','acf-craftstudio'), esc_html($front['scanned'])); ?><?php endif; ?></p></div></div>
 <ul class="acfcs-stats">
 <li><span class="dashicons dashicons-editor-code"></span><strong><?php echo esc_html((string)$s['scripts']); ?></strong><span><?php esc_html_e('scripts','acf-craftstudio'); ?></span></li>
 <li><span class="dashicons dashicons-warning"></span><strong><?php echo esc_html((string)$s['blocking_scripts']); ?></strong><span><?php esc_html_e('blocking scripts','acf-craftstudio'); ?></span></li>
@@ -117,11 +117,11 @@ if(!$front) $front=$plugin->assets->scan_frontend(false, isset($_POST['scan_url'
 <li><span class="dashicons dashicons-flag"></span><strong><?php echo esc_html((string)count((array)($front['large']??array()))); ?></strong><span><?php esc_html_e('flagged','acf-craftstudio'); ?></span></li>
 </ul>
 <?php if(!empty($front['large'])): ?><h3><?php esc_html_e('Flagged','acf-craftstudio'); ?></h3><div class="acfcs-table-scroll acfcs-table-scroll--sm"><table class="widefat striped"><tbody><?php foreach($front['large'] as $f): ?><tr><td><code><?php echo esc_html($f['handle']); ?></code></td><td><?php echo esc_html($f['kind']); ?> · <?php echo esc_html($f['size_h']); ?></td><td><?php echo esc_html($f['reason']??''); ?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?>
-<?php if(!empty($front['images'])): ?><h3><?php esc_html_e('Images missing width/height (CLS risk)','acf-craftstudio'); ?></h3><ul><?php foreach(array_slice($front['images'],0,15) as $im) echo '<li><code>'.esc_html(basename((string)parse_url($im['src'],PHP_URL_PATH))).'</code></li>'; ?></ul><?php endif; ?>
-<?php if(!empty($front['images_no_alt'])): ?><h3><?php esc_html_e('Images missing alt attribute (a11y)','acf-craftstudio'); ?></h3><ul><?php foreach(array_slice($front['images_no_alt'],0,15) as $im) echo '<li><code>'.esc_html(basename((string)parse_url($im['src'],PHP_URL_PATH))).'</code></li>'; ?></ul><?php endif; ?>
+<?php if(!empty($front['images'])): ?><h3><?php esc_html_e('Images missing width/height (CLS risk)','acf-craftstudio'); ?></h3><ul><?php foreach(array_slice($front['images'],0,15) as $im) echo '<li><code>'.esc_html(basename((string)wp_parse_url($im['src'],PHP_URL_PATH))).'</code></li>'; ?></ul><?php endif; ?>
+<?php if(!empty($front['images_no_alt'])): ?><h3><?php esc_html_e('Images missing alt attribute (a11y)','acf-craftstudio'); ?></h3><ul><?php foreach(array_slice($front['images_no_alt'],0,15) as $im) echo '<li><code>'.esc_html(basename((string)wp_parse_url($im['src'],PHP_URL_PATH))).'</code></li>'; ?></ul><?php endif; ?>
 <?php if(!empty($front['fonts']) && (!empty($front['fonts']['links']) || !empty($front['fonts']['preloads']) || !empty($front['fonts']['font_faces']))): ?>
 <h3><?php esc_html_e('Fonts & Preloads','acf-craftstudio'); ?></h3>
-<p><small><?php printf(esc_html__('Font stylesheets: %1$d · Font preloads: %2$d · Inline @font-face: %3$d','acf-craftstudio'), count((array)$front['fonts']['links']), count((array)$front['fonts']['preloads']), (int)$front['fonts']['font_faces']); ?></small></p>
+<p><small><?php printf(/* translators: 1: number, 2: number, 3: number */ esc_html__('Font stylesheets: %1$d · Font preloads: %2$d · Inline @font-face: %3$d','acf-craftstudio'), count((array)$front['fonts']['links']), count((array)$front['fonts']['preloads']), (int)$front['fonts']['font_faces']); ?></small></p>
 <?php endif; ?>
 <?php if(!empty($front['duplicates'])): ?><h3><?php esc_html_e('Duplicate URLs on page','acf-craftstudio'); ?></h3><ul><?php foreach($front['duplicates'] as $d) echo '<li><strong>'.esc_html($d['label']).'</strong>: '.esc_html(implode(', ',$d['matches'])).'</li>'; ?></ul><?php endif; ?>
 </div>
@@ -134,7 +134,7 @@ if(!$front) $front=$plugin->assets->scan_frontend(false, isset($_POST['scan_url'
 <summary class="acfcs-dup-summary"><?php esc_html_e('Show details','acf-craftstudio'); ?></summary>
 <?php if(empty($dups)): ?><p>✓ <?php esc_html_e('No duplicate library matches detected.','acf-craftstudio'); ?></p><?php else: ?>
 <table class="widefat striped"><thead><tr><th><?php esc_html_e('Library','acf-craftstudio'); ?></th><th><?php esc_html_e('Matches','acf-craftstudio'); ?></th><th><?php esc_html_e('Status','acf-craftstudio'); ?></th></tr></thead><tbody>
-<?php foreach($dups as $k=>$g): ?><tr><td><strong><?php echo esc_html($g['label']); ?></strong></td><td><?php $acfcs_m=[]; foreach($g['matches'] as $mm) $acfcs_m[]=esc_html($mm['handle']).' <small>('.esc_html($mm['source']).')</small>'; echo implode(', ',$acfcs_m); ?></td><td><?php echo $g['duplicate']?'<span class="acfcs-pill acfcs-pill-bad">'.esc_html__('Duplicate','acf-craftstudio').'</span>':'<span class="acfcs-pill">single</span>'; ?></td></tr><?php endforeach; ?>
+<?php foreach($dups as $k=>$g): ?><tr><td><strong><?php echo esc_html($g['label']); ?></strong></td><td><?php $acfcs_m=[]; foreach($g['matches'] as $mm) $acfcs_m[]=esc_html($mm['handle']).' <small>('.esc_html($mm['source']).')</small>'; echo wp_kses_post( implode(', ',$acfcs_m) ); ?></td><td><?php echo $g['duplicate']?'<span class="acfcs-pill acfcs-pill-bad">'.esc_html__('Duplicate','acf-craftstudio').'</span>':'<span class="acfcs-pill">single</span>'; ?></td></tr><?php endforeach; ?>
 </tbody></table><?php endif; ?>
 <form method="post"><?php wp_nonce_field('acfcs_enqueue'); ?><input type="hidden" name="acfcs_action" value="rescan_front"><div class="acfcs-field" style="max-width:420px"><label for="acfcs-scan-url"><?php esc_html_e('Page path or URL (blank = homepage)','acf-craftstudio'); ?></label><input type="text" class="regular-text" id="acfcs-scan-url" name="scan_url" value="<?php echo esc_attr(isset($_POST['scan_url']) ? wp_unslash($_POST['scan_url']) : ''); ?>" placeholder="/ or /sample-page/"></div><div class="acfcs-card-actions"><button class="button"><?php esc_html_e('Re-run live frontend weight check','acf-craftstudio'); ?></button> <small class="description"><?php esc_html_e('Cached 10 minutes per URL.','acf-craftstudio'); ?></small></div></form>
 </details>

@@ -31,9 +31,13 @@ foreach ($it as $file) {
     }
     $path = str_replace('\\', '/', $file->getPathname());
     $rel  = substr($path, strlen($root) + 1);
-    $skip_prefixes = array('.git/', '.freebuff/', 'docs/', 'scripts/', 'tests/', 'tools/');
-    $skip_exact    = array('AGENTS.md');
+    $skip_prefixes = array('.git/', '.devin/', '.freebuff/', 'docs/', 'scripts/', 'tests/', 'tools/', 'node_modules/');
+    $skip_exact    = array('AGENTS.md', '.gitignore', '.env', 'acf-craftstudio.zip', 'wp-config.php');
     $skip = in_array($rel, $skip_exact, true) || 0 === strpos(basename($rel), '.tmp-');
+    // WordPress.org disallows hidden files/dirs anywhere in the package.
+    foreach (explode('/', $rel) as $seg) {
+        if ('' !== $seg && '.' === $seg[0]) { $skip = true; break; }
+    }
     foreach ($skip_prefixes as $sp) {
         if (0 === strpos($rel, $sp)) {
             $skip = true;
