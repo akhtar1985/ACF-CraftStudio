@@ -1,6 +1,9 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
-$acfcs_page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+// View template: variables below are include-scope locals passed by the renderer, not globals.
+// phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals
+
+$acfcs_page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only menu state; no form processing.
 $acfcs_tabs = array(
     array('acf-craftstudio', __('Overview & Scaffolder', 'acf-craftstudio'), 'dashicons-admin-appearance', array('acf-craftstudio')),
     array('acfcs-enqueue', __('Assets & JS Guard', 'acf-craftstudio'), 'dashicons-performance', array('acfcs-enqueue')),

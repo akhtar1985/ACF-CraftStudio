@@ -1,5 +1,8 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
+// View template: variables below are include-scope locals passed by the renderer, not globals.
+// phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals
+
 $settings=$plugin->get_settings();
 $sw='data-zidan="checkbox" data-zidan-variant="switch" data-zidan-switch-style="ios"';
 ?>
@@ -8,15 +11,21 @@ $sw='data-zidan="checkbox" data-zidan-variant="switch" data-zidan-switch-style="
 <div class="acfcs-layout"><?php include __DIR__ . '/partials/sidenav.php'; ?><div class="acfcs-main">
 <h1><?php esc_html_e('ACF CraftStudio Settings','acf-craftstudio'); ?> <span class="acfcs-ver"><?php echo esc_html(ACFCS_VERSION); ?></span></h1>
 <p class="acfcs-lead"><?php esc_html_e('Tune the dev inspector, ACF JSON sync, and admin input styling. Changes apply to administrators only and take effect on save.','acf-craftstudio'); ?></p>
-<?php if (isset($_GET['acfcs_import'])) : ?>
-  <?php if ('ok' === sanitize_key(wp_unslash($_GET['acfcs_import']))) : ?>
+<?php
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display-only status flags set by verified admin-post redirects.
+$acfcs_import_msg = isset($_GET['acfcs_import']) ? sanitize_key(wp_unslash($_GET['acfcs_import'])) : null;
+$acfcs_reset_msg  = isset($_GET['acfcs_reset']) ? sanitize_key(wp_unslash($_GET['acfcs_reset'])) : null;
+// phpcs:enable WordPress.Security.NonceVerification.Recommended
+?>
+<?php if (null !== $acfcs_import_msg) : ?>
+  <?php if ('ok' === $acfcs_import_msg) : ?>
     <div class="notice notice-success is-dismissible"><p><?php esc_html_e('Settings imported successfully.','acf-craftstudio'); ?></p></div>
   <?php else : ?>
     <div class="notice notice-error is-dismissible"><p><?php esc_html_e('Import failed — upload a valid ACF CraftStudio settings JSON file (max 64 KB).','acf-craftstudio'); ?></p></div>
   <?php endif; ?>
 <?php endif; ?>
-<?php if (isset($_GET['acfcs_reset'])) : ?>
-  <?php if ('ok' === sanitize_key(wp_unslash($_GET['acfcs_reset']))) : ?>
+<?php if (null !== $acfcs_reset_msg) : ?>
+  <?php if ('ok' === $acfcs_reset_msg) : ?>
     <div class="notice notice-success is-dismissible"><p><?php esc_html_e('Settings reset to defaults.','acf-craftstudio'); ?></p></div>
   <?php else : ?>
     <div class="notice notice-error is-dismissible"><p><?php esc_html_e('Reset cancelled — tick the confirmation box first.','acf-craftstudio'); ?></p></div>

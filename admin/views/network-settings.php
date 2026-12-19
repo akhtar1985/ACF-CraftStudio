@@ -1,14 +1,21 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
+// View template: variables below are include-scope locals passed by the renderer, not globals.
+// phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals
+
 // Rendered by ACFCS_Plugin::render_network_settings() — $settings and $sites provided.
-$acfcs_net_msg = isset($_GET['acfcs_network']) ? sanitize_key(wp_unslash($_GET['acfcs_network'])) : '';
+$acfcs_net_msg = isset($_GET['acfcs_network']) ? sanitize_key(wp_unslash($_GET['acfcs_network'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only status flag set by the verified admin-post redirect.
 ?>
 <div class="wrap">
 <h1><?php esc_html_e('CraftStudio Network Defaults','acf-craftstudio'); ?> <span class="acfcs-ver"><?php echo esc_html(ACFCS_VERSION); ?></span></h1>
 <p><?php esc_html_e('Defaults applied to every site on this network. Saving stores them as the network default; “Push to sites” overwrites each site’s CraftStudio settings with these values (up to 100 sites per push). New sites are seeded automatically.','acf-craftstudio'); ?></p>
 
 <?php if('saved'===$acfcs_net_msg): ?><div class="notice notice-success is-dismissible"><p><?php esc_html_e('Network defaults saved.','acf-craftstudio'); ?></p></div><?php endif; ?>
-<?php if('pushed'===$acfcs_net_msg): ?><div class="notice notice-success is-dismissible"><p><?php printf(/* translators: %d: number */ esc_html__('Pushed defaults to %d site(s).','acf-craftstudio'), (int)($_GET['n']??0)); ?></p></div><?php endif; ?>
+<?php
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only site count set by the verified admin-post redirect.
+$acfcs_push_count = isset($_GET['n']) ? absint(wp_unslash($_GET['n'])) : 0;
+?>
+<?php if('pushed'===$acfcs_net_msg): ?><div class="notice notice-success is-dismissible"><p><?php printf(/* translators: %d: number */ esc_html__('Pushed defaults to %d site(s).','acf-craftstudio'), $acfcs_push_count); ?></p></div><?php endif; ?>
 
 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
 <?php wp_nonce_field('acfcs_network_save'); ?>

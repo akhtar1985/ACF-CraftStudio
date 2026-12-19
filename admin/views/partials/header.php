@@ -1,5 +1,8 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
+// View template: variables below are include-scope locals passed by the renderer, not globals.
+// phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals
+
 /* Shared plugin top header: badge, theme, ACF status, Dev Bar toggle, Save. */
 $acfcs_theme = wp_get_theme();
 $acfcs_textdomain = $acfcs_theme->get('TextDomain') ?: get_stylesheet();
@@ -16,7 +19,7 @@ if (!function_exists('acf_get_setting')) {
     $acfcs_acf_class = 'acfcs-status--free';
     $acfcs_acf_ver = acf_get_setting('version');
 }
-$acfcs_current = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+$acfcs_current = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only menu state; no form processing.
 $acfcs_opts = $plugin->get_settings();
 ?>
 <div class="acfcs-topbar">

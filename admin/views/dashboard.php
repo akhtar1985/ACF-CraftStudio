@@ -1,5 +1,8 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
+// View template: variables below are include-scope locals passed by the renderer, not globals.
+// phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals
+
 $notice=''; $result=null;
 if (!empty($_POST['acfcs_action'])) {
     check_admin_referer('acfcs_dashboard');
@@ -59,6 +62,7 @@ if (!empty($_POST['acfcs_action'])) {
             'description'=>sanitize_text_field(wp_unslash($_POST['pattern_desc']??'')),
             'category'=>sanitize_key(wp_unslash($_POST['pattern_category']??'acf-craftstudio')),
             'preset'=>sanitize_key(wp_unslash($_POST['pattern_preset']??'hero')),
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- pattern content is raw block markup by design; escaped on render.
             'content'=>isset($_POST['pattern_content'])?wp_unslash($_POST['pattern_content']):'',
             'force'=>!empty($_POST['force']),
         ));
