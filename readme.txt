@@ -20,7 +20,13 @@ ACF CraftStudio helps WordPress theme developers build faster and ship cleaner c
 * **Smart Enqueue** — theme asset inventory, duplicate-library detection (jQuery, Swiper, Slick, GSAP, Bootstrap, AOS…), conditional (page / post type / template / block / flexible layout) `filemtime()`-versioned enqueue snippets with defer/async, a duplicate-safe guard using `wp_script_is()`, and a safe `jQuery(function($){…})` + `data-initialized` initializer. Core jQuery is never deregistered.
 * **Live Weight Check** — flags render-blocking scripts/styles, assets over 100 KB, and images missing width/height that hurt Core Web Vitals.
 * **Code & Query Auditor** — read-only theme scan for `query_posts()`, unbounded `posts_per_page => -1`, missing `wp_reset_postdata()` / `no_found_rows`, unescaped output, unsanitized superglobals, and unguarded `flush_rewrite_rules()`, with side-by-side Old vs Refined suggestions. Includes a CPT/taxonomy/rewrite slug validator.
-* **Frontend Dev Bar** (admins only) — active template hierarchy, actually-loaded template parts, body classes, enqueued handles, query summary (with `SAVEQUERIES` recent SQL, slow-query & duplicate detection), matched ACF field groups, REST routes, and diagnostics report. Configurable corner position & mobile visibility in Settings.
+* **Frontend Dev Bar** (admins only) — active template hierarchy, actually-loaded template parts, body classes, enqueued handles, query summary (with `SAVEQUERIES` recent SQL, slow-query & duplicate detection), matched ACF field groups (with editor deep-links for admins), REST routes, and diagnostics report. Configurable corner position & mobile visibility in Settings.
+* **FSE Pattern Scaffolder** — generates block-theme patterns (`patterns/<slug>.php`) from presets (hero, CTA, cards, testimonial) or custom block markup, with WordPress pattern headers; registers immediately.
+* **acf-json Health & Drift** — validates every synced group JSON (syntax, keys, duplicate fields, location rules), exports DB↔JSON drift status, and reports field-group health (empty location rules, unregistered post types/taxonomies/blocks).
+* **Import Preview** — review a summary (title, key, field count/types, location rules, duplicates) before confirming a field-group JSON import.
+* **Auditor Baselines & Scheduling** — save an audit baseline and see only new issues; optional weekly snapshots with an issue-count trend, `// acfcs-ignore` inline suppression, a PHP-version-aware rule, and JSON/CSV/Checkstyle exports.
+* **WP-CLI Suite** — `wp acfcs` commands for status, scans (with `--baseline` / `--fail-on-critical` CI gating), JSON validation, group reports, doctor checks, enqueue inventory, and block/pattern scaffolding.
+* **System & Ops** — dashboard system-doctor card (PHP/WP floors, filesystem, extensions, cron), wp-admin dashboard widget, admin-bar menu, Site Health section, and multisite network defaults with push-to-sites and auto-seed.
 * **Zidan Select admin inputs (CDN)** — selects (including AJAX comboboxes for themes/field groups), iOS switches, radio pills, steppers, and styled text fields on CraftStudio pages only, via the pinned `zidan-select@2.6.2` build from jsDelivr. Can be turned off in Settings; native controls remain underneath.
 
 All admin tools require the `manage_options` capability and use WordPress nonces. ACF is required for field-group, block, and flexible-content generation; scaffolding, enqueue tools, auditing, and the dev bar work without it.
@@ -53,9 +59,19 @@ No. Enhancement is progressive: native WordPress controls stay in the DOM and re
 Theme scaffolding, enqueue tools, weight check, auditor, and dev bar work. Field-group templates, block field groups, flexible partials, and AJAX group search require Advanced Custom Fields.
 
 = What does uninstall remove? =
-Plugin options and per-user dev-bar state only. Files generated into your theme are yours and are never deleted.
+Plugin options, audit baselines/snapshots, per-user dev-bar state, and pending import previews. Files generated into your theme are yours — they are only removed if you explicitly enable "Remove generated files on uninstall" in Settings.
 
 == Changelog ==
+
+= 1.6.4 (unreleased) =
+* WP-CLI suite: `wp acfcs status|scan|audit-validate|enqueue-inventory|gen-block|gen-pattern|doctor|json-validate|groups-report`; `scan --baseline` diffs against a saved baseline and `--fail-on-critical` exits non-zero for CI gates.
+* Code Auditor: PHP-version-aware `php8-feature` rule, `// acfcs-ignore` / `acfcs-ignore-file` suppression comments, baseline diff view, JSON/CSV/Checkstyle exports, scheduled weekly snapshots with dashboard trend.
+* ACF Generator: acf-json directory validator, DB↔JSON drift status, field-group health report (empty rules, unregistered post types/taxonomies/blocks), two-step import preview, PRO snippet write-to-theme.
+* Scaffolder: FSE block-pattern generator (`patterns/<slug>.php`) with presets and a dashboard card.
+* Dev Bar: ACF group titles link to the field-group editor for admins.
+* Admin: system-doctor card, wp-admin dashboard widget, admin-bar CraftStudio menu, Site Health section, AJAX tool actions (no full-page reloads), dashboard KPI deep links.
+* Settings: weekly audit schedule toggle, auto-baseline refresh, opt-in generated-file cleanup on uninstall; settings import/export extended to all options.
+* Multisite: network-admin defaults page with push-to-sites and auto-seed for new sites.
 
 = 1.6.3 =
 * ACF Generator: PRO snippet generators can now write directly to the active theme — Options Page to `inc/acfcs-options-page.php`, Front-end Form to `template-parts/acfcs-front-form.php` (overwrite-guarded).
