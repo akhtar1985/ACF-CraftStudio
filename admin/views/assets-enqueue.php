@@ -1,5 +1,8 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
+// View template: variables below are include-scope locals passed by the renderer, not globals.
+// phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals
+
 $settings=$plugin->get_settings(); $limit=(int)($settings['scan_file_limit']??500);
 $notice=''; $result=null; $snippet=''; $js_snippet=''; $front=null;
 if (!empty($_POST['acfcs_action'])) {
@@ -26,7 +29,7 @@ if (!empty($_POST['acfcs_action'])) {
         $snippet = empty($blocks) ? '<?php // Enter at least one handle.' : "<?php\nadd_action( 'wp_enqueue_scripts', function () {\n\t".implode("\n\t",$blocks)."\n}, 100 );";
     }
     elseif($a==='save_rules'){
-        $raw_rules = isset($_POST['rules_json']) ? wp_unslash($_POST['rules_json']) : '';
+        $raw_rules = isset($_POST['rules_json']) ? wp_unslash($_POST['rules_json']) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON payload is decoded and each rule validated below; sanitize_text_field would corrupt rule values.
         $decoded = json_decode($raw_rules, true);
         $rules = array();
         if(is_array($decoded)){
@@ -136,7 +139,7 @@ if(!$front) $front=$plugin->assets->scan_frontend(false, isset($_POST['scan_url'
 <table class="widefat striped"><thead><tr><th><?php esc_html_e('Library','acf-craftstudio'); ?></th><th><?php esc_html_e('Matches','acf-craftstudio'); ?></th><th><?php esc_html_e('Status','acf-craftstudio'); ?></th></tr></thead><tbody>
 <?php foreach($dups as $k=>$g): ?><tr><td><strong><?php echo esc_html($g['label']); ?></strong></td><td><?php $acfcs_m=[]; foreach($g['matches'] as $mm) $acfcs_m[]=esc_html($mm['handle']).' <small>('.esc_html($mm['source']).')</small>'; echo wp_kses_post( implode(', ',$acfcs_m) ); ?></td><td><?php echo $g['duplicate']?'<span class="acfcs-pill acfcs-pill-bad">'.esc_html__('Duplicate','acf-craftstudio').'</span>':'<span class="acfcs-pill">single</span>'; ?></td></tr><?php endforeach; ?>
 </tbody></table><?php endif; ?>
-<form method="post"><?php wp_nonce_field('acfcs_enqueue'); ?><input type="hidden" name="acfcs_action" value="rescan_front"><div class="acfcs-field" style="max-width:420px"><label for="acfcs-scan-url"><?php esc_html_e('Page path or URL (blank = homepage)','acf-craftstudio'); ?></label><input type="text" class="regular-text" id="acfcs-scan-url" name="scan_url" value="<?php echo esc_attr(isset($_POST['scan_url']) ? wp_unslash($_POST['scan_url']) : ''); ?>" placeholder="/ or /sample-page/"></div><div class="acfcs-card-actions"><button class="button"><?php esc_html_e('Re-run live frontend weight check','acf-craftstudio'); ?></button> <small class="description"><?php esc_html_e('Cached 10 minutes per URL.','acf-craftstudio'); ?></small></div></form>
+<form method="post"><?php wp_nonce_field('acfcs_enqueue'); ?><input type="hidden" name="acfcs_action" value="rescan_front"><div class="acfcs-field" style="max-width:420px"><label for="acfcs-scan-url"><?php esc_html_e('Page path or URL (blank = homepage)','acf-craftstudio'); ?></label><input type="text" class="regular-text" id="acfcs-scan-url" name="scan_url" value="<?php echo esc_attr(isset($_POST['scan_url']) ? sanitize_text_field(wp_unslash($_POST['scan_url'])) : ''); ?>" placeholder="/ or /sample-page/"></div><div class="acfcs-card-actions"><button class="button"><?php esc_html_e('Re-run live frontend weight check','acf-craftstudio'); ?></button> <small class="description"><?php esc_html_e('Cached 10 minutes per URL.','acf-craftstudio'); ?></small></div></form>
 </details>
 </div>
 

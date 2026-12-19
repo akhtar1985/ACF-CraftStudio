@@ -818,3 +818,12 @@
   - 11 NonceVerification.Recommended, 4 DirectDatabaseQuery (uninstall.php one-off cleanup): acceptable.
 - Fixed remaining real warnings: readme.txt tags 6→5 + short description ≤150 chars; removed redundant `load_plugin_textdomain()` (WP ≥4.6 auto-loads; plugin ships only .pot, no .mo).
 - Synced class-plugin.php + readme.txt to E: (cmp-identical).
+
+## 2026-12-19 — PluginCheck rescan: 0 warnings (full clean)
+- Re-ran `wp plugin check acf-craftstudio` after annotating/fixing all WARNINGs: **"Success: Checks complete. No errors found."** — 0 errors, 0 warnings.
+- `phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals` added to all 8 admin view templates (vars are include-scope locals, not globals — sniff false positive on template files).
+- `phpcs:ignoreFile WordPress.PHP.DevelopmentFunctions.error_log_var_export` in class-asset-manager.php (var_export serializes values into generated PHP code, not debug output).
+- `phpcs:ignoreFile WordPress.DB.DirectDatabaseQuery` in uninstall.php (direct $wpdb cleanup required; object cache may be unavailable during uninstall).
+- Real fixes: `$_POST['image_return']` radio checks now sanitize_key(wp_unslash()); `$_POST['scan_url']` form repopulation now sanitize_text_field(); `$_GET['n']` push-count now absint(wp_unslash()); settings.php $_GET status flags pre-computed into $acfcs_import_msg/$acfcs_reset_msg inside a scoped phpcs:disable NonceVerification block (display-only flags from verified admin-post redirects).
+- Documented ignores (raw-by-design inputs): `$_POST['html']` hoisted to $acfcs_html_input with one ignore (raw markup is the tool's input — parsed, never stored/output raw); `$_FILES` uploads, `rules_json` JSON payload, `pattern_content` block markup, `acfcs_settings` array — each annotated with justification, matching existing convention.
+- Verified: php -l all files, PHPUnit 37/37, CLI bootstrap ACTIVE, PluginCheck 0/0. Synced to E:.

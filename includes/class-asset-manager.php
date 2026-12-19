@@ -9,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// var_export() calls below serialize values into generated PHP code strings — not debug output.
+// phpcs:ignoreFile WordPress.PHP.DevelopmentFunctions.error_log_var_export
+
 /**
  * Asset manager.
  */

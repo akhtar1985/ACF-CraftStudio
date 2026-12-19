@@ -191,7 +191,7 @@ final class ACFCS_Plugin {
 		if ( ! current_user_can( 'manage_network_options' ) || ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'acfcs_network_save' ) ) {
 			wp_die( esc_html__( 'Forbidden.', 'acf-craftstudio' ), 403 );
 		}
-		$raw = isset( $_POST['acfcs_settings'] ) && is_array( $_POST['acfcs_settings'] ) ? wp_unslash( $_POST['acfcs_settings'] ) : array();
+		$raw = isset( $_POST['acfcs_settings'] ) && is_array( $_POST['acfcs_settings'] ) ? wp_unslash( $_POST['acfcs_settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array input is sanitized by sanitize_settings() below.
 		update_site_option( self::network_option_name(), $this->sanitize_settings( $raw ) );
 		wp_safe_redirect( add_query_arg( 'acfcs_network', 'saved', network_admin_url( 'settings.php?page=acfcs-network' ) ) );
 		exit;

@@ -1,14 +1,19 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
+// View template: variables below are include-scope locals passed by the renderer, not globals.
+// phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals
+
 $notice=''; $snippet=''; $mapped=null; $flex_result=null; $pro_snippet=''; $pro_file='acf-pro-snippet.php'; $group_json=''; $group_json_file='group.json'; $group_json_key=''; $import_preview=null;
+// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- raw HTML markup is this tool's input; it is parsed, never stored or output unsanitized.
+$acfcs_html_input = isset($_POST['html']) ? wp_unslash($_POST['html']) : '';
 if (!empty($_POST['acfcs_action'])) {
     check_admin_referer('acfcs_generator');
     if (!current_user_can('manage_options')) wp_die(esc_html__('Forbidden.','acf-craftstudio'));
     $a=sanitize_key(wp_unslash($_POST['acfcs_action']));
     if($a==='gen_group'){ $r=$plugin->acf_generator->generate_snippet(sanitize_text_field(wp_unslash($_POST['group_key']??'')), $plugin->acf_generator->normalize_options($_POST)); $snippet=is_wp_error($r)?$r->get_error_message():$r; }
-    elseif($a==='map_html'){ $mapped=$plugin->acf_generator->map_html(wp_unslash($_POST['html']??''), array('image_return'=>sanitize_key(wp_unslash($_POST['image_return']??'array')))); }
+    elseif($a==='map_html'){ $mapped=$plugin->acf_generator->map_html($acfcs_html_input, array('image_return'=>sanitize_key(wp_unslash($_POST['image_return']??'array')))); }
     elseif($a==='write_mapped'){
-        $mapped=$plugin->acf_generator->map_html(wp_unslash($_POST['html']??''), array('image_return'=>sanitize_key(wp_unslash($_POST['image_return']??'array'))));
+        $mapped=$plugin->acf_generator->map_html($acfcs_html_input, array('image_return'=>sanitize_key(wp_unslash($_POST['image_return']??'array'))));
         $rel=sanitize_text_field(wp_unslash($_POST['target_path']??'template-parts/html-map.php'));
         $target=$plugin->scaffolder->safe_theme_path($rel);
         if(''===$target){ $notice=__('Invalid target path.','acf-craftstudio'); $flex_result=new WP_Error('acfcs_bad_path',__('Invalid target path.','acf-craftstudio')); }
@@ -49,7 +54,7 @@ if (!empty($_POST['acfcs_action'])) {
                 if(is_wp_error($imp)) $flex_result=$imp;
             } else { delete_user_meta(get_current_user_id(),$preview_key); $notice=__('Import preview expired — upload the file again.','acf-craftstudio'); }
         } else {
-            $f=$_FILES['group_json_file']??null;
+            $f=$_FILES['group_json_file']??null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- upload validated via is_uploaded_file + size cap below.
             if(!$f || !isset($f['tmp_name']) || !is_uploaded_file($f['tmp_name']) || (int)$f['size']>262144){ $notice=__('Upload a valid group JSON file (max 256 KB).','acf-craftstudio'); }
             else {
                 $data=json_decode((string)file_get_contents($f['tmp_name']),true);
@@ -60,7 +65,7 @@ if (!empty($_POST['acfcs_action'])) {
         }
     }
     elseif($a==='import_group_zip'){
-        $f=$_FILES['group_zip_file']??null;
+        $f=$_FILES['group_zip_file']??null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- upload validated via is_uploaded_file + size cap below.
         if(!$f || !isset($f['tmp_name']) || !is_uploaded_file($f['tmp_name']) || (int)$f['size']>1048576){ $notice=__('Upload a valid groups zip file (max 1 MB).','acf-craftstudio'); }
         elseif(!class_exists('ZipArchive')){ $notice=__('ZipArchive is not available on this server.','acf-craftstudio'); }
         else {
@@ -79,7 +84,7 @@ if (!empty($_POST['acfcs_action'])) {
         }
     }
     elseif($a==='save_mapped_json'){
-        $mapped=$plugin->acf_generator->map_html(wp_unslash($_POST['html']??''), array('image_return'=>sanitize_key(wp_unslash($_POST['image_return']??'array'))));
+        $mapped=$plugin->acf_generator->map_html($acfcs_html_input, array('image_return'=>sanitize_key(wp_unslash($_POST['image_return']??'array'))));
         $skeleton=array('key'=>'group_html_map','title'=>__('HTML Map (CraftStudio)','acf-craftstudio'),'fields'=>$mapped['fields'],'location'=>array(array(array('param'=>'post_type','operator'=>'==','value'=>'page'))),'menu_order'=>0,'position'=>'normal','style'=>'default','label_placement'=>'top','instruction_placement'=>'label','active'=>true);
         $json=wp_json_encode($skeleton,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES);
         $sv=$plugin->scaffolder->put_file(get_stylesheet_directory().'/acf-json/group_html_map.json',(string)$json,!empty($_POST['force']));
@@ -210,13 +215,13 @@ foreach($groups as $g){
 <button type="button" class="button button-small" id="acfcs-html-sample" style="margin-left:auto"><?php esc_html_e('Load sample section','acf-craftstudio'); ?></button>
 </div>
 <div class="acfcs-editor-shell">
-<textarea class="large-text code" id="acfcs-html-input" name="html" rows="9" spellcheck="false" data-no-zidan placeholder="<section class=&quot;hero&quot;>…</section>"><?php echo isset($_POST['html'])?esc_textarea(wp_unslash($_POST['html'])):''; ?></textarea>
+<textarea class="large-text code" id="acfcs-html-input" name="html" rows="9" spellcheck="false" data-no-zidan placeholder="<section class=&quot;hero&quot;>…</section>"><?php echo esc_textarea($acfcs_html_input); ?></textarea>
 <div class="acfcs-editor-status" aria-live="polite"><span id="acfcs-html-counts"><?php esc_html_e('Paste or insert markup — tag counts appear here.','acf-craftstudio'); ?></span></div>
 </div>
 <div class="acfcs-editor-actions">
 <button class="button button-primary"><?php esc_html_e('Map HTML','acf-craftstudio'); ?></button>
 <button type="button" class="button" id="acfcs-html-clear"><?php esc_html_e('Clear editor','acf-craftstudio'); ?></button>
-<fieldset data-zidan="radio-group" data-zidan-variant="button"><legend><?php esc_html_e('Image Return','acf-craftstudio'); ?></legend><label><input type="radio" name="image_return" value="array"<?php checked($_POST['image_return']??'array','array'); ?>> Array</label> <label><input type="radio" name="image_return" value="url"<?php checked($_POST['image_return']??'','url'); ?>> URL</label> <label><input type="radio" name="image_return" value="id"<?php checked($_POST['image_return']??'','id'); ?>> ID</label></fieldset>
+<fieldset data-zidan="radio-group" data-zidan-variant="button"><legend><?php esc_html_e('Image Return','acf-craftstudio'); ?></legend><label><input type="radio" name="image_return" value="array"<?php checked(sanitize_key(wp_unslash($_POST['image_return']??'array')),'array'); ?>> Array</label> <label><input type="radio" name="image_return" value="url"<?php checked(sanitize_key(wp_unslash($_POST['image_return']??'')),'url'); ?>> URL</label> <label><input type="radio" name="image_return" value="id"<?php checked(sanitize_key(wp_unslash($_POST['image_return']??'')),'id'); ?>> ID</label></fieldset>
 </div>
 </form>
 
@@ -228,11 +233,11 @@ foreach($groups as $g){
 </tbody></table></div>
 <?php if($mapped['suggestions']): ?><h3><?php esc_html_e('Notes','acf-craftstudio'); ?></h3><ul><?php foreach($mapped['suggestions'] as $s) echo '<li>'.esc_html($s).'</li>'; ?></ul><?php endif; ?>
 <?php $mapped_group_json=wp_json_encode(array('key'=>'group_html_map','title'=>__('HTML Map (CraftStudio)','acf-craftstudio'),'fields'=>$mapped['fields'],'location'=>array(array(array('param'=>'post_type','operator'=>'==','value'=>'page'))),'menu_order'=>0,'position'=>'normal','style'=>'default','label_placement'=>'top','instruction_placement'=>'label','active'=>true),JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES); ?>
-<h3><?php esc_html_e('Field group JSON','acf-craftstudio'); ?></h3><pre class="acfcs-code" data-acfcs-copy id="acfcs-mapped-json"><?php echo esc_html($mapped_group_json); ?></pre><p><button type="button" class="button acfcs-download-btn" data-target="acfcs-mapped-json" data-filename="group_html_map.json" data-mime="application/json"><?php esc_html_e('Download fields .json','acf-craftstudio'); ?></button> <form method="post" style="display:inline-block;margin-left:8px"><?php wp_nonce_field('acfcs_generator'); ?><input type="hidden" name="acfcs_action" value="save_mapped_json"><textarea name="html" hidden><?php echo esc_textarea(wp_unslash($_POST['html'] ?? '')); ?></textarea><input type="hidden" name="image_return" value="<?php echo esc_attr(sanitize_key(wp_unslash($_POST['image_return'] ?? 'array'))); ?>"><label><input type="checkbox" name="force" value="1"> <?php esc_html_e('Overwrite','acf-craftstudio'); ?></label> <button class="button"><?php esc_html_e('Save fields to acf-json/','acf-craftstudio'); ?></button></form></p>
+<h3><?php esc_html_e('Field group JSON','acf-craftstudio'); ?></h3><pre class="acfcs-code" data-acfcs-copy id="acfcs-mapped-json"><?php echo esc_html($mapped_group_json); ?></pre><p><button type="button" class="button acfcs-download-btn" data-target="acfcs-mapped-json" data-filename="group_html_map.json" data-mime="application/json"><?php esc_html_e('Download fields .json','acf-craftstudio'); ?></button> <form method="post" style="display:inline-block;margin-left:8px"><?php wp_nonce_field('acfcs_generator'); ?><input type="hidden" name="acfcs_action" value="save_mapped_json"><textarea name="html" hidden><?php echo esc_textarea($acfcs_html_input); ?></textarea><input type="hidden" name="image_return" value="<?php echo esc_attr(sanitize_key(wp_unslash($_POST['image_return'] ?? 'array'))); ?>"><label><input type="checkbox" name="force" value="1"> <?php esc_html_e('Overwrite','acf-craftstudio'); ?></label> <button class="button"><?php esc_html_e('Save fields to acf-json/','acf-craftstudio'); ?></button></form></p>
 <h3><?php esc_html_e('Template snippet','acf-craftstudio'); ?></h3><pre class="acfcs-code" data-acfcs-copy id="acfcs-mapped-snippet"><?php echo esc_html($mapped['snippet']); ?></pre><p><button type="button" class="button acfcs-download-btn" data-target="acfcs-mapped-snippet" data-filename="html-map.php"><?php esc_html_e('Download .php','acf-craftstudio'); ?></button></p>
 <form method="post" style="margin-top:14px">
 <?php wp_nonce_field('acfcs_generator'); ?><input type="hidden" name="acfcs_action" value="write_mapped">
-<input type="hidden" name="html" value="<?php echo esc_attr(wp_unslash($_POST['html']??'')); ?>">
+<input type="hidden" name="html" value="<?php echo esc_attr($acfcs_html_input); ?>">
 <input type="hidden" name="image_return" value="<?php echo esc_attr(sanitize_key(wp_unslash($_POST['image_return']??'array'))); ?>">
 <div class="acfcs-field"><label for="acfcs-mapped-target"><?php esc_html_e('Save to theme path','acf-craftstudio'); ?></label><input type="text" class="regular-text code" id="acfcs-mapped-target" name="target_path" value="template-parts/html-map.php"></div>
 <div class="acfcs-check-grid" style="margin-bottom:8px"><label><input type="checkbox" name="force" value="1" data-zidan="checkbox" data-zidan-label="<?php esc_attr_e('Overwrite','acf-craftstudio'); ?>"> <?php esc_html_e('Overwrite','acf-craftstudio'); ?></label></div>

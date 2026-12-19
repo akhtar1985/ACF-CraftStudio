@@ -1,5 +1,8 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
+// View template: variables below are include-scope locals passed by the renderer, not globals.
+// phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals
+
 $settings=$plugin->get_settings(); $limit=(int)($settings['scan_file_limit']??500);
 $slug_result=null; $acfcs_baseline_notice='';
 if (!empty($_POST['acfcs_action']) && sanitize_key(wp_unslash($_POST['acfcs_action']))==='validate_slug') {

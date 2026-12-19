@@ -13,6 +13,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Direct $wpdb cleanup is required: uninstall must remove options/transients
+// even when the object cache is unavailable, so caching does not apply.
+// phpcs:ignoreFile WordPress.DB.DirectDatabaseQuery
+
 /**
  * Remove CraftStudio data for the current site.
  *
